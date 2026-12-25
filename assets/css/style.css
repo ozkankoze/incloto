@@ -972,7 +972,7 @@ body.has-cbar .site-footer{padding-bottom:72px}
 .q-info h3 a:hover{text-decoration:underline}
 .q-meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin:7px 0 0;font-size:13.5px;color:var(--muted)}
 .q-meta b{color:var(--ink);font-weight:600}
-.q-qty .qty{height:44px}
+.q-qty .qty{height:44px;width:max-content}
 .q-qty .qty button{width:40px}
 .q-qty .qty button:disabled{color:#b8bdc4;cursor:not-allowed}
 .q-qty .qty input{width:58px;font-size:15px}

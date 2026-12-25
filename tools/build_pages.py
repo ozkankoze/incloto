@@ -332,7 +332,8 @@ def product_page(p):
     no_info = not p['features'] and not p['description'] and not p['specs']
     label, sims = similar_for(p)
     sim_html = f'<section class="pd-similar" aria-labelledby="sim-h"><div class="wrap"><div class="sec-head"><h2 id="sim-h">{label}</h2><a class="link-arrow" href="{P}{cat["page"]}">{e(cat["name"])} ({cat["count"]}) {S.I["arrow"]}</a></div><div class="mini-grid">' + ''.join(mini(q, P) for q in sims) + '</div></div></section>' if sims else ''
-    title = p['name'] + (f' ({p["code"]})' if p['code'] and p['code'] not in p['name'] else '') + f' | {cat["name"]} | İNC Loto'
+    title = p['name'] + (f' ({p["code"]})' if p['code'] and p['code'] not in p['name'] else '')
+    title += f' | {cat["name"]} | İNC Loto' if len(title) + len(cat['name']) + 13 <= 70 else ' | İNC Loto'  # arama sonuçlarında kesilmesin
     dsrc = (p['description'] or p['features'] or [])
     desc = (dsrc[0] if dsrc else f'{p["name"]}: İNC Loto {cat["name"].lower()} ürün grubunda.')
     desc = (f'{p["name"]}' + (f' ({p["code"]})' if p['code'] else '') + '. ' + desc)

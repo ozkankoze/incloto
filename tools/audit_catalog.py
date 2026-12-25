@@ -28,6 +28,8 @@ for k, n in Counter(ids).items():
 for k, n in Counter(p['url'] for p in P).items():
     if n > 1: E(k, 'URL tekrar ediyor')
 codes = Counter(p['code'] for p in P if p['code'])
+nkey = lambda n: re.sub(r'\s+', '', n.lower())
+names = Counter(nkey(p['name']) for p in P)
 idx = {it['id']: (i, it) for i, it in enumerate(PJ['items'])}
 fam_of = {m: f for f in C['families'] for m in f['members']}
 
@@ -35,6 +37,7 @@ for p in P:
     pid = p['id']
     if not p['name'].strip(): E(pid, 'ürün adı boş')
     if p['cat'] not in CATS: E(pid, f'geçersiz kategori {p["cat"]}')
+    if names[nkey(p['name'])] > 1: warn['aynı adı taşıyan farklı ürün (ayırt edici ad gerekli)'].append(f'{pid} ({p["code"] or "kodsuz"})')
     # kod
     if p['code']:
         if not CODE_RE.match(p['code']): warn['standart dışı kod biçimi (kaynakta böyle yazılı)'].append(f'{pid} ({p["code"]})')

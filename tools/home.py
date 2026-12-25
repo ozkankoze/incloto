@@ -55,16 +55,16 @@ def build(ctx):
         hero_imgs += f'<a class="hp hp-{i + 1}" href="{P_BY[pid]["url"]}" aria-label="{e(P_BY[pid]["name"])}{" – " + e(P_BY[pid]["code"]) if P_BY[pid]["code"] else ""}">{cut(pid, 760, eager=True)}</a>'
     hero_list = ''.join(f'<li><a href="{P_BY[pid]["url"]}">{e(P_BY[pid]["code"] or P_BY[pid]["name"])}</a></li>' for pid in HERO)
     strip = f'''<div class="hstrip"><div class="wrap hstrip-in">
-      <dl class="hstats">
-        <div><dt>Ürün</dt><dd>{TOTAL}</dd><span>ürün koduyla, tek katalogda</span></div>
-        <div><dt>Kategori</dt><dd>{n_cats}</dd><span>asma kilitten set ürünlere</span></div>
-        <div><dt>Renk seçenekli aile</dt><dd>{n_fam}</dd><span>{n_var} renk varyantı</span></div>
-      </dl>
+      <ul class="hstats" aria-label="Katalog bilgileri">
+        <li><b>{TOTAL}</b><span class="hs-l">Ürün</span><span class="hs-s">ürün koduyla, tek katalogda</span></li>
+        <li><b>{n_cats}</b><span class="hs-l">Kategori</span><span class="hs-s">asma kilitten set ürünlere</span></li>
+        <li><b>{n_fam}</b><span class="hs-l">Renk seçenekli aile</span><span class="hs-s">{n_var} renk varyantı</span></li>
+      </ul>
       <a class="hstrip-link" href="urunler.html">Kataloğu açın {A}</a>
     </div></div>'''
     hero = f'''
 <section class="hx" aria-labelledby="hx-t">
-  <div class="hx-bg" aria-hidden="true">{photo_img('endustriyel-borular', '100vw', eager=True)}</div>
+  <div class="hx-bg" aria-hidden="true"><img src="assets/img/foto/hero-bg-1280.webp" srcset="assets/img/foto/hero-bg-720.webp 720w, assets/img/foto/hero-bg-1280.webp 1280w, assets/img/foto/hero-bg-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1280" fetchpriority="high"></div>
   <span class="ph-note hx-note">Arka plan: temsili görsel · Ürünler: gerçek İNC Loto ürünleri</span>
   <div class="wrap hx-grid">
     <div class="hx-text">
@@ -301,7 +301,7 @@ def build(ctx):
          "email": S.MAIL, "telephone": S.TEL,
          "address": {"@type": "PostalAddress", "streetAddress": "Örnek Mah. Şehit Cahar Dudayev Cad. No:28 K:4 D:5", "addressLocality": "Ataşehir", "addressRegion": "İstanbul", "addressCountry": "TR"}},
         {"@type": "WebSite", "name": "İNC Loto Ekipmanları", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "tr-TR"}]}
-    preload = f'<link rel="preload" as="image" href="assets/img/foto/endustriyel-borular-1400.webp" imagesrcset="{", ".join(f"assets/img/foto/endustriyel-borular-{w}.webp {w}w" for w in (800, 1400, 2000))}" imagesizes="100vw" fetchpriority="high">\n'
+    preload = '<link rel="preload" as="image" href="assets/img/foto/hero-bg-1280.webp" imagesrcset="assets/img/foto/hero-bg-720.webp 720w, assets/img/foto/hero-bg-1280.webp 1280w, assets/img/foto/hero-bg-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">\n'
     return {'index.html': page('İNC Loto | EKED / LOTO Etiketleme Kilitleme Ekipmanları, Eğitim ve Danışmanlık',
                                f'{n_cats} kategoride {TOTAL} EKED / LOTO ürünü: emniyet asma kilitler, devre kesici, vana ve kablo kilitleme ekipmanları, grup kilit kutuları, istasyonlar ve setler. Eğitim ve teknik danışmanlık.',
                                '', 'index.html', main, '', preload + ld(org), f'{SITE}/assets/img/kapak-emniyet-asma-kilitler.jpg', cta=False)}

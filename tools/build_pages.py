@@ -82,7 +82,7 @@ def head(title, desc, path, P='', extra='', og=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {S.FONTS}
-<link rel="stylesheet" href="{P}assets/css/style.css">
+<link rel="stylesheet" href="{P}assets/css/style.min.css">
 {extra}</head>
 <body{' class="pd-page"' if path.startswith('urun/') else ''}>
 '''
@@ -549,7 +549,23 @@ def compare_page():
 
 # ------------------------------------------------------------------ YAZ
 written = []
+COVER = re.compile(r'<img ([^>]*?)src="([^"]*?assets/img/kapak-[\w-]+)\.jpg"([^>]*?)>')
+
+
+def webp_covers(txt):
+    def rep(m):
+        attrs = m.group(1) + m.group(3)
+        w = re.search(r'width="(\d+)"', attrs)
+        w = int(w.group(1)) if w else 900
+        base = m.group(2)
+        if w <= 120:
+            return f'<img {m.group(1)}src="{base}-120.webp"{m.group(3)}>'
+        return f'<img {m.group(1)}src="{base}-480.webp" srcset="{base}-480.webp 480w, {base}-900.webp 900w" sizes="(min-width: 1100px) 33vw, (min-width: 600px) 50vw, 90vw"{m.group(3)}>'
+    return COVER.sub(rep, txt)
+
+
 def write(rel, txt):
+    txt = webp_covers(txt)
     p = ROOT / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(txt, encoding='utf-8'); written.append(rel)
 
 write('urunler.html', products_hub())
@@ -594,3 +610,8 @@ vc['redirects'] = [{'source': '/tr/urun/:slug', 'destination': '/urun/:slug.html
                    {'source': '/tr/egitim-ve-danismanlik', 'destination': '/egitim-ve-danismanlik.html', 'permanent': True}]
 (ROOT / 'vercel.json').write_text(json.dumps(vc, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(f'{len(written)} sayfa yazıldı ({len(C["products"])} ürün detay) · sitemap {len(urls)} adres')
+
+# küçültülmüş CSS / JS (kaynak: assets/css/style.css, assets/js/main.js)
+import rcssmin, rjsmin
+(ROOT / 'assets/css/style.min.css').write_text(rcssmin.cssmin((ROOT / 'assets/css/style.css').read_text(encoding='utf-8')), encoding='utf-8')
+(ROOT / 'assets/js/main.min.js').write_text(rjsmin.jsmin((ROOT / 'assets/js/main.js').read_text(encoding='utf-8')), encoding='utf-8')

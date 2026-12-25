@@ -20,7 +20,7 @@ MAIL = 'info@incloto.com'
 ADDR = 'Örnek Mah. Şehit Cahar Dudayev Cad. No:28 K:4 D:5 Ataşehir / İstanbul'
 MAPQ = 'Örnek Mahallesi, Şehit Cahar Dudayev Caddesi No:28, Ataşehir, İstanbul'
 MAPS = 'https://www.google.com/maps/search/?api=1&query=' + quote(MAPQ)
-FONTS = '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">'
+FONTS = '<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"></noscript>'
 e = html.escape
 
 I = {
@@ -91,7 +91,7 @@ def header(page, P=''):
 </div></div>
 <header class="site-header" id="site-header">
   <div class="wrap hdr">
-    <a class="logo" href="index.html" aria-label="İNC Loto Ekipmanları ana sayfa"><img src="assets/img/logo.png" alt="İNC Loto Ekipmanları" width="343" height="112"></a>
+    <a class="logo" href="index.html" aria-label="İNC Loto Ekipmanları ana sayfa"><img src="assets/img/logo.webp" alt="İNC Loto Ekipmanları" width="343" height="112"></a>
     <nav class="mainnav" aria-label="Ana menü">{''.join(links[:1])}{links[1]}{''.join(links[2:])}</nav>
     <div class="hdr-actions">
       <button class="icon-btn" type="button" data-search-open aria-label="Ürün ara" aria-controls="search-panel" aria-expanded="false">{I["search"]}</button>
@@ -130,7 +130,7 @@ def header(page, P=''):
 <div class="mnav" id="mnav" aria-hidden="true">
   <div class="mnav-backdrop" data-mnav-close></div>
   <div class="mnav-panel" role="dialog" aria-modal="true" aria-label="Menü">
-    <div class="mnav-head"><img src="assets/img/logo.png" alt="İNC Loto Ekipmanları" width="343" height="112"><button class="icon-btn" type="button" data-mnav-close aria-label="Menüyü kapat">{I["close"]}</button></div>
+    <div class="mnav-head"><img src="assets/img/logo.webp" alt="İNC Loto Ekipmanları" width="343" height="112"><button class="icon-btn" type="button" data-mnav-close aria-label="Menüyü kapat">{I["close"]}</button></div>
     <div class="mnav-body">
       <a href="index.html"{cur("index.html")}>Ana Sayfa</a>
       <div class="mnav-acc"><button type="button" aria-expanded="{"true" if sec == "urunler.html" else "false"}" aria-controls="mnav-cats">Ürünler {I["chev"]}</button>
@@ -158,7 +158,7 @@ def footer(P='', cta=True):
     return rel(fcta + f'''<footer class="site-footer">
   <div class="wrap foot-main">
     <div class="foot-brand">
-      <a href="index.html" aria-label="İNC Loto ana sayfa"><img src="assets/img/logo-light.png" alt="İNC Loto Ekipmanları" width="343" height="112" loading="lazy"></a>
+      <a href="index.html" aria-label="İNC Loto ana sayfa"><img src="assets/img/logo-light.webp" alt="İNC Loto Ekipmanları" width="343" height="112" loading="lazy"></a>
       <p>İNC Loto Ekipmanları; endüstride faaliyet gösteren işletmelere etiketleme kilitleme (EKED / LOTO) ekipmanları, eğitim ve danışmanlık sunar.</p>
     </div>
     <nav class="foot-col foot-cats" aria-label="Ürün grupları"><h3>Ürün grupları</h3><ul>{cats}</ul></nav>
@@ -176,7 +176,7 @@ def footer(P='', cta=True):
   </div></div>
 </footer>
 <a class="wa-float" href="{WA}" aria-label="WhatsApp'tan yazın">{I["wa"]}</a>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.min.js" defer></script>
 ''', P)
 
 # ---------- 5. Kabuğu bir sayfaya uygula ----------

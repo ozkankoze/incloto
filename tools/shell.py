@@ -32,6 +32,7 @@ I = {
  'menu': '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
  'close': '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
  'chev': '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+ 'quote': '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6a1 1 0 0 1 1 1v2H8V4a1 1 0 0 1 1-1Z"/><path d="M16 5h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2M8 12h8M8 16h5"/></svg>',
  'arrow': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
 }
 
@@ -93,6 +94,7 @@ def header(page, P=''):
     <nav class="mainnav" aria-label="Ana menü">{''.join(links[:1])}{links[1]}{''.join(links[2:])}</nav>
     <div class="hdr-actions">
       <button class="icon-btn" type="button" data-search-open aria-label="Ürün ara" aria-controls="search-panel" aria-expanded="false">{I["search"]}</button>
+      <a class="icon-btn hdr-quote" href="teklif-listesi.html"{cur("teklif-listesi.html")} aria-label="Teklif listem" title="Teklif listem">{I["quote"]}<span class="q-badge" data-quote-count hidden>0</span></a>
       <a class="btn btn-red btn-quote" href="iletisim.html#teklif">Teklif Al</a>
       <button class="icon-btn menu-toggle" type="button" aria-label="Menüyü aç" aria-controls="mnav" aria-expanded="false">{I["menu"]}</button>
     </div>
@@ -132,6 +134,7 @@ def header(page, P=''):
       <a href="index.html"{cur("index.html")}>Ana Sayfa</a>
       <div class="mnav-acc"><button type="button" aria-expanded="{"true" if sec == "urunler.html" else "false"}" aria-controls="mnav-cats">Ürünler {I["chev"]}</button>
         <div class="mnav-cats" id="mnav-cats"{"" if sec == "urunler.html" else " hidden"}>{m_items}<a class="all" href="urunler.html">Tüm ürün grupları →</a></div></div>
+      <a class="mnav-quote" href="teklif-listesi.html"{cur("teklif-listesi.html")}>{I["quote"]}<span>Teklif Listem</span><span class="q-badge" data-quote-count hidden>0</span></a>
       {m_links.replace('<a href="index.html" aria-current="page">Ana Sayfa</a>', '').replace('<a href="index.html">Ana Sayfa</a>', '')}
     </div>
     <div class="mnav-foot">

@@ -40,6 +40,9 @@ ICO = {
  'zoom': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
  'doc': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
  'chat': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+ 'cmp': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg>',
+ 'plus': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M8 12h5M8 16h3M18 2v8M14 6h8"/></svg>',
+ 'list2': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6a1 1 0 0 1 1 1v2H8V4a1 1 0 0 1 1-1Z"/><path d="M16 5h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2M8 12h8M8 16h5"/></svg>',
  'filter': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
 }
 
@@ -121,8 +124,8 @@ def card(mem, P=''):
     first = mem[0]
     fam = FAM_BY.get(first.get('family')) if first.get('family') else None
     name = fam['name'] if fam else first['name']
-    variants = [{'u': P + m['url'], 'n': m['name'], 'c': m['code'], 'i': P + m['images'][0]['sm'],
-                 'col': ' - '.join(m['colors']), 'w': wa(f'Merhaba, "{m["name"]}"' + (f' ({m["code"]})' if m['code'] else '') + ' için fiyat ve stok bilgisi almak istiyorum.')} for m in mem]
+    variants = [{'id': m['id'], 'u': P + m['url'], 'n': m['name'], 'c': m['code'], 'i': P + m['images'][0]['sm'],
+                 'col': ' - '.join(m['colors']), 'a': {k: [S.slug(x) for x in v] for k, v in m['attrs'].items()}} for m in mem]
     v0 = variants[0]
     q = ' '.join([name] + [m['name'] + ' ' + m['code'] + ' ' + ' '.join(m['colors']) for m in mem])
     anchors = ''.join(f'<span class="anchor" id="{lid}" data-v="{i}"></span>' for i, m in enumerate(mem) for lid in m['legacy_ids'])
@@ -132,16 +135,40 @@ def card(mem, P=''):
             f'<button type="button" class="sw" data-v="{i}" aria-pressed="{"true" if i == 0 else "false"}" title="{e(" - ".join(m["colors"]))}" aria-label="{e(" - ".join(m["colors"]))}" style="{swatch(m["colors"])}"></button>'
             for i, m in enumerate(mem)) + (f'<span class="sw-n">{len(mem)} renk</span>' if len(mem) > 1 else f'<span class="sw-n">{e(" - ".join(first["colors"]))}</span>') + '</div>'
     spec = short_spec(first)
-    return f'''<article class="pc" data-q="{e(q)}" data-name="{e(name)}" data-order="{first['order']}" data-colors="{e(' '.join(sorted({c for m in mem for c in m['colors']})))}" data-variants="{e(json.dumps(variants, ensure_ascii=False))}">{anchors}
+    return f'''<article class="pc" data-q="{e(q)}" data-name="{e(name)}" data-order="{first['order']}" data-variants="{e(json.dumps(variants, ensure_ascii=False))}">{anchors}
   <a class="pc-img" href="{v0['u']}" tabindex="-1" aria-hidden="true"><img src="{v0['i']}" alt="{e(first['name'])}" width="480" height="480" loading="lazy" decoding="async"></a>
+  <button class="pc-cmp" type="button" data-cmp="{v0['id']}" aria-pressed="false">{ICO["cmp"]}<span>Karşılaştır</span></button>
   <div class="pc-body">
     <p class="pc-code" data-code>{e(v0['c']) if v0['c'] else ''}</p>
     <h3 class="pc-name"><a href="{v0['u']}" data-link>{e(name)}</a></h3>
     {f'<p class="pc-spec">{e(spec)}</p>' if spec else ''}
     {sw}
-    <div class="pc-actions"><a class="btn btn-dark btn-sm" href="{v0['u']}" data-link>Ürünü İncele</a><a class="pc-ask" href="{v0['w']}" data-ask>{I['wa']}<span>Fiyat sor</span></a></div>
+    <div class="pc-actions"><a class="btn btn-dark btn-sm" href="{v0['u']}" data-link>Ürünü İncele</a><button class="btn btn-sm pc-quote" type="button" data-quote-add="{v0['id']}" aria-label="{e(first['name'])} ürününü teklif listesine ekle">{ICO["plus"]}<span>Teklife ekle</span></button></div>
   </div>
 </article>'''
+
+
+def filter_panel(cat):
+    groups = C['filters'].get(cat['id'], [])
+    if not groups:
+        return '', ''
+    html_g = ''
+    for gi, g in enumerate(groups):
+        opts = ''
+        for v in g['values']:
+            dot = f'<span class="fo-dot" style="{swatch([v["v"]])}"></span>' if g['key'] == 'renk' else ''
+            opts += (f'<label class="fo"><input type="checkbox" name="{g["key"]}" value="{v["s"]}" data-label="{e(v["v"])}">'
+                     f'<span class="fo-box" aria-hidden="true"></span>{dot}<span class="fo-l">{e(v["v"])}</span><span class="fo-n" data-n>{v["n"]}</span></label>')
+        html_g += (f'<details class="fg" data-fg="{g["key"]}"{" open" if gi < 4 else ""}><summary><span>{e(g["label"])}</span><b class="fg-sel" data-fg-sel hidden></b>{I["chev"]}</summary>'
+                   f'<fieldset><legend class="sr">{e(g["label"])}</legend>{opts}</fieldset></details>')
+    panel = f'''<div class="fpanel" id="filtreler" data-fpanel aria-labelledby="fp-title">
+      <div class="fp-head"><h2 id="fp-title">Filtreler</h2><button class="fp-clear" type="button" data-fclear hidden>Temizle</button><button class="icon-btn fp-x" type="button" data-fp-close aria-label="Filtreleri kapat">{I["close"]}</button></div>
+      <form class="fp-body" data-filters onsubmit="return false">{html_g}</form>
+      <div class="fp-foot"><button class="btn btn-ghost" type="button" data-fclear>Temizle</button><button class="btn btn-red" type="button" data-fp-close><span><span data-fp-count>0</span> sonucu göster</span></button></div>
+      <p class="fp-note">Filtreler, üretici ürün adlarında ve teknik bilgilerinde açıkça belirtilen özelliklerden oluşturulur.</p>
+    </div>'''
+    btn = f'<button class="btn tb-filter" type="button" data-fp-open aria-controls="filtreler" aria-expanded="false">{ICO["filter"]}Filtrele<span class="tb-filter-n" data-fp-badge hidden></span></button>'
+    return panel, btn
 
 
 # ------------------------------------------------------------------ KATEGORİ SAYFASI
@@ -155,6 +182,7 @@ def category_page(cat):
     cards = '\n'.join(card(g) for g in groups)
     fams = [g for g in groups if len(g) > 1]
     fam_note = f'<li><b>{len(fams)}</b> renk seçenekli ürün ailesi</li>' if fams else ''
+    fpanel, fbtn = filter_panel(cat)
     support = wa(f'Merhaba, {cat["name"]} ürün grubu için teknik destek almak istiyorum.')
     itemlist = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -182,19 +210,21 @@ def category_page(cat):
       <summary><span>Kategori: <b>{e(cat["name"])}</b></span>{I["chev"]}</summary>
       <nav>{side_nav(cat["id"])}<a class="all" href="urunler.html"><span>Tüm ürünler</span><small>{TOTAL}</small></a></nav>
     </details>
-    <div class="filter-slot" data-filter-slot hidden></div>
+    {fpanel}
   </aside>
   <div class="cat-main">
     <div class="toolbar" role="region" aria-label="Liste ayarları">
-      <p class="tb-count" aria-live="polite"><b data-count>{n_cards}</b> model gösteriliyor <span class="tb-total">· toplam {cat["count"]} ürün{" (renk seçenekleri dahil)" if fams else ""}</span></p>
+      <p class="tb-count" aria-live="polite"><b data-count>{n_cards}</b> model <span class="tb-total">· <span data-count-v>{cat["count"]}</span> ürün{" çeşidi" if fams else ""}</span></p>
+      {fbtn}
       <label class="search tb-search">{I["search"]}<span class="sr">Bu kategoride ara</span><input type="search" placeholder="Bu kategoride ara: ad, kod, renk" data-cat-search></label>
       <label class="tb-sort"><span class="sr">Sırala</span><select data-sort><option value="order">Önerilen sıra</option><option value="az">A → Z</option><option value="za">Z → A</option></select></label>
       <div class="tb-view" role="group" aria-label="Görünüm"><button type="button" data-view="grid" aria-pressed="true" aria-label="Kart görünümü">{ICO["grid"]}</button><button type="button" data-view="list" aria-pressed="false" aria-label="Liste görünümü">{ICO["list"]}</button></div>
     </div>
+    <div class="chips" data-chips hidden></div>
     <div class="prods-v2" data-prods data-page-size="12">
 {cards}
     </div>
-    <p class="cat-empty" data-empty hidden>Aramanızla eşleşen ürün yok. <a href="{wa("Merhaba, " + cat["name"] + " grubunda aradığım ürünü bulamadım.")}">Bize sorun</a>, birlikte bulalım.</p>
+    <div class="cat-empty" data-empty hidden><h2>Bu seçimle eşleşen ürün yok</h2><p data-empty-hint>Bazı filtreleri kaldırmayı veya aramanızı değiştirmeyi deneyin.</p><div class="chips" data-empty-chips></div><p class="cat-empty-act"><button class="btn btn-dark btn-sm" type="button" data-fclear-all>Tüm filtreleri temizle</button><a class="link-arrow" href="{wa("Merhaba, " + cat["name"] + " grubunda aradığım ürünü bulamadım.")}">Aradığınızı bize sorun</a></p></div>
     <div class="more-wrap"><button class="btn btn-ghost" type="button" data-more hidden>Daha fazla ürün göster</button></div>
   </div>
 </div></section>
@@ -331,14 +361,16 @@ def product_page(p):
       {sw}
       {kf}
       <div class="pd-buy">
-        <div class="qty" role="group" aria-label="Adet"><button type="button" data-qty="-1" aria-label="Adedi azalt">−</button><input type="number" inputmode="numeric" min="1" max="9999" value="1" aria-label="Adet" data-qty-input><button type="button" data-qty="1" aria-label="Adedi artır">+</button></div>
-        <a class="btn btn-red btn-lg pd-price" href="{wa(price_text.replace("{ADET}", "1"))}" data-price data-template="{e(price_text)}">Fiyat ve stok bilgisi iste</a>
+        <div class="qty" role="group" aria-label="Adet"><button type="button" data-qty="-1" aria-label="Adedi azalt">−</button><input type="text" inputmode="numeric" pattern="[0-9]*" value="1" aria-label="Adet" data-qty-input><button type="button" data-qty="1" aria-label="Adedi artır">+</button></div>
+        <button class="btn btn-red btn-lg pd-add" type="button" data-quote-add="{p["id"]}" data-qty-from="[data-qty-input]">{ICO["plus"]}Teklif Listesine Ekle</button>
       </div>
+      <p class="qty-err" data-qty-err hidden role="alert">Adet 1 ile 9999 arasında bir tam sayı olmalı.</p>
       <div class="pd-alt">
+        <a class="btn btn-white" href="{wa(price_text.replace("{ADET}", "1"))}" data-price data-template="{e(price_text)}">{I["wa"]} Fiyat ve stok bilgisi iste</a>
         <a class="btn btn-white" href="{wa(tech_text)}">{ICO["doc"]} Teknik bilgi talep et</a>
-        <a class="btn btn-white" href="{P}iletisim.html?konu={quote(cat["name"])}#teklif">{ICO["chat"]} Teklif formu</a>
+        <button class="btn btn-white pd-cmp" type="button" data-cmp="{p["id"]}" aria-pressed="false">{ICO["cmp"]} <span>Karşılaştır</span></button>
       </div>
-      <p class="pd-help">Fiyat, stok ve teslim bilgisi için yanıt WhatsApp üzerinden verilir. Telefon: <a href="tel:{TEL}">{TEL_H}</a></p>
+      <p class="pd-help">Birden fazla ürün için teklif listenizi oluşturup tek seferde talep edebilirsiniz. Telefon: <a href="tel:{TEL}">{TEL_H}</a></p>
     </div>
   </div>
 </div></div>
@@ -356,7 +388,7 @@ def product_page(p):
   </aside>
 </div>
 {sim_html}
-<div class="pd-sticky" aria-label="Hızlı teklif"><img src="{P}{imgs[0]["sm"]}" alt="" width="48" height="48"><span><b>{e(p["name"])}</b>{f"<small>{e(p['code'])}</small>" if p["code"] else ""}</span><a class="btn btn-red" href="{wa(price_text.replace("{ADET}", "1"))}" data-price data-template="{e(price_text)}">Fiyat iste</a></div>
+<div class="pd-sticky" aria-label="Hızlı teklif"><img src="{P}{imgs[0]["sm"]}" alt="" width="48" height="48"><span><b>{e(p["name"])}</b>{f"<small>{e(p['code'])}</small>" if p["code"] else ""}</span><button class="btn btn-red" type="button" data-quote-add="{p["id"]}" data-qty-from="[data-qty-input]">Teklife ekle</button></div>
 <dialog class="lb" data-lb aria-label="Ürün görseli">
   <button class="lb-x icon-btn" type="button" data-lb-close aria-label="Kapat">{I["close"]}</button>
   <img alt="{e(alt)}" data-lb-img>
@@ -398,7 +430,7 @@ def products_hub():
     <p class="crumbs crumbs-dark"><a href="index.html">Ana sayfa</a><span>/</span>Ürünler</p>
     <h1>Endüstriyel Kilitleme ve Etiketleme Ekipmanları</h1>
     <p class="hub-lead">Tesisinizin ihtiyaçlarına uygun EKED / LOTO ekipmanlarını keşfedin.</p>
-    <dl class="hub-stats"><div><dt>Ürün</dt><dd>{TOTAL}</dd></div><div><dt>Kategori</dt><dd>{len(C["categories"])}</dd></div><div><dt>Renk varyantlı ürün</dt><dd>{fam_total}</dd></div></dl>
+    <dl class="hub-stats"><div><dt>Ürün</dt><dd>{TOTAL}</dd></div><div><dt>Kategori</dt><dd>{len(C["categories"])}</dd></div><div><dt>Renk seçenekli ürün ailesi</dt><dd>{len(C["families"])}</dd></div></dl>
     <form class="hub-search" role="search" data-hub-search>
       <label class="sr" for="hub-q">Ürün adı, kodu veya kategori ara</label>
       {I["search"]}<input id="hub-q" type="search" name="q" autocomplete="off" placeholder="Ürün adı, ürün kodu veya kategori ara (ör. LS-G11, kelebek vana)">
@@ -425,12 +457,103 @@ def products_hub():
                 'urunler.html', 'urunler.html', main, '', ld(itemlist))
 
 
+
+# ------------------------------------------------------------------ TEKLİF LİSTESİ & KARŞILAŞTIRMA
+NOINDEX = '<meta name="robots" content="noindex, follow">\n'
+
+
+def mini_hero(title, lead, crumb):
+    return f"""<section class="mh"><div class="wrap">
+  <p class="crumbs"><a href="index.html">Ana sayfa</a><span>/</span><a href="urunler.html">Ürünler</a><span>/</span>{crumb}</p>
+  <h1>{title}</h1><p class="mh-lead">{lead}</p></div></section>"""
+
+
+def quote_page():
+    main = mini_hero('Teklif Listem', 'Fiyat ve stok bilgisi almak istediğiniz ürünleri burada toplayın, adetleri belirleyin ve hepsi için tek bir teklif talebi hazırlayın. Bu bir sipariş veya ödeme sayfası değildir.', 'Teklif listem') + f"""
+<section class="qpage"><div class="wrap q-grid">
+  <div class="q-main">
+    <div class="q-list" data-q-list aria-live="polite"><p class="q-loading">Teklif listeniz yükleniyor…</p></div>
+    <div class="q-empty" data-q-empty hidden>
+      <span class="q-empty-ico">{I["quote"]}</span>
+      <h2>Teklif listeniz boş</h2>
+      <p>Ürün kartlarındaki veya ürün sayfalarındaki <b>Teklife ekle</b> düğmesiyle farklı kategorilerden ürünleri adetleriyle birlikte listeye ekleyin.</p>
+      <a class="btn btn-red" href="urunler.html">Ürünleri incele</a>
+    </div>
+    <noscript><p class="q-empty">Teklif listesi için tarayıcınızda JavaScript açık olmalıdır. Dilerseniz <a href="iletisim.html#teklif">teklif formunu</a> kullanın.</p></noscript>
+  </div>
+  <aside class="q-sum" data-q-sum hidden>
+    <h2>Liste özeti</h2>
+    <dl><div><dt>Farklı ürün</dt><dd data-q-n>0</dd></div><div><dt>Toplam adet</dt><dd data-q-total>0</dd></div></dl>
+    <p class="q-sum-note">Fiyat, stok ve teslim süresi teklifte bildirilir; listede fiyat gösterilmez.</p>
+    <a class="btn btn-red btn-lg" href="#talep" data-q-start>Teklif talebi oluştur</a>
+    <a class="btn btn-white" href="urunler.html">Ürünleri incelemeye devam et</a>
+    <button class="q-clear" type="button" data-q-clear>Listeyi temizle</button>
+  </aside>
+</div></section>
+<section class="qform" id="talep" data-q-form-wrap hidden><div class="wrap qform-grid">
+  <div>
+    <p class="kicker">Teklif talebi</p>
+    <h2>İletişim bilgileriniz</h2>
+    <p class="lead">Bilgileriniz yalnızca talep metnine eklenir; tarayıcıda saklanmaz ve sitemiz tarafından gönderilmez. Talebi WhatsApp veya e-posta uygulamanızdan siz gönderirsiniz.</p>
+  </div>
+  <form class="q-form" data-q-form novalidate>
+    <div class="q-fields">
+      <label class="field"><span>Firma adı <i>*</i></span><input name="firma" autocomplete="organization" required maxlength="120"></label>
+      <label class="field"><span>Ad soyad <i>*</i></span><input name="ad" autocomplete="name" required maxlength="80"></label>
+      <label class="field"><span>E-posta <i>*</i></span><input name="eposta" type="email" autocomplete="email" required maxlength="120"></label>
+      <label class="field"><span>Telefon <i>*</i></span><input name="telefon" type="tel" autocomplete="tel" required maxlength="25" inputmode="tel"></label>
+      <label class="field q-wide"><span>Proje veya talep notu <small>(isteğe bağlı)</small></span><textarea name="not" rows="3" maxlength="1000"></textarea></label>
+    </div>
+    <p class="q-form-err" data-q-form-err role="alert" hidden></p>
+    <button class="btn btn-dark btn-lg" type="submit">Talep metnini hazırla</button>
+  </form>
+</div></section>
+<section class="qout" id="talep-metni" data-q-out hidden><div class="wrap">
+  <div class="qout-head"><div><p class="kicker">Talebiniz hazır</p><h2>Talebi gönderin</h2>
+  <p class="lead">Aşağıdaki seçeneklerden biriyle talebinizi iletin. Mesaj kendi uygulamanızda açılır; <b>gönder</b> tuşuna bastığınızda bize ulaşır.</p></div></div>
+  <div class="qout-grid">
+    <div class="qout-text"><label class="sr" for="q-text">Teklif talebi metni</label><textarea id="q-text" data-q-text readonly rows="16"></textarea></div>
+    <div class="qout-actions">
+      <a class="btn btn-wa btn-lg" data-q-wa href="#" target="_blank" rel="noopener">{I["wa"]} WhatsApp ile teklif iste</a>
+      <a class="btn btn-dark btn-lg" data-q-mail href="#">{I["mail"]} E-posta ile teklif iste</a>
+      <p class="q-limit" data-q-limit hidden role="status"></p>
+      <div class="qout-row">
+        <button class="btn btn-white" type="button" data-q-copy>Metni kopyala</button>
+        <button class="btn btn-white" type="button" data-q-csv>CSV indir</button>
+        <button class="btn btn-white" type="button" data-q-print>Yazdır</button>
+      </div>
+      <p class="q-sent-note">Talebiniz siz göndermeden bize ulaşmaz. Gönderdikten sonra listenizi temizleyebilirsiniz.</p>
+    </div>
+  </div>
+</div></section>
+<div class="print-sheet" data-q-print-sheet aria-hidden="true"></div>
+"""
+    return page('Teklif Listem | İNC Loto', 'Seçtiğiniz İNC Loto ürünleri için toplu teklif talebi hazırlayın.', 'teklif-listesi.html', 'teklif-listesi.html', main, '', NOINDEX)
+
+
+def compare_page():
+    main = mini_hero('Ürün Karşılaştırma', 'En fazla 4 ürünün doğrulanmış teknik bilgilerini yan yana inceleyin. Kaynakta bulunmayan bilgiler “Belirtilmemiş” olarak gösterilir.', 'Karşılaştırma') + """
+<section class="cpage"><div class="wrap">
+  <div class="c-tools" data-c-tools hidden>
+    <p class="c-count" data-c-count></p>
+    <label class="switch"><input type="checkbox" data-c-diff><span class="switch-ui" aria-hidden="true"></span>Yalnızca farklı özellikleri göster</label>
+    <button class="q-clear" type="button" data-c-clear>Karşılaştırmayı temizle</button>
+  </div>
+  <p class="c-warn" data-c-warn hidden role="note"></p>
+  <div class="c-root" data-c-root><p class="q-loading">Karşılaştırma yükleniyor…</p></div>
+</div></section>
+"""
+    return page('Ürün Karşılaştırma | İNC Loto', 'İNC Loto ürünlerini teknik özellikleriyle karşılaştırın.', 'karsilastir.html', 'karsilastir.html', main, '', NOINDEX)
+
+
 # ------------------------------------------------------------------ YAZ
 written = []
 def write(rel, txt):
     p = ROOT / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(txt, encoding='utf-8'); written.append(rel)
 
 write('urunler.html', products_hub())
+write('teklif-listesi.html', quote_page())
+write('karsilastir.html', compare_page())
 for c in C['categories']:
     write(c['page'], category_page(c))
 for old in (ROOT / 'urun').glob('*.html'):
@@ -445,7 +568,10 @@ for name in ('index.html', 'egitim-ve-danismanlik.html', 'kurumsal.html', 'ileti
 cat_idx = {c['id']: i for i, c in enumerate(C['categories'])}
 search = {'cats': [{'n': c['name'], 'p': c['page'], 'img': c['cover'], 'count': c['count']} for c in C['categories']],
           'items': [{'n': p['name'], 'c': cat_idx[p['cat']], 'id': p['id'], 'u': p['url'], 'img': p['images'][0]['sm'],
-                     'code': p['code'], 'col': ' - '.join(p['colors']), 'f': FAM_BY[p['family']]['name'] if p.get('family') else ''} for p in C['products']]}
+                     'code': p['code'], 'col': ' - '.join(p['colors']), 'f': FAM_BY[p['family']]['name'] if p.get('family') else '',
+                     'a': p['attrs'], 'm': p['material'], 'd': p['dims'],
+                     'k': [x for x in p['features'] if len(x) < 160][:4]} for p in C['products']],
+          'fl': [{g['key']: g['label'] for g in C['filters'].get(c['id'], [])} for c in C['categories']]}
 (ROOT / 'assets/data/products.json').write_text(json.dumps(search, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 # sitemap

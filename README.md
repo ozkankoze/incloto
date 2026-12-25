@@ -18,7 +18,13 @@ Tek veri kaynağı `tools/catalog.json`. Yeniden üretmek için:
 python3 tools/source_fetch_list.py      # incloto.com ürün listesi (isteğe bağlı)
 python3 tools/source_extract.py         # kaynak sayfalardan doğrulanmış veriler
 python3 tools/build_catalog.py          # catalog.json + WebP görseller (assets/img/p)
+python3 tools/build_attributes.py       # kategori filtreleri (yalnız ürün adı / teknik satırlardan)
 python3 tools/build_pages.py            # urunler.html, 10 kategori, urun/*.html, arama verisi, sitemap
 ```
 
 Eksik veri listesi: `tools/eksik-veri-raporu.json`. Ürün detay sayfaları `urun/<slug>.html`; eski `kategori.html#u-…` bağlantıları ilgili kartı ve rengi seçer.
+
+## Aşama 3: filtre, karşılaştırma, teklif listesi
+
+- Filtreler `catalog.json → filters` alanından üretilir; değerler ürün düzeyinde (`attrs`) tutulur, kart içinde eşleşen renk varyantı gösterilir. Filtreler URL'de (`?renk=mavi&cene-uzunlugu=38-mm`).
+- Karşılaştırma (`karsilastir.html`) ve teklif listesi (`teklif-listesi.html`) `assets/data/products.json` verisini kullanır; seçimler tarayıcıda (localStorage: `inc-karsilastir-v1`, `inc-teklif-v1`) saklanır. Form bilgileri saklanmaz, sunucuya gönderim yoktur; talep WhatsApp / e-posta ile kullanıcı tarafından gönderilir.

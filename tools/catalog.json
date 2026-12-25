@@ -356,7 +356,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-plastik-cene-emniyet-asma-kilit---kirmizi",
    "lowres": [],
-   "family": "f-38mm-plastik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Kırmızı"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "38mm-celik-cene-emniyet-asma-kilit--kirmizi",
@@ -513,7 +526,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-celik-cene-emniyet-asma-kilit--kirmizi",
    "lowres": [],
-   "family": "f-38mm-celik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Kırmızı"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "38mm-plastik-cene-emniyet-asma-kilit-sari",
@@ -678,7 +704,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-plastik-cene-emniyet-asma-kilit-sari",
    "lowres": [],
-   "family": "f-38mm-plastik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Sarı"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "38mm-celik-cene-emniyet-asma-kilit---sari",
@@ -778,7 +817,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-celik-cene-emniyet-asma-kilit---sari",
    "lowres": [],
-   "family": "f-38mm-celik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Sarı"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "38mm-celik-cene-emniyet-asma-kilit---mavi",
@@ -878,7 +930,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-celik-cene-emniyet-asma-kilit---mavi",
    "lowres": [],
-   "family": "f-38mm-celik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Mavi"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "38mm-plastik-cene-emniyet-asma-kilit---mavi",
@@ -1031,7 +1096,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-plastik-cene-emniyet-asma-kilit---mavi",
    "lowres": [],
-   "family": "f-38mm-plastik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Mavi"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "38mm-celik-cene-emniyet-asma-kilit---siyah",
@@ -1131,7 +1209,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-celik-cene-emniyet-asma-kilit---siyah",
    "lowres": [],
-   "family": "f-38mm-celik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Siyah"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "38mm-plastik-cene-emniyet-asma-kilit---siyah",
@@ -1284,7 +1375,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-plastik-cene-emniyet-asma-kilit---siyah",
    "lowres": [],
-   "family": "f-38mm-plastik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Siyah"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "38mm-celik-cene-emniyet-asma-kilit---yesil",
@@ -1441,7 +1545,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-celik-cene-emniyet-asma-kilit---yesil",
    "lowres": [],
-   "family": "f-38mm-celik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Yeşil"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "38mm-plastik-cene-emniyet-asma-kilit---yesil",
@@ -1600,7 +1717,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-plastik-cene-emniyet-asma-kilit---yesil",
    "lowres": [],
-   "family": "f-38mm-plastik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Yeşil"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "38mm-celik-cene-emniyet-asma-kilit---turuncu",
@@ -1700,7 +1830,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-celik-cene-emniyet-asma-kilit---turuncu",
    "lowres": [],
-   "family": "f-38mm-celik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Turuncu"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "38mm-plastik-cene-emniyet-asma-kilit---turuncu",
@@ -1853,7 +1996,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-plastik-cene-emniyet-asma-kilit---turuncu",
    "lowres": [],
-   "family": "f-38mm-plastik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Turuncu"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "38mm-plastik-cene-emniyet-asma-kilit---mor",
@@ -2006,7 +2162,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-plastik-cene-emniyet-asma-kilit---mor",
    "lowres": [],
-   "family": "f-38mm-plastik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Mor"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "38mm-celik-cene-emniyet-asma-kilit---mor",
@@ -2106,7 +2275,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-celik-cene-emniyet-asma-kilit---mor",
    "lowres": [],
-   "family": "f-38mm-celik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Mor"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "76mm-plastik-cene-emniyet-asma-kilit---kirmizi",
@@ -2265,7 +2447,20 @@
    "lowres": [
     "cats10_n.jpg (187×543)"
    ],
-   "family": "f-76mm-plastik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "renk": [
+     "Kırmızı"
+    ]
+   },
+   "material": "Naylon PA, güvenlik yalıtım malzemesi.",
+   "dims": []
   },
   {
    "id": "76mm-uzun-celik-cene-emniyet-asma-kilit--kirmizi",
@@ -2422,7 +2617,23 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/76mm-uzun-celik-cene-emniyet-asma-kilit--kirmizi",
    "lowres": [],
-   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "cene-tipi": [
+     "Uzun çene"
+    ],
+    "renk": [
+     "Kırmızı"
+    ]
+   },
+   "material": "Bakır Silindir, uzun metal kelepçe, naylon gövde",
+   "dims": []
   },
   {
    "id": "76mm-uzun-celik-cene-emniyet-asma-kilit---sari",
@@ -2579,7 +2790,23 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/76mm-uzun-celik-cene-emniyet-asma-kilit---sari",
    "lowres": [],
-   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "cene-tipi": [
+     "Uzun çene"
+    ],
+    "renk": [
+     "Sarı"
+    ]
+   },
+   "material": "Bakır Silindir, uzun metal kelepçe, naylon gövde",
+   "dims": []
   },
   {
    "id": "76mm-plastik-cene-emniyet-asma-kilit---sari",
@@ -2736,7 +2963,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/76mm-plastik-cene-emniyet-asma-kilit---sari",
    "lowres": [],
-   "family": "f-76mm-plastik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "renk": [
+     "Sarı"
+    ]
+   },
+   "material": "Naylon PA, güvenlik yalıtım malzemesi.",
+   "dims": []
   },
   {
    "id": "76mm-uzun-celik-cene-emniyet-asma-kilit---yesil",
@@ -2893,7 +3133,23 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/76mm-uzun-celik-cene-emniyet-asma-kilit---yesil",
    "lowres": [],
-   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "cene-tipi": [
+     "Uzun çene"
+    ],
+    "renk": [
+     "Yeşil"
+    ]
+   },
+   "material": "Bakır Silindir, uzun metal kelepçe, naylon gövde",
+   "dims": []
   },
   {
    "id": "76mm-plastik-cene-emniyet-asma-kilit---yesil",
@@ -3052,7 +3308,20 @@
    "lowres": [
     "cats14_n.jpg (205×541)"
    ],
-   "family": "f-76mm-plastik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "renk": [
+     "Yeşil"
+    ]
+   },
+   "material": "Naylon PA, güvenlik yalıtım malzemesi.",
+   "dims": []
   },
   {
    "id": "76mm-plastik-cene-emniyet-asma-kilit---siyah",
@@ -3211,7 +3480,20 @@
    "lowres": [
     "cats13_n.jpg (212×557)"
    ],
-   "family": "f-76mm-plastik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "renk": [
+     "Siyah"
+    ]
+   },
+   "material": "Naylon PA, güvenlik yalıtım malzemesi.",
+   "dims": []
   },
   {
    "id": "76mm-uzun-celik-cene-emniyet-asma-kilit-siyah",
@@ -3368,7 +3650,23 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/76mm-uzun-celik-cene-emniyet-asma-kilit-siyah",
    "lowres": [],
-   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "cene-tipi": [
+     "Uzun çene"
+    ],
+    "renk": [
+     "Siyah"
+    ]
+   },
+   "material": "Bakır Silindir, uzun metal kelepçe, naylon gövde",
+   "dims": []
   },
   {
    "id": "76mm-plastik-cene-emniyet-asma-kilit---mavi",
@@ -3527,7 +3825,20 @@
    "lowres": [
     "cats188_n.jpg (195×514)"
    ],
-   "family": "f-76mm-plastik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "renk": [
+     "Mavi"
+    ]
+   },
+   "material": "Naylon PA, güvenlik yalıtım malzemesi.",
+   "dims": []
   },
   {
    "id": "76mm-uzun-celik-cene-emniyet-asma-kilit---mavi",
@@ -3686,7 +3997,23 @@
    "lowres": [
     "cats_n.jpg (212×555)"
    ],
-   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "cene-tipi": [
+     "Uzun çene"
+    ],
+    "renk": [
+     "Mavi"
+    ]
+   },
+   "material": "Bakır Silindir, uzun metal kelepçe, naylon gövde",
+   "dims": []
   },
   {
    "id": "76mm-plastik-cene-emniyet-asma-kilit---mor",
@@ -3845,7 +4172,20 @@
    "lowres": [
     "cats12_n.jpg (206×539)"
    ],
-   "family": "f-76mm-plastik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "renk": [
+     "Mor"
+    ]
+   },
+   "material": "Naylon PA, güvenlik yalıtım malzemesi.",
+   "dims": []
   },
   {
    "id": "76mm-uzun-celik-cene-emniyet-asma-kilit---mor",
@@ -4002,7 +4342,23 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/76mm-uzun-celik-cene-emniyet-asma-kilit---mor",
    "lowres": [],
-   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "cene-tipi": [
+     "Uzun çene"
+    ],
+    "renk": [
+     "Mor"
+    ]
+   },
+   "material": "Bakır Silindir, uzun metal kelepçe, naylon gövde",
+   "dims": []
   },
   {
    "id": "76mm-uzun-celik-cene-emniyet-asma-kilit---turuncu",
@@ -4159,7 +4515,23 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/76mm-uzun-celik-cene-emniyet-asma-kilit---turuncu",
    "lowres": [],
-   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "cene-tipi": [
+     "Uzun çene"
+    ],
+    "renk": [
+     "Turuncu"
+    ]
+   },
+   "material": "Bakır Silindir, uzun metal kelepçe, naylon gövde",
+   "dims": []
   },
   {
    "id": "76mm-plastik-cene-emniyet-asma-kilit---turuncu",
@@ -4257,7 +4629,20 @@
    "lowres": [
     "cats1_n.jpg (231×592)"
    ],
-   "family": "f-76mm-plastik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "renk": [
+     "Turuncu"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "76mm-uzun-celik-cene-emniyet-asma-kilit---kahverengi",
@@ -4357,7 +4742,23 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/76mm-uzun-celik-cene-emniyet-asma-kilit---kahverengi",
    "lowres": [],
-   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "cene-tipi": [
+     "Uzun çene"
+    ],
+    "renk": [
+     "Kahverengi"
+    ]
+   },
+   "material": "Bakır Silindir, uzun metal kelepçe, naylon gövde",
+   "dims": []
   },
   {
    "id": "76mm-uzun-celik-cene-emniyet-asma-kilit---gri",
@@ -4457,7 +4858,23 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/76mm-uzun-celik-cene-emniyet-asma-kilit---gri",
    "lowres": [],
-   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit"
+   "family": "f-76mm-uzun-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "76 mm"
+    ],
+    "cene-tipi": [
+     "Uzun çene"
+    ],
+    "renk": [
+     "Gri"
+    ]
+   },
+   "material": "Bakır Silindir, uzun metal kelepçe, naylon gövde",
+   "dims": []
   },
   {
    "id": "38mm-toz-korumali-plastik-cene-emniyet-asma-kilit---sari",
@@ -4623,7 +5040,23 @@
    "lowres": [
     "cats2_n.jpg (576×301)"
    ],
-   "family": "f-38mm-toz-korumali-plastik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-toz-korumali-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "toz-korumasi": [
+     "Toz korumalı"
+    ],
+    "renk": [
+     "Sarı"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "toz-korumali-38mm-celik-cene-emniyet-asma-kilit---sari",
@@ -4789,7 +5222,23 @@
    "lowres": [
     "cats20_n.jpg (576×301)"
    ],
-   "family": "f-toz-korumali-38mm-celik-cene-emniyet-asma-kilit"
+   "family": "f-toz-korumali-38mm-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "toz-korumasi": [
+     "Toz korumalı"
+    ],
+    "renk": [
+     "Sarı"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "toz-korumali-38mm-celik-cene-emniyet-asma-kilit---mavi",
@@ -4955,7 +5404,23 @@
    "lowres": [
     "cats3_n.jpg (548×294)"
    ],
-   "family": "f-toz-korumali-38mm-celik-cene-emniyet-asma-kilit"
+   "family": "f-toz-korumali-38mm-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "toz-korumasi": [
+     "Toz korumalı"
+    ],
+    "renk": [
+     "Mavi"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "38mm-toz-korumali-plastik-cene-emniyet-asma-kilit---kirmizi",
@@ -5121,7 +5586,23 @@
    "lowres": [
     "cats37_n.jpg (548×294)"
    ],
-   "family": "f-38mm-toz-korumali-plastik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-toz-korumali-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "toz-korumasi": [
+     "Toz korumalı"
+    ],
+    "renk": [
+     "Kırmızı"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "toz-korumali-38mm-celik-cene-emniyet-asma-kilit---kirmizi",
@@ -5287,7 +5768,23 @@
    "lowres": [
     "cats200_n.jpg (576×301)"
    ],
-   "family": "f-toz-korumali-38mm-celik-cene-emniyet-asma-kilit"
+   "family": "f-toz-korumali-38mm-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "toz-korumasi": [
+     "Toz korumalı"
+    ],
+    "renk": [
+     "Kırmızı"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "38mm-toz-korumali-plastik-cene-emniyet-asma-kilit---mavi",
@@ -5453,7 +5950,23 @@
    "lowres": [
     "cats27_n.jpg (576×301)"
    ],
-   "family": "f-38mm-toz-korumali-plastik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-toz-korumali-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "toz-korumasi": [
+     "Toz korumalı"
+    ],
+    "renk": [
+     "Mavi"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "38mm-toz-korumali-plastik-cene-emniyet-asma-kilit---siyah",
@@ -5620,7 +6133,23 @@
     "siyah-plastik_n.JPG (282×599)",
     "cats277_n.jpg (576×301)"
    ],
-   "family": "f-38mm-toz-korumali-plastik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-toz-korumali-plastik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "toz-korumasi": [
+     "Toz korumalı"
+    ],
+    "renk": [
+     "Siyah"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "toz-korumali-38mm-celik-cene-emniyet-asma-kilit---siyah",
@@ -5787,7 +6316,23 @@
     "çelik-siyah_n.JPG (277×578)",
     "cats38_n.jpg (548×294)"
    ],
-   "family": "f-toz-korumali-38mm-celik-cene-emniyet-asma-kilit"
+   "family": "f-toz-korumali-38mm-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "toz-korumasi": [
+     "Toz korumalı"
+    ],
+    "renk": [
+     "Siyah"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "toz-korumali-38mm-celik-cene-emniyet-asma-kilit---yesil",
@@ -5954,7 +6499,23 @@
     "çelik-yeşil_n.JPG (273×505)",
     "cats39_n.jpg (548×294)"
    ],
-   "family": "f-toz-korumali-38mm-celik-cene-emniyet-asma-kilit"
+   "family": "f-toz-korumali-38mm-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "toz-korumasi": [
+     "Toz korumalı"
+    ],
+    "renk": [
+     "Yeşil"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "ince-celik-cene-emniyet-asma-kilit---sari",
@@ -6116,7 +6677,20 @@
    "lowres": [
     "LS-G72-YLW_n.jpg (431×448)"
    ],
-   "family": "f-ince-celik-cene-emniyet-asma-kilit"
+   "family": "f-ince-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-tipi": [
+     "İnce çene"
+    ],
+    "renk": [
+     "Sarı"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "ince-celik-cene-emniyet-asma-kilit---kirmizi",
@@ -6276,7 +6850,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/ince-celik-cene-emniyet-asma-kilit---kirmizi",
    "lowres": [],
-   "family": "f-ince-celik-cene-emniyet-asma-kilit"
+   "family": "f-ince-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-tipi": [
+     "İnce çene"
+    ],
+    "renk": [
+     "Kırmızı"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "38mm-plastik-cene-emniyet-asma-kilit",
@@ -6432,7 +7019,17 @@
    "source_url": "https://www.incloto.com/tr/urun/38mm-plastik-cene-emniyet-asma-kilit",
    "lowres": [
     "LS-G71N-RED_n.jpg (538×538)"
-   ]
+   ],
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ]
+   },
+   "material": "Bakır Silindir, çelik kaplama krom zincir, naylon gövde.",
+   "dims": []
   },
   {
    "id": "4mm-ince-plastik-38mm-emniyet-asma-kilit---beyaz",
@@ -6590,7 +7187,23 @@
    "source_url": "https://www.incloto.com/tr/urun/4mm-ince-plastik-38mm-emniyet-asma-kilit---beyaz",
    "lowres": [
     "LS-G78N-WHT_n.jpg (324×556)"
-   ]
+   ],
+   "attrs": {
+    "cene-malzemesi": [
+     "Plastik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "cene-tipi": [
+     "İnce çene"
+    ],
+    "renk": [
+     "Beyaz"
+    ]
+   },
+   "material": "Bakır Silindir, çelik kaplama krom zincir, naylon gövde.",
+   "dims": []
   },
   {
    "id": "kisa-govde-25mm-celik-cene-emniyet-asma-kilit",
@@ -6740,7 +7353,20 @@
     "u-kisa-govde-25mm-celik-cene-emniyet-asma-kilit"
    ],
    "source_url": "https://www.incloto.com/tr/urun/kisa-govde-25mm-celik-cene-emniyet-asma-kilit",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "25 mm"
+    ],
+    "kilit-tipi": [
+     "Kısa gövde"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "38mm-celik-cene-emniyet-asma-kilit---gri",
@@ -6840,7 +7466,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-celik-cene-emniyet-asma-kilit---gri",
    "lowres": [],
-   "family": "f-38mm-celik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Gri"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "38mm-celik-cene-emniyet-asma-kilit---kahverengi",
@@ -6940,7 +7579,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/38mm-celik-cene-emniyet-asma-kilit---kahverengi",
    "lowres": [],
-   "family": "f-38mm-celik-cene-emniyet-asma-kilit"
+   "family": "f-38mm-celik-cene-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik"
+    ],
+    "cene-uzunlugu": [
+     "38 mm"
+    ],
+    "renk": [
+     "Kahverengi"
+    ]
+   },
+   "material": "Kablo Silindiri, kelepçeli çelik kaplamalı krom, naylon gövde.",
+   "dims": []
   },
   {
    "id": "aluminyum-alasimli-kare-tip-asma-kilitler---kirmizi",
@@ -7080,7 +7732,17 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/aluminyum-alasimli-kare-tip-asma-kilitler---kirmizi",
    "lowres": [],
-   "family": "f-aluminyum-alasimli-kare-tip-asma-kilitler"
+   "family": "f-aluminyum-alasimli-kare-tip-asma-kilitler",
+   "attrs": {
+    "kilit-tipi": [
+     "Kare tip (alüminyum alaşımlı)"
+    ],
+    "renk": [
+     "Kırmızı"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "aluminyum-alasimli-kare-tip-asma-kilitler---kirmizi---sari",
@@ -7215,7 +7877,18 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/aluminyum-alasimli-kare-tip-asma-kilitler---kirmizi---sari",
    "lowres": [],
-   "family": "f-aluminyum-alasimli-kare-tip-asma-kilitler"
+   "family": "f-aluminyum-alasimli-kare-tip-asma-kilitler",
+   "attrs": {
+    "kilit-tipi": [
+     "Kare tip (alüminyum alaşımlı)"
+    ],
+    "renk": [
+     "Kırmızı",
+     "Sarı"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "aluminyum-alasimli-kare-tip-asma-kilitler---kirmizi---mavi",
@@ -7338,7 +8011,18 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/aluminyum-alasimli-kare-tip-asma-kilitler---kirmizi---mavi",
    "lowres": [],
-   "family": "f-aluminyum-alasimli-kare-tip-asma-kilitler"
+   "family": "f-aluminyum-alasimli-kare-tip-asma-kilitler",
+   "attrs": {
+    "kilit-tipi": [
+     "Kare tip (alüminyum alaşımlı)"
+    ],
+    "renk": [
+     "Kırmızı",
+     "Mavi"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "aluminyum-alasimli-kare-tip-asma-kilitler---kirmizi---yesil",
@@ -7455,7 +8139,18 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/aluminyum-alasimli-kare-tip-asma-kilitler---kirmizi---yesil",
    "lowres": [],
-   "family": "f-aluminyum-alasimli-kare-tip-asma-kilitler"
+   "family": "f-aluminyum-alasimli-kare-tip-asma-kilitler",
+   "attrs": {
+    "kilit-tipi": [
+     "Kare tip (alüminyum alaşımlı)"
+    ],
+    "renk": [
+     "Kırmızı",
+     "Yeşil"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "plastik-govde-celik-kablo-emniyet-asma-kilit---gri",
@@ -7555,7 +8250,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/plastik-govde-celik-kablo-emniyet-asma-kilit---gri",
    "lowres": [],
-   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit"
+   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik kablo"
+    ],
+    "kilit-tipi": [
+     "Kablolu (plastik gövde)"
+    ],
+    "renk": [
+     "Gri"
+    ]
+   },
+   "material": "Bakır Silindir, kablo kelepçesi, naylon gövde.",
+   "dims": []
   },
   {
    "id": "plastik-govde-celik-kablo-emniyet-asma-kilit--kahverengi",
@@ -7735,7 +8443,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/plastik-govde-celik-kablo-emniyet-asma-kilit--kahverengi",
    "lowres": [],
-   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit"
+   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik kablo"
+    ],
+    "kilit-tipi": [
+     "Kablolu (plastik gövde)"
+    ],
+    "renk": [
+     "Kahverengi"
+    ]
+   },
+   "material": "Bakır Silindir, kablo kelepçesi, naylon gövde.",
+   "dims": []
   },
   {
    "id": "plastik-govde-celik-kablo-emniyet-asma-kilit--kirmizi",
@@ -7915,7 +8636,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/plastik-govde-celik-kablo-emniyet-asma-kilit--kirmizi",
    "lowres": [],
-   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit"
+   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik kablo"
+    ],
+    "kilit-tipi": [
+     "Kablolu (plastik gövde)"
+    ],
+    "renk": [
+     "Kırmızı"
+    ]
+   },
+   "material": "Bakır Silindir, kablo kelepçesi, naylon gövde.",
+   "dims": []
   },
   {
    "id": "plastik-govde-celik-kablo-emniyet-asma-kilit---siyah",
@@ -8095,7 +8829,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/plastik-govde-celik-kablo-emniyet-asma-kilit---siyah",
    "lowres": [],
-   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit"
+   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik kablo"
+    ],
+    "kilit-tipi": [
+     "Kablolu (plastik gövde)"
+    ],
+    "renk": [
+     "Siyah"
+    ]
+   },
+   "material": "Bakır Silindir, kablo kelepçesi, naylon gövde.",
+   "dims": []
   },
   {
    "id": "plastik-govde-celik-kablo-emniyet-asma-kilit---turuncu",
@@ -8261,7 +9008,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/plastik-govde-celik-kablo-emniyet-asma-kilit---turuncu",
    "lowres": [],
-   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit"
+   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik kablo"
+    ],
+    "kilit-tipi": [
+     "Kablolu (plastik gövde)"
+    ],
+    "renk": [
+     "Turuncu"
+    ]
+   },
+   "material": "Bakır Silindir, kablo kelepçesi, naylon gövde.",
+   "dims": []
   },
   {
    "id": "plastik-govde-celik-kablo-emniyet-asma-kilit---mavi",
@@ -8441,7 +9201,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/plastik-govde-celik-kablo-emniyet-asma-kilit---mavi",
    "lowres": [],
-   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit"
+   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik kablo"
+    ],
+    "kilit-tipi": [
+     "Kablolu (plastik gövde)"
+    ],
+    "renk": [
+     "Mavi"
+    ]
+   },
+   "material": "Bakır Silindir, kablo kelepçesi, naylon gövde.",
+   "dims": []
   },
   {
    "id": "plastik-govde-celik-kablo-emniyet-asma-kilit---mor",
@@ -8621,7 +9394,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/plastik-govde-celik-kablo-emniyet-asma-kilit---mor",
    "lowres": [],
-   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit"
+   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik kablo"
+    ],
+    "kilit-tipi": [
+     "Kablolu (plastik gövde)"
+    ],
+    "renk": [
+     "Mor"
+    ]
+   },
+   "material": "Bakır Silindir, kablo kelepçesi, naylon gövde.",
+   "dims": []
   },
   {
    "id": "plastik-govde-celik-kablo-emniyet-asma-kilit---yesil",
@@ -8801,7 +9587,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/plastik-govde-celik-kablo-emniyet-asma-kilit---yesil",
    "lowres": [],
-   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit"
+   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik kablo"
+    ],
+    "kilit-tipi": [
+     "Kablolu (plastik gövde)"
+    ],
+    "renk": [
+     "Yeşil"
+    ]
+   },
+   "material": "Bakır Silindir, kablo kelepçesi, naylon gövde.",
+   "dims": []
   },
   {
    "id": "plastik-govde-celik-kablo-emniyet-asma-kilit---sari",
@@ -8981,7 +9780,20 @@
    ],
    "source_url": "https://www.incloto.com/tr/urun/plastik-govde-celik-kablo-emniyet-asma-kilit---sari",
    "lowres": [],
-   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit"
+   "family": "f-plastik-govde-celik-kablo-emniyet-asma-kilit",
+   "attrs": {
+    "cene-malzemesi": [
+     "Çelik kablo"
+    ],
+    "kilit-tipi": [
+     "Kablolu (plastik gövde)"
+    ],
+    "renk": [
+     "Sarı"
+    ]
+   },
+   "material": "Bakır Silindir, kablo kelepçesi, naylon gövde.",
+   "dims": []
   },
   {
    "id": "universal-mcb-minyatur-salter-kilitleme-ekipmani",
@@ -9065,7 +9877,17 @@
    "source_url": "https://www.incloto.com/tr/urun/universal-mcb-minyatur-salter-kilitleme-ekipmani",
    "lowres": [
     "LS-D2394_n.jpg (482×480)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Minyatür devre kesici (MCB)"
+    ],
+    "model": [
+     "Universal"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "universal-minyatur-salter-kilitleme-ekipmani",
@@ -9151,7 +9973,17 @@
    "lowres": [
     "D05-1-R_n.jpg (300×300)",
     "D05-1-1-R_n.jpg (200×200)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Minyatür devre kesici (MCB)"
+    ],
+    "model": [
+     "Universal"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "universal-devre-kesici-kilitleme-aparati",
@@ -9263,7 +10095,19 @@
     "u-universal-devre-kesici-kilitleme-aparati"
    ],
    "source_url": "https://www.incloto.com/tr/urun/universal-devre-kesici-kilitleme-aparati",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "model": [
+     "Universal"
+    ]
+   },
+   "material": "Darbelere ve aşınmaya dayanıklı yüksek mukavemetli mühendislik plastiği (PA / naylon)",
+   "dims": [
+    [
+     "Kilit Deliği Çapı",
+     "≤ 7 mm (standart LOTO asma kilitlerle uyumlu)"
+    ]
+   ]
   },
   {
    "id": "minyatur-devre-kesici-kilitleme-ekipmani-pos",
@@ -9350,7 +10194,17 @@
     "u-minyatur-devre-kesici-kilitleme-ekipmani-pos"
    ],
    "source_url": "https://www.incloto.com/tr/urun/minyatur-devre-kesici-kilitleme-ekipmani-pos",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kesici-tipi": [
+     "Minyatür devre kesici (MCB)"
+    ],
+    "model": [
+     "POS"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "minyatur-salter-kilitleme-ekipmani-pis",
@@ -9444,7 +10298,17 @@
    "source_url": "https://www.incloto.com/tr/urun/minyatur-salter-kilitleme-ekipmani-pis",
    "lowres": [
     "D02_n.jpg (392×307)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Minyatür devre kesici (MCB)"
+    ],
+    "model": [
+     "PIS"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "buyuk-boy-kompakt-salter-kilitleme-ekipmani",
@@ -9523,7 +10387,17 @@
    "source_url": "https://www.incloto.com/tr/urun/buyuk-boy-kompakt-salter-kilitleme-ekipmani",
    "lowres": [
     "D05-5-5-R_n.jpg (340×340)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Kompakt şalter (MCCB)"
+    ],
+    "boyut": [
+     "Büyük boy"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "minyatur-salter-kilitleme-devre-kesici-ekipmani-pow",
@@ -9609,7 +10483,17 @@
     "u-minyatur-salter-kilitleme-devre-kesici-ekipmani-pow"
    ],
    "source_url": "https://www.incloto.com/tr/urun/minyatur-salter-kilitleme-devre-kesici-ekipmani-pow",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kesici-tipi": [
+     "Minyatür devre kesici (MCB)"
+    ],
+    "model": [
+     "POW"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "120---277v-kucuk-boy-kompakt-salter-kilitleme-ekipmani",
@@ -9692,7 +10576,20 @@
     "u-120-277v-kucuk-boy-kompakt-salter-kilitleme-ekipmani"
    ],
    "source_url": "https://www.incloto.com/tr/urun/120---277v-kucuk-boy-kompakt-salter-kilitleme-ekipmani",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kesici-tipi": [
+     "Kompakt şalter (MCCB)"
+    ],
+    "boyut": [
+     "Küçük boy"
+    ],
+    "gerilim": [
+     "120 / 277 V"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "saglam-polipropilen-devre-kesici-kilitleme4",
@@ -9775,7 +10672,17 @@
     "u-480-600v-kompakt-salter-kilitleme-ekipmani"
    ],
    "source_url": "https://www.incloto.com/tr/urun/saglam-polipropilen-devre-kesici-kilitleme4",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kesici-tipi": [
+     "Kompakt şalter (MCCB)"
+    ],
+    "gerilim": [
+     "480 – 600 V"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "buyuk-boy-kompakt-salter-kilitleme-ekipmani--600v-ve-ustu-",
@@ -9857,7 +10764,20 @@
     "u-buyuk-boy-kompakt-salter-kilitleme-ekipmani-600v-ve-ustu"
    ],
    "source_url": "https://www.incloto.com/tr/urun/buyuk-boy-kompakt-salter-kilitleme-ekipmani--600v-ve-ustu-",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kesici-tipi": [
+     "Kompakt şalter (MCCB)"
+    ],
+    "boyut": [
+     "Büyük boy"
+    ],
+    "gerilim": [
+     "600 V ve üstü"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kompakt-sigorta-kilitleme-ekipmani-multi-pole-3-fazli-kilitleme-ekipmani",
@@ -9937,7 +10857,17 @@
     "u-kompakt-sigorta-kilitleme-ekipmani-multi-pole-3-fazli-kilitleme-ekipma"
    ],
    "source_url": "https://www.incloto.com/tr/urun/kompakt-sigorta-kilitleme-ekipmani-multi-pole-3-fazli-kilitleme-ekipmani",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kesici-tipi": [
+     "Kompakt şalter (MCCB)"
+    ],
+    "model": [
+     "Çok kutuplu (3 faz)"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kompakt-salter-kilitleme-ekipmani---kucuk-boy",
@@ -10021,7 +10951,17 @@
    "source_url": "https://www.incloto.com/tr/urun/kompakt-salter-kilitleme-ekipmani---kucuk-boy",
    "lowres": [
     "bd-d17-1_n.jpg (516×422)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Kompakt şalter (MCCB)"
+    ],
+    "boyut": [
+     "Küçük boy"
+    ]
+   },
+   "material": "döküm alüminyum alaşım ve naylon abs ve metal sprey",
+   "dims": []
   },
   {
    "id": "kompakt-salter-kilitleme-ekipmani---buyuk-boy",
@@ -10107,7 +11047,17 @@
    "source_url": "https://www.incloto.com/tr/urun/kompakt-salter-kilitleme-ekipmani---buyuk-boy",
    "lowres": [
     "D18-14_n.jpg (492×490)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Kompakt şalter (MCCB)"
+    ],
+    "boyut": [
+     "Büyük boy"
+    ]
+   },
+   "material": "döküm alüminyum alaşım ve naylon abs ve metal sprey",
+   "dims": []
   },
   {
    "id": "vidali-minyatur-devre-kesici-ekipmani",
@@ -10195,7 +11145,17 @@
    "source_url": "https://www.incloto.com/tr/urun/vidali-minyatur-devre-kesici-ekipmani",
    "lowres": [
     "D14-1_n.jpg (499×250)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Minyatür devre kesici (MCB)"
+    ],
+    "mekanizma": [
+     "Vidalı"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "aluminyum-mcb-devre-kesici-kilitleme-ekipmani",
@@ -10299,6 +11259,21 @@
    "source_url": "https://www.incloto.com/tr/urun/aluminyum-mcb-devre-kesici-kilitleme-ekipmani",
    "lowres": [
     "LS-D269_n.jpg (593×392)"
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Minyatür devre kesici (MCB)"
+    ],
+    "malzeme": [
+     "Alüminyum"
+    ]
+   },
+   "material": "Alüminyum",
+   "dims": [
+    [
+     "Boyut",
+     "24.7mm uzunluk * 17.5mm genişlik * 8mm yükseklik"
+    ]
    ]
   },
   {
@@ -10368,7 +11343,17 @@
     "u-480v-ila-600v-cubuk-salter-kilitleme-ekipmani"
    ],
    "source_url": "https://www.incloto.com/tr/urun/480v-ila-600v-cubuk-salter-kilitleme-ekipmani",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kesici-tipi": [
+     "Bıçak / çubuk şalter"
+    ],
+    "gerilim": [
+     "480 – 600 V"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "minyatur-devre-kesici-kilitleme-ekipmani-tblo",
@@ -10454,7 +11439,17 @@
     "u-minyatur-devre-kesici-kilitleme-ekipmani-tblo"
    ],
    "source_url": "https://www.incloto.com/tr/urun/minyatur-devre-kesici-kilitleme-ekipmani-tblo",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kesici-tipi": [
+     "Minyatür devre kesici (MCB)"
+    ],
+    "model": [
+     "TBLO"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "pano-kapaklari--butonlar-ve-salter-kollari-kilitleme-ekipmanlari",
@@ -10584,7 +11579,14 @@
     "LS-D81-4_n.jpg (505×443)",
     "LS-D81-2_n.jpg (466×271)",
     "LS-D81-1_n.jpg (306×224)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Pano kapağı, buton ve şalter kolu"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kalipli-minyatur-devre-kesici-kilitleme-ekipmani",
@@ -10663,6 +11665,18 @@
    "source_url": "https://www.incloto.com/tr/urun/kalipli-minyatur-devre-kesici-kilitleme-ekipmani",
    "lowres": [
     "LS-D05-2-RED_n.jpg (287×415)"
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Minyatür devre kesici (MCB)"
+    ]
+   },
+   "material": "",
+   "dims": [
+    [
+     "Boyutlar",
+     "51mm * 25mm * 23mm geniş"
+    ]
    ]
   },
   {
@@ -10733,7 +11747,17 @@
     "u-universal-bicak-emniyet-kilitleme-cubugu"
    ],
    "source_url": "https://www.incloto.com/tr/urun/universal-bicak-emniyet-kilitleme-cubugu",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kesici-tipi": [
+     "Bıçak / çubuk şalter"
+    ],
+    "model": [
+     "Universal"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "sikistirmali-kompakt-salter-kilitleme-ekipmani",
@@ -10807,7 +11831,17 @@
    "source_url": "https://www.incloto.com/tr/urun/sikistirmali-kompakt-salter-kilitleme-ekipmani",
    "lowres": [
     "LS-D16_n.jpg (450×450)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Kompakt şalter (MCCB)"
+    ],
+    "mekanizma": [
+     "Sıkıştırmalı"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "yapistirmali-kol-kilitleme-aparati",
@@ -10877,7 +11911,17 @@
    "source_url": "https://www.incloto.com/tr/urun/yapistirmali-kol-kilitleme-aparati",
    "lowres": [
     "LS-D25_n.jpg (331×344)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Şalter kolu"
+    ],
+    "mekanizma": [
+     "Yapışkanlı"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "yapiskanli-acil-stop-buton-kilitleme-ekipmani",
@@ -10955,7 +11999,17 @@
    "source_url": "https://www.incloto.com/tr/urun/yapiskanli-acil-stop-buton-kilitleme-ekipmani",
    "lowres": [
     "LS-D53_n.jpg (549×411)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Acil stop butonu"
+    ],
+    "mekanizma": [
+     "Yapışkanlı"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "acil-stop-buton-kilitleme-ekipmani6",
@@ -11027,7 +12081,14 @@
    "source_url": "https://www.incloto.com/tr/urun/acil-stop-buton-kilitleme-ekipmani6",
    "lowres": [
     "LS-D54_n.jpg (381×353)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Acil stop butonu"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "7",
@@ -11097,7 +12158,14 @@
     "u-acil-stop-buton-kilitleme-ekipmani-3"
    ],
    "source_url": "https://www.incloto.com/tr/urun/7",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kesici-tipi": [
+     "Acil stop butonu"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "acil-stop-buton-kilitleme-ekipmani",
@@ -11167,7 +12235,14 @@
     "u-acil-stop-buton-kilitleme-ekipmani-3"
    ],
    "source_url": "https://www.incloto.com/tr/urun/acil-stop-buton-kilitleme-ekipmani",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kesici-tipi": [
+     "Acil stop butonu"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "buyuk-boy-acil-soket-kilitleme-ekipmani",
@@ -11236,7 +12311,17 @@
    "source_url": "https://www.incloto.com/tr/urun/buyuk-boy-acil-soket-kilitleme-ekipmani",
    "lowres": [
     "LS-D63_n.jpg (544×577)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Soket"
+    ],
+    "boyut": [
+     "Büyük boy"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "soket-kapagi-kilitleme-ekipmani",
@@ -11309,7 +12394,14 @@
    "source_url": "https://www.incloto.com/tr/urun/soket-kapagi-kilitleme-ekipmani",
    "lowres": [
     "LS-D637_n.jpg (516×381)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Soket"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "saglam-polipropilen-devre-kesici-kilitleme",
@@ -11375,7 +12467,14 @@
     "u-saglam-polipropilen-devre-kesici-kilitleme"
    ],
    "source_url": "https://www.incloto.com/tr/urun/saglam-polipropilen-devre-kesici-kilitleme",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "malzeme": [
+     "Polipropilen"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "ls-d05-4",
@@ -11445,7 +12544,10 @@
    "source_url": "https://www.incloto.com/tr/urun/ls-d05-4",
    "lowres": [
     "LS-D05-4_n.jpg (562×275)"
-   ]
+   ],
+   "attrs": {},
+   "material": "",
+   "dims": []
   },
   {
    "id": "yeni-tasarim-minyatur-devre-kesici-ekipmani",
@@ -11514,7 +12616,14 @@
    "source_url": "https://www.incloto.com/tr/urun/yeni-tasarim-minyatur-devre-kesici-ekipmani",
    "lowres": [
     "LS-D27_n.jpg (443×402)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Minyatür devre kesici (MCB)"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "cift-basli-basit-devre-kesici-ekipmani",
@@ -11585,7 +12694,10 @@
    "source_url": "https://www.incloto.com/tr/urun/cift-basli-basit-devre-kesici-ekipmani",
    "lowres": [
     "LS-D05-61_n.jpg (434×370)"
-   ]
+   ],
+   "attrs": {},
+   "material": "",
+   "dims": []
   },
   {
    "id": "mcb-kalipli-elektrik-devre-kesici-ekipmani",
@@ -11655,7 +12767,14 @@
    "source_url": "https://www.incloto.com/tr/urun/mcb-kalipli-elektrik-devre-kesici-ekipmani",
    "lowres": [
     "LS-D05-38_n.jpg (374×236)"
-   ]
+   ],
+   "attrs": {
+    "kesici-tipi": [
+     "Minyatür devre kesici (MCB)"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "42",
@@ -11708,7 +12827,17 @@
     "u-endustriyel-guvenlik-celik-yalitim-kablo-kilitleme-ekipmani-2"
    ],
    "source_url": "https://www.incloto.com/tr/urun/42",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kablo-malzemesi": [
+     "Çelik"
+    ],
+    "kaplama": [
+     "Yalıtımlı"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "tekerlek-tip-2mtr-vinil-kapli-kablo-kilitleme-ekipmani",
@@ -11764,7 +12893,20 @@
     "u-tekerlek-tip-2mtr-vinil-kapli-kablo-kilitleme-ekipmani"
    ],
    "source_url": "https://www.incloto.com/tr/urun/tekerlek-tip-2mtr-vinil-kapli-kablo-kilitleme-ekipmani",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "urun-tipi": [
+     "Tekerlek tip"
+    ],
+    "kaplama": [
+     "Vinil kaplı"
+    ],
+    "kablo-uzunlugu": [
+     "2 m"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "2-4-metre-paslanmaz-celik-kablo-guvenlik-kablosu-kilidi",
@@ -11811,7 +12953,20 @@
     "u-2-4-metre-paslanmaz-celik-kablo-guvenlik-kablosu-kilidi"
    ],
    "source_url": "https://www.incloto.com/tr/urun/2-4-metre-paslanmaz-celik-kablo-guvenlik-kablosu-kilidi",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "urun-tipi": [
+     "Kablo güvenlik kilidi"
+    ],
+    "kablo-malzemesi": [
+     "Paslanmaz çelik"
+    ],
+    "kablo-uzunlugu": [
+     "2,4 m"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "paslanmaz-celik-cok-amacli-kablo-kilitleme-ekipmani",
@@ -11859,7 +13014,17 @@
     "u-paslanmaz-celik-cok-amacli-kablo-kilitleme-ekipmani"
    ],
    "source_url": "https://www.incloto.com/tr/urun/paslanmaz-celik-cok-amacli-kablo-kilitleme-ekipmani",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "urun-tipi": [
+     "Çok amaçlı"
+    ],
+    "kablo-malzemesi": [
+     "Paslanmaz çelik"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "otomatik-geri-cekilebilir-kablo-kilitleme",
@@ -11929,6 +13094,22 @@
    "source_url": "https://www.incloto.com/tr/urun/otomatik-geri-cekilebilir-kablo-kilitleme",
    "lowres": [
     "LS-L41_n.jpg (436×374)"
+   ],
+   "attrs": {
+    "urun-tipi": [
+     "Otomatik geri çekilebilir"
+    ]
+   },
+   "material": "Otomatik geri çekilebilir kablo kilitleme, Polikarbonat Plastik (PC), darbe dayanımı, aşındırıcı dayanımdan yapılmıştır. ısı direnci, düşük sıcaklık, -35 ℃ ila 85 ℃ sıcaklığa dayanabilir",
+   "dims": [
+    [
+     "Kablo Çapı",
+     "2.0mm"
+    ],
+    [
+     "Asma kilit kelepçe çapı",
+     "≤7mm"
+    ]
    ]
   },
   {
@@ -11991,7 +13172,17 @@
    "source_url": "https://www.incloto.com/tr/urun/endustriyel-guvenlik-celik-yalitim-kablo-kilitleme-ekipmani",
    "lowres": [
     "LS-L02-1_n.jpg (441×381)"
-   ]
+   ],
+   "attrs": {
+    "kablo-malzemesi": [
+     "Çelik"
+    ],
+    "kaplama": [
+     "Yalıtımlı"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kablo-guvenlik-kilidi",
@@ -12041,7 +13232,14 @@
    "source_url": "https://www.incloto.com/tr/urun/kablo-guvenlik-kilidi",
    "lowres": [
     "LS-L21_n.jpg (481×453)"
-   ]
+   ],
+   "attrs": {
+    "urun-tipi": [
+     "Kablo güvenlik kilidi"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "6-delikli-cok-amacli-kablo-kilitleme-ekipmani",
@@ -12089,7 +13287,17 @@
     "u-6-delikli-cok-amacli-kablo-kilitleme-ekipmani"
    ],
    "source_url": "https://www.incloto.com/tr/urun/6-delikli-cok-amacli-kablo-kilitleme-ekipmani",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "urun-tipi": [
+     "Çok amaçlı"
+    ],
+    "delik": [
+     "6 delikli"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "2m-kilifli-kablo-ile-cok-amacli-kablo-kilidi",
@@ -12150,7 +13358,25 @@
     "u-2m-kilifli-kablo-ile-cok-amacli-kablo-kilidi"
    ],
    "source_url": "https://www.incloto.com/tr/urun/2m-kilifli-kablo-ile-cok-amacli-kablo-kilidi",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "urun-tipi": [
+     "Çok amaçlı"
+    ],
+    "kaplama": [
+     "Kılıflı"
+    ],
+    "kablo-uzunlugu": [
+     "2 m"
+    ]
+   },
+   "material": "Darbe Modifiye Cam Dolgulu Naylon",
+   "dims": [
+    [
+     "kablo boyutu",
+     "3.8 m çapında 2m."
+    ]
+   ]
   },
   {
    "id": "cok-amacli-vinil-kapli-kablo-kilitleme-ekipmani",
@@ -12200,7 +13426,17 @@
     "u-cok-amacli-vinil-kapli-kablo-kilitleme-ekipmani"
    ],
    "source_url": "https://www.incloto.com/tr/urun/cok-amacli-vinil-kapli-kablo-kilitleme-ekipmani",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "urun-tipi": [
+     "Çok amaçlı"
+    ],
+    "kaplama": [
+     "Vinil kaplı"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "akrep-tip-6-delikli-kablo-kilidi-",
@@ -12251,7 +13487,17 @@
    "source_url": "https://www.incloto.com/tr/urun/akrep-tip-6-delikli-kablo-kilidi-",
    "lowres": [
     "LS-L22_n.jpg (550×550)"
-   ]
+   ],
+   "attrs": {
+    "urun-tipi": [
+     "Akrep tip"
+    ],
+    "delik": [
+     "6 delikli"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "cok-fonksiyonlu-ayarlanabilir-paslanmaz-celik-kablo-kilitleme-ekipmani",
@@ -12305,7 +13551,18 @@
    "source_url": "https://www.incloto.com/tr/urun/cok-fonksiyonlu-ayarlanabilir-paslanmaz-celik-kablo-kilitleme-ekipmani",
    "lowres": [
     "LS-L42_n.jpg (550×550)"
-   ]
+   ],
+   "attrs": {
+    "urun-tipi": [
+     "Çok amaçlı",
+     "Ayarlanabilir"
+    ],
+    "kablo-malzemesi": [
+     "Paslanmaz çelik"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "ayarlanabilir-paslanmaz-celik-kablo-kilitleme-ekipmani-",
@@ -12352,7 +13609,17 @@
     "u-ayarlanabilir-paslanmaz-celik-kablo-kilitleme-ekipmani"
    ],
    "source_url": "https://www.incloto.com/tr/urun/ayarlanabilir-paslanmaz-celik-kablo-kilitleme-ekipmani-",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "urun-tipi": [
+     "Ayarlanabilir"
+    ],
+    "kablo-malzemesi": [
+     "Paslanmaz çelik"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "ayarlanabilir-kuresel-vana-kilitleme-ekipmani-kucuk-boy",
@@ -12411,7 +13678,20 @@
    "source_url": "https://www.incloto.com/tr/urun/ayarlanabilir-kuresel-vana-kilitleme-ekipmani-kucuk-boy",
    "lowres": [
     "LS-F019_n.jpg (512×512)"
-   ]
+   ],
+   "attrs": {
+    "vana-tipi": [
+     "Küresel vana"
+    ],
+    "olcu": [
+     "Küçük boy"
+    ],
+    "ekipman-tipi": [
+     "Ayarlanabilir"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "cekme-kollu-kelebek-vana-kilitleme-aparati",
@@ -12501,7 +13781,17 @@
     "u-cekme-kollu-kelebek-vana-kilitleme-aparati"
    ],
    "source_url": "https://www.incloto.com/tr/urun/cekme-kollu-kelebek-vana-kilitleme-aparati",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Kelebek vana"
+    ],
+    "ekipman-tipi": [
+     "Kollu"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "13mm-70mm-bariyerli-kucuk-boy-kuresel-vana-kilitleme-ekipmani",
@@ -12591,7 +13881,20 @@
     "u-13mm-70mm-bariyerli-kucuk-boy-kuresel-vana-kilitleme-ekipmani"
    ],
    "source_url": "https://www.incloto.com/tr/urun/13mm-70mm-bariyerli-kucuk-boy-kuresel-vana-kilitleme-ekipmani",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Küresel vana"
+    ],
+    "olcu": [
+     "Küçük boy"
+    ],
+    "ekipman-tipi": [
+     "Bariyerli"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "ayarlanabilir-kuresel-vana-kilitleme-ekipmani-buyuk-boy",
@@ -12651,7 +13954,20 @@
     "u-ayarlanabilir-kuresel-vana-kilitleme-ekipmani-buyuk-boy"
    ],
    "source_url": "https://www.incloto.com/tr/urun/ayarlanabilir-kuresel-vana-kilitleme-ekipmani-buyuk-boy",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Küresel vana"
+    ],
+    "olcu": [
+     "Büyük boy"
+    ],
+    "ekipman-tipi": [
+     "Ayarlanabilir"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "ayarlanabilir-kuresel-vana-kilitleme-ekipmani7",
@@ -12724,7 +14040,17 @@
     "u-ayarlanabilir-kuresel-vana-kilitleme-ekipmani-2"
    ],
    "source_url": "https://www.incloto.com/tr/urun/ayarlanabilir-kuresel-vana-kilitleme-ekipmani7",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Küresel vana"
+    ],
+    "ekipman-tipi": [
+     "Ayarlanabilir"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "ayarlanabilir-kuresel-vana-kilitleme-ekipmani9",
@@ -12784,7 +14110,17 @@
     "u-ayarlanabilir-kuresel-vana-kilitleme-ekipmani-2"
    ],
    "source_url": "https://www.incloto.com/tr/urun/ayarlanabilir-kuresel-vana-kilitleme-ekipmani9",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Küresel vana"
+    ],
+    "ekipman-tipi": [
+     "Ayarlanabilir"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "dayanikli-polipropilen-surgulu-vana-kilitleme-ekipmanlari",
@@ -12866,7 +14202,22 @@
     "u-dayanikli-polipropilen-surgulu-vana-kilitleme-ekipmanlari-2"
    ],
    "source_url": "https://www.incloto.com/tr/urun/dayanikli-polipropilen-surgulu-vana-kilitleme-ekipmanlari",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Sürgülü vana"
+    ],
+    "malzeme": [
+     "Polipropilen"
+    ]
+   },
+   "material": "üstün darbe ve kimyasal direnç için dayanıklı polipropilen",
+   "dims": [
+    [
+     "Uygulamalı Boyut",
+     "2,5 cm'den 45 cm'ye kadar simit vanaları kilitler"
+    ]
+   ]
   },
   {
    "id": "-celik-kuresel-vana-kilitleme-ekipmani-buyuk-boy",
@@ -12929,7 +14280,20 @@
     "u-celik-kuresel-vana-kilitleme-ekipmani-buyuk-boy"
    ],
    "source_url": "https://www.incloto.com/tr/urun/-celik-kuresel-vana-kilitleme-ekipmani-buyuk-boy",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Küresel vana"
+    ],
+    "olcu": [
+     "Büyük boy"
+    ],
+    "malzeme": [
+     "Çelik"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "-celik-kuresel-vana-kilitleme-ekipmani-kucuk-boy7",
@@ -12996,7 +14360,29 @@
     "u-celik-kuresel-vana-kilitleme-ekipmani-kucuk-boy"
    ],
    "source_url": "https://www.incloto.com/tr/urun/-celik-kuresel-vana-kilitleme-ekipmani-kucuk-boy7",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Küresel vana"
+    ],
+    "olcu": [
+     "Küçük boy"
+    ],
+    "malzeme": [
+     "Çelik"
+    ]
+   },
+   "material": "",
+   "dims": [
+    [
+     "Uygulanan boyut",
+     "iki boyut, 76,2 mm'ye (3 ”) kadar çoğu vanaya uyar."
+    ],
+    [
+     "Kelepçe maksimum çapı",
+     "10mm"
+    ]
+   ]
   },
   {
    "id": "demir-cubuklu-universal-vana-kilitleme-ekipmani",
@@ -13055,7 +14441,20 @@
     "u-demir-cubuklu-universal-vana-kilitleme-ekipmani"
    ],
    "source_url": "https://www.incloto.com/tr/urun/demir-cubuklu-universal-vana-kilitleme-ekipmani",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Universal"
+    ],
+    "ekipman-tipi": [
+     "Çubuklu"
+    ],
+    "malzeme": [
+     "Demir"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "1-8mtr-kablo-ile-universal-vana-kilitleme-ekipmani",
@@ -13114,7 +14513,17 @@
     "u-1-8mtr-kablo-ile-universal-vana-kilitleme-ekipmani"
    ],
    "source_url": "https://www.incloto.com/tr/urun/1-8mtr-kablo-ile-universal-vana-kilitleme-ekipmani",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Universal"
+    ],
+    "ekipman-tipi": [
+     "Kablolu"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "universal-kelebek-vana-kilitleme-ekipmani8",
@@ -13174,7 +14583,15 @@
    "source_url": "https://www.incloto.com/tr/urun/universal-kelebek-vana-kilitleme-ekipmani8",
    "lowres": [
     "LS-F34-1_n.jpg (300×517)"
-   ]
+   ],
+   "attrs": {
+    "vana-tipi": [
+     "Kelebek vana",
+     "Universal"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "ayalanabilir-universal-vana-kilitleme-ekipmani",
@@ -13233,7 +14650,17 @@
     "u-ayalanabilir-universal-vana-kilitleme-ekipmani"
    ],
    "source_url": "https://www.incloto.com/tr/urun/ayalanabilir-universal-vana-kilitleme-ekipmani",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Universal"
+    ],
+    "ekipman-tipi": [
+     "Ayarlanabilir"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "cift-blokaj-kollu-universal-vana-kilitleme-ekipmani",
@@ -13292,7 +14719,17 @@
     "u-cift-blokaj-kollu-universal-vana-kilitleme-ekipmani"
    ],
    "source_url": "https://www.incloto.com/tr/urun/cift-blokaj-kollu-universal-vana-kilitleme-ekipmani",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Universal"
+    ],
+    "ekipman-tipi": [
+     "Kollu"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kelebek-vana-kilitleme-ekipmani",
@@ -13375,7 +14812,14 @@
    "lowres": [
     "LS-F20_n.jpg (320×455)",
     "F21_n.jpg (459×241)"
-   ]
+   ],
+   "attrs": {
+    "vana-tipi": [
+     "Kelebek vana"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kelebek-vana-kilitleme-ekipmani5",
@@ -13439,7 +14883,14 @@
     "u-kelebek-vana-kilitleme-ekipmani-2"
    ],
    "source_url": "https://www.incloto.com/tr/urun/kelebek-vana-kilitleme-ekipmani5",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Kelebek vana"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "dayanikli-polipropilen-surgulu-vana-kilitleme-ekipmanlari2",
@@ -13503,7 +14954,17 @@
     "u-dayanikli-polipropilen-surgulu-vana-kilitleme-ekipmanlari-2"
    ],
    "source_url": "https://www.incloto.com/tr/urun/dayanikli-polipropilen-surgulu-vana-kilitleme-ekipmanlari2",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Sürgülü vana"
+    ],
+    "malzeme": [
+     "Polipropilen"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "dayanikli-dokum-metal-kuresel-vana-kilitleme-ekipmani",
@@ -13563,7 +15024,17 @@
     "u-dayanikli-dokum-metal-kuresel-vana-kilitleme-ekipmani"
    ],
    "source_url": "https://www.incloto.com/tr/urun/dayanikli-dokum-metal-kuresel-vana-kilitleme-ekipmani",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Küresel vana"
+    ],
+    "malzeme": [
+     "Döküm metal"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "ayarlanabilir-flansli-kuresel-vana-kilitleme-ekipmani",
@@ -13629,7 +15100,18 @@
    "source_url": "https://www.incloto.com/tr/urun/ayarlanabilir-flansli-kuresel-vana-kilitleme-ekipmani",
    "lowres": [
     "LS-F08_n.jpg (458×403)"
-   ]
+   ],
+   "attrs": {
+    "vana-tipi": [
+     "Küresel vana",
+     "Flanşlı küresel vana"
+    ],
+    "ekipman-tipi": [
+     "Ayarlanabilir"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kapak-valfi-kilitleme",
@@ -13712,7 +15194,14 @@
    "source_url": "https://www.incloto.com/tr/urun/kapak-valfi-kilitleme",
    "lowres": [
     "LS-F41-LS-F42-LS-F43-LS-F44_n.jpg (550×550)"
-   ]
+   ],
+   "attrs": {
+    "vana-tipi": [
+     "Kapak valfi"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kor-flans-kilitleme-ekipmani-buyuk-boy",
@@ -13798,7 +15287,17 @@
     "u-kor-flans-kilitleme-ekipmani-buyuk-boy"
    ],
    "source_url": "https://www.incloto.com/tr/urun/kor-flans-kilitleme-ekipmani-buyuk-boy",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Kör flanş"
+    ],
+    "olcu": [
+     "Büyük boy"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kor-flans-kilitleme-ekipmani--kucuk-boy",
@@ -13890,7 +15389,17 @@
     "u-kor-flans-kilitleme-ekipmani-kucuk-boy"
    ],
    "source_url": "https://www.incloto.com/tr/urun/kor-flans-kilitleme-ekipmani--kucuk-boy",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Kör flanş"
+    ],
+    "olcu": [
+     "Küçük boy"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kor-flans-kilitleme-ekipmani-orta-boy",
@@ -13976,7 +15485,17 @@
     "u-kor-flans-kilitleme-ekipmani-orta-boy"
    ],
    "source_url": "https://www.incloto.com/tr/urun/kor-flans-kilitleme-ekipmani-orta-boy",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "vana-tipi": [
+     "Kör flanş"
+    ],
+    "olcu": [
+     "Orta boy"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "akrep-tip-6-delikli-plastik-coklayici",
@@ -14033,7 +15552,20 @@
     "u-akrep-tip-6-delikli-plastik-coklayici"
    ],
    "source_url": "https://www.incloto.com/tr/urun/akrep-tip-6-delikli-plastik-coklayici",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "delik": [
+     "6 delikli"
+    ],
+    "malzeme": [
+     "Plastik"
+    ],
+    "tip": [
+     "Akrep tip"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "6-5-mm-capli-plastik-coklayici",
@@ -14098,7 +15630,14 @@
    "source_url": "https://www.incloto.com/tr/urun/6-5-mm-capli-plastik-coklayici",
    "lowres": [
     "LS-K44_n.jpg (195×489)"
-   ]
+   ],
+   "attrs": {
+    "malzeme": [
+     "Plastik"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "cift-basli-guvenlik-aluminyum-alasimli-coklandirici",
@@ -14160,7 +15699,17 @@
    "source_url": "https://www.incloto.com/tr/urun/cift-basli-guvenlik-aluminyum-alasimli-coklandirici",
    "lowres": [
     "LS-K61_n.jpg (185×463)"
-   ]
+   ],
+   "attrs": {
+    "malzeme": [
+     "Alüminyum"
+    ],
+    "tip": [
+     "Çift başlı"
+    ]
+   },
+   "material": "yüksek direnç yangına dayanıklı alüminyum alaşım",
+   "dims": []
   },
   {
    "id": "super-coklu-asma-kilidi-guvenlik-naylon-iletken-olmayan-coklayici",
@@ -14217,7 +15766,17 @@
    "source_url": "https://www.incloto.com/tr/urun/super-coklu-asma-kilidi-guvenlik-naylon-iletken-olmayan-coklayici",
    "lowres": [
     "LS-K449_n.jpg (195×489)"
-   ]
+   ],
+   "attrs": {
+    "malzeme": [
+     "Naylon"
+    ],
+    "tip": [
+     "İletken olmayan"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kirmizi-plastik-sapli-celik-coklandirici",
@@ -14290,7 +15849,14 @@
     "LS-430-1_n.jpg (368×312)",
     "LS-430_n.jpg (265×350)",
     "LS-430-3_n.jpg (385×454)"
-   ]
+   ],
+   "attrs": {
+    "malzeme": [
+     "Çelik"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "6-delikli-vinil-kapli-celik-cene-38mm-coklandirici",
@@ -14362,7 +15928,23 @@
    "source_url": "https://www.incloto.com/tr/urun/6-delikli-vinil-kapli-celik-cene-38mm-coklandirici",
    "lowres": [
     "LS-K02_n.jpg (338×569)"
-   ]
+   ],
+   "attrs": {
+    "delik": [
+     "6 delikli"
+    ],
+    "malzeme": [
+     "Çelik"
+    ],
+    "tip": [
+     "Vinil kaplı"
+    ],
+    "cene-capi": [
+     "38 mm"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "6-delikli-vinil-kapli-celik-cene-25mm-coklandirici6",
@@ -14427,6 +16009,27 @@
    "source_url": "https://www.incloto.com/tr/urun/6-delikli-vinil-kapli-celik-cene-25mm-coklandirici6",
    "lowres": [
     "LS-K011_n.jpg (197×433)"
+   ],
+   "attrs": {
+    "delik": [
+     "6 delikli"
+    ],
+    "malzeme": [
+     "Çelik"
+    ],
+    "tip": [
+     "Vinil kaplı"
+    ],
+    "cene-capi": [
+     "25 mm"
+    ]
+   },
+   "material": "",
+   "dims": [
+    [
+     "Çene boyutu",
+     "1 ”(25mm) ve 1,5” (38mm)"
+    ]
    ]
   },
   {
@@ -14488,7 +16091,32 @@
     "u-6-delikli-vinil-kapli-25mm-aluminyum-coklayici"
    ],
    "source_url": "https://www.incloto.com/tr/urun/6-delikli-vinil-kapli-25mm-aluminyum-coklayici-",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "delik": [
+     "6 delikli"
+    ],
+    "malzeme": [
+     "Alüminyum"
+    ],
+    "tip": [
+     "Vinil kaplı"
+    ],
+    "cene-capi": [
+     "25 mm"
+    ]
+   },
+   "material": "",
+   "dims": [
+    [
+     "Kilit deliği çapı",
+     "10,5 mm (2/5 ”)."
+    ],
+    [
+     "Kilit kelepçesi çapı",
+     "25mm (1 ”) ve 38mm (1.5”)."
+    ]
+   ]
   },
   {
    "id": "6-delikli-vinil-kapli-38mm-aluminyum-coklayici",
@@ -14549,7 +16177,32 @@
     "u-6-delikli-vinil-kapli-38mm-aluminyum-coklayici"
    ],
    "source_url": "https://www.incloto.com/tr/urun/6-delikli-vinil-kapli-38mm-aluminyum-coklayici",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "delik": [
+     "6 delikli"
+    ],
+    "malzeme": [
+     "Alüminyum"
+    ],
+    "tip": [
+     "Vinil kaplı"
+    ],
+    "cene-capi": [
+     "38 mm"
+    ]
+   },
+   "material": "",
+   "dims": [
+    [
+     "Kilit deliği çapı",
+     "10,5 mm (2/5 ”)."
+    ],
+    [
+     "Kilit kelepçesi çapı",
+     "25mm (1 ”) ve 38mm (1.5”)."
+    ]
+   ]
   },
   {
    "id": "6mm-iletken-olmayan-naylon-yalitim-guvenligi-kilit-coklandirici",
@@ -14604,7 +16257,17 @@
     "u-6mm-iletken-olmayan-naylon-yalitim-guvenligi-kilit-coklandirici"
    ],
    "source_url": "https://www.incloto.com/tr/urun/6mm-iletken-olmayan-naylon-yalitim-guvenligi-kilit-coklandirici",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "malzeme": [
+     "Naylon"
+    ],
+    "tip": [
+     "İletken olmayan"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "yuksek-guvenlikli-3mm-ince-zincir-capi-emniyet-naylon-coklandirici",
@@ -14659,7 +16322,14 @@
     "u-yuksek-guvenlikli-3mm-ince-zincir-capi-emniyet-naylon-coklandirici"
    ],
    "source_url": "https://www.incloto.com/tr/urun/yuksek-guvenlikli-3mm-ince-zincir-capi-emniyet-naylon-coklandirici",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "malzeme": [
+     "Naylon"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "6-delikli-celik-25mm-coklandirici",
@@ -14724,6 +16394,24 @@
    "source_url": "https://www.incloto.com/tr/urun/6-delikli-celik-25mm-coklandirici",
    "lowres": [
     "LS-K23_n.jpg (164×424)"
+   ],
+   "attrs": {
+    "delik": [
+     "6 delikli"
+    ],
+    "malzeme": [
+     "Çelik"
+    ],
+    "cene-capi": [
+     "25 mm"
+    ]
+   },
+   "material": "",
+   "dims": [
+    [
+     "Çene boyutu",
+     "1 ”(25mm) ve 1,5” (38mm)"
+    ]
    ]
   },
   {
@@ -14787,7 +16475,25 @@
     "u-6-delikli-celik-38mm-coklandirici"
    ],
    "source_url": "https://www.incloto.com/tr/urun/6-delikli-celik-38mm-coklandirici",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "delik": [
+     "6 delikli"
+    ],
+    "malzeme": [
+     "Çelik"
+    ],
+    "cene-capi": [
+     "38 mm"
+    ]
+   },
+   "material": "",
+   "dims": [
+    [
+     "Çene boyutu",
+     "1 ”(25mm) ve 1,5” (38mm)"
+    ]
+   ]
   },
   {
    "id": "etiketli-aluminyum-coklandirici-",
@@ -14843,7 +16549,17 @@
     "u-etiketli-aluminyum-coklandirici"
    ],
    "source_url": "https://www.incloto.com/tr/urun/etiketli-aluminyum-coklandirici-",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "malzeme": [
+     "Alüminyum"
+    ],
+    "tip": [
+     "Etiketli"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "etiketli-aluminyum-grubu-coklandirici8",
@@ -14903,7 +16619,17 @@
    "source_url": "https://www.incloto.com/tr/urun/etiketli-aluminyum-grubu-coklandirici8",
    "lowres": [
     "LS-K52_n.jpg (242×314)"
-   ]
+   ],
+   "attrs": {
+    "malzeme": [
+     "Alüminyum"
+    ],
+    "tip": [
+     "Etiketli"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "etiketli-aluminyum-grubu-coklandirici",
@@ -14964,7 +16690,17 @@
    "source_url": "https://www.incloto.com/tr/urun/etiketli-aluminyum-grubu-coklandirici",
    "lowres": [
     "LS-K53_n.jpg (195×433)"
-   ]
+   ],
+   "attrs": {
+    "malzeme": [
+     "Alüminyum"
+    ],
+    "tip": [
+     "Etiketli"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "aluminyum-24-delikli-surgulu-coklandirici--1in-25mm-cene-boslugu",
@@ -15022,7 +16758,23 @@
     "u-aluminyum-24-delikli-surgulu-coklandirici-1in-25mm-cene-boslugu"
    ],
    "source_url": "https://www.incloto.com/tr/urun/aluminyum-24-delikli-surgulu-coklandirici--1in-25mm-cene-boslugu",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "delik": [
+     "24 delikli"
+    ],
+    "malzeme": [
+     "Alüminyum"
+    ],
+    "tip": [
+     "Sürgülü"
+    ],
+    "cene-capi": [
+     "25 mm"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "aluminyum-12-delikli-surgulu-coklayici--1in-25mm-cene-boslugu",
@@ -15080,7 +16832,23 @@
     "u-aluminyum-12-delikli-surgulu-coklayici-1in-25mm-cene-boslugu"
    ],
    "source_url": "https://www.incloto.com/tr/urun/aluminyum-12-delikli-surgulu-coklayici--1in-25mm-cene-boslugu",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "delik": [
+     "12 delikli"
+    ],
+    "malzeme": [
+     "Alüminyum"
+    ],
+    "tip": [
+     "Sürgülü"
+    ],
+    "cene-capi": [
+     "25 mm"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kelebek-tip-5-delikli-coklandirici",
@@ -15138,7 +16906,17 @@
    "source_url": "https://www.incloto.com/tr/urun/kelebek-tip-5-delikli-coklandirici",
    "lowres": [
     "LS-K33_n.jpg (283×551)"
-   ]
+   ],
+   "attrs": {
+    "delik": [
+     "5 delikli"
+    ],
+    "tip": [
+     "Kelebek tip"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "aluminyum-6-delikli-akrep-tip-coklandirici",
@@ -15193,7 +16971,20 @@
     "u-aluminyum-6-delikli-akrep-tip-coklandirici"
    ],
    "source_url": "https://www.incloto.com/tr/urun/aluminyum-6-delikli-akrep-tip-coklandirici",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "delik": [
+     "6 delikli"
+    ],
+    "malzeme": [
+     "Alüminyum"
+    ],
+    "tip": [
+     "Akrep tip"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "endustriyel-elektrik-fisi-kilitleme-ekipmanlari",
@@ -15267,7 +17058,17 @@
     "u-endustriyel-elektrik-fisi-kilitleme-ekipmanlari"
    ],
    "source_url": "https://www.incloto.com/tr/urun/endustriyel-elektrik-fisi-kilitleme-ekipmanlari",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "enerji": [
+     "Elektrik"
+    ],
+    "ekipman-tipi": [
+     "Fiş kilidi"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "darbeye-dayanikli-guvenlik-elektrik-fisi-kilidi",
@@ -15331,7 +17132,17 @@
     "u-darbeye-dayanikli-guvenlik-elektrik-fisi-kilidi"
    ],
    "source_url": "https://www.incloto.com/tr/urun/darbeye-dayanikli-guvenlik-elektrik-fisi-kilidi",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "enerji": [
+     "Elektrik"
+    ],
+    "ekipman-tipi": [
+     "Fiş kilidi"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "abs-plastik-elektrik-guvenligi-fis-kilitleme-ekipmani",
@@ -15393,7 +17204,20 @@
    "source_url": "https://www.incloto.com/tr/urun/abs-plastik-elektrik-guvenligi-fis-kilitleme-ekipmani",
    "lowres": [
     "LS-E81_n.jpg (454×566)"
-   ]
+   ],
+   "attrs": {
+    "enerji": [
+     "Elektrik"
+    ],
+    "ekipman-tipi": [
+     "Fiş kilidi"
+    ],
+    "malzeme": [
+     "ABS plastik"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "torba-kilit",
@@ -15437,7 +17261,14 @@
     "u-torba-kilit"
    ],
    "source_url": "https://www.incloto.com/tr/urun/torba-kilit",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "ekipman-tipi": [
+     "Torba kilit"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "pnomatik-hizli-baglanti-kesme-kilidi",
@@ -15487,7 +17318,17 @@
    "source_url": "https://www.incloto.com/tr/urun/pnomatik-hizli-baglanti-kesme-kilidi",
    "lowres": [
     "LS-Q016_n.jpg (317×275)"
-   ]
+   ],
+   "attrs": {
+    "enerji": [
+     "Pnömatik"
+    ],
+    "ekipman-tipi": [
+     "Hızlı bağlantı kilidi"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "pnomatik-plastik-silindir-tanki-ekipmani",
@@ -15537,7 +17378,20 @@
    "source_url": "https://www.incloto.com/tr/urun/pnomatik-plastik-silindir-tanki-ekipmani",
    "lowres": [
     "LS-Q217_n.jpg (312×255)"
-   ]
+   ],
+   "attrs": {
+    "enerji": [
+     "Pnömatik"
+    ],
+    "ekipman-tipi": [
+     "Silindir / tank kilidi"
+    ],
+    "malzeme": [
+     "Plastik"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "endustri-pnomatik-lockout-ayarlanabilir-gaz-silindiri-ekipmani",
@@ -15587,7 +17441,18 @@
    "source_url": "https://www.incloto.com/tr/urun/endustri-pnomatik-lockout-ayarlanabilir-gaz-silindiri-ekipmani",
    "lowres": [
     "LS-Q31_n.jpg (209×382)"
-   ]
+   ],
+   "attrs": {
+    "enerji": [
+     "Pnömatik",
+     "Gaz"
+    ],
+    "ekipman-tipi": [
+     "Silindir / tank kilidi"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "polistiren-malzeme-elektrik-pnomatik-fis-kilidi",
@@ -15633,7 +17498,21 @@
    "source_url": "https://www.incloto.com/tr/urun/polistiren-malzeme-elektrik-pnomatik-fis-kilidi",
    "lowres": [
     "LS-D31_n.jpg (406×339)"
-   ]
+   ],
+   "attrs": {
+    "enerji": [
+     "Elektrik",
+     "Pnömatik"
+    ],
+    "ekipman-tipi": [
+     "Fiş kilidi"
+    ],
+    "malzeme": [
+     "Polistiren"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "pnomatik-lokavt-emniyet-gaz-kaynagi-kilitleme-ekipmani",
@@ -15702,7 +17581,18 @@
    "source_url": "https://www.incloto.com/tr/urun/pnomatik-lokavt-emniyet-gaz-kaynagi-kilitleme-ekipmani",
    "lowres": [
     "LS-Q11_n.jpg (212×408)"
-   ]
+   ],
+   "attrs": {
+    "enerji": [
+     "Pnömatik",
+     "Gaz"
+    ],
+    "ekipman-tipi": [
+     "Gaz kaynağı kilidi"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "tasinabilir-emniyet-kilidi-kutusu",
@@ -15751,7 +17641,17 @@
     "u-tasinabilir-emniyet-kilidi-kutusu"
    ],
    "source_url": "https://www.incloto.com/tr/urun/tasinabilir-emniyet-kilidi-kutusu",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kutu-tipi": [
+     "Emniyet / güvenlik kilit kutusu"
+    ],
+    "tasinabilirlik": [
+     "Taşınabilir / portatif"
+    ]
+   },
+   "material": "Paslanmaya karşı dayanıklılık için ağır çelik ve toz boya kaplı",
+   "dims": []
   },
   {
    "id": "buyuk-kapasiteli-cift-katmanli-kilitleme-kiti-plastik-emniyet-kilitleme-alet-kutusu",
@@ -15801,7 +17701,20 @@
    "source_url": "https://www.incloto.com/tr/urun/buyuk-kapasiteli-cift-katmanli-kilitleme-kiti-plastik-emniyet-kilitleme-alet-kutusu",
    "lowres": [
     "LS-8773Y_n.jpg (320×306)"
-   ]
+   ],
+   "attrs": {
+    "kutu-tipi": [
+     "Kilitleme kiti"
+    ],
+    "malzeme": [
+     "Plastik"
+    ],
+    "kapasite": [
+     "Büyük kapasiteli"
+    ]
+   },
+   "material": "Takviyeli Plastik’ten yapılmıştır",
+   "dims": []
   },
   {
    "id": "karbon-celik-malzeme-tasinabilir-metal-grup-emniyet-kilidi-kutusu",
@@ -15846,7 +17759,22 @@
     "u-karbon-celik-malzeme-tasinabilir-metal-grup-emniyet-kilidi-kutusu"
    ],
    "source_url": "https://www.incloto.com/tr/urun/karbon-celik-malzeme-tasinabilir-metal-grup-emniyet-kilidi-kutusu",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kutu-tipi": [
+     "Grup kilit kutusu",
+     "Emniyet / güvenlik kilit kutusu"
+    ],
+    "malzeme": [
+     "Çelik",
+     "Metal"
+    ],
+    "tasinabilirlik": [
+     "Taşınabilir / portatif"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "portatif-celik-guvenlik-kilit-kutusu",
@@ -15898,7 +17826,20 @@
    "source_url": "https://www.incloto.com/tr/urun/portatif-celik-guvenlik-kilit-kutusu",
    "lowres": [
     "LS-X03_n.jpg (252×384)"
-   ]
+   ],
+   "attrs": {
+    "kutu-tipi": [
+     "Emniyet / güvenlik kilit kutusu"
+    ],
+    "malzeme": [
+     "Çelik"
+    ],
+    "tasinabilirlik": [
+     "Taşınabilir / portatif"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "plastik-kucuk-asili-celik-guvenlik-grubu-lokavt-kutusu",
@@ -15944,7 +17885,15 @@
    "source_url": "https://www.incloto.com/tr/urun/plastik-kucuk-asili-celik-guvenlik-grubu-lokavt-kutusu",
    "lowres": [
     "LS-X21_n.jpg (275×463)"
-   ]
+   ],
+   "attrs": {
+    "malzeme": [
+     "Çelik",
+     "Plastik"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "tasinabilir-grup-kilitleme-kutusu",
@@ -15989,7 +17938,17 @@
     "u-tasinabilir-grup-kilitleme-kutusu"
    ],
    "source_url": "https://www.incloto.com/tr/urun/tasinabilir-grup-kilitleme-kutusu",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kutu-tipi": [
+     "Grup kilit kutusu"
+    ],
+    "tasinabilirlik": [
+     "Taşınabilir / portatif"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "12-asma-kilit-asilabilen-asma-kilit-istasyonu",
@@ -16039,7 +17998,17 @@
    "source_url": "https://www.incloto.com/tr/urun/12-asma-kilit-asilabilen-asma-kilit-istasyonu",
    "lowres": [
     "LS-X22_n.jpg (341×322)"
-   ]
+   ],
+   "attrs": {
+    "kutu-tipi": [
+     "Asma kilit istasyonu"
+    ],
+    "kapasite": [
+     "12 asma kilit"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "tasinabilir-cok-amacli-celik-guvenlik-kilitleme-kutusu",
@@ -16091,7 +18060,20 @@
    "source_url": "https://www.incloto.com/tr/urun/tasinabilir-cok-amacli-celik-guvenlik-kilitleme-kutusu",
    "lowres": [
     "LS-X04_n.jpg (487×442)"
-   ]
+   ],
+   "attrs": {
+    "kutu-tipi": [
+     "Emniyet / güvenlik kilit kutusu"
+    ],
+    "malzeme": [
+     "Çelik"
+    ],
+    "tasinabilirlik": [
+     "Taşınabilir / portatif"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "tasinabilir-loto-kutusu",
@@ -16142,7 +18124,17 @@
    "source_url": "https://www.incloto.com/tr/urun/tasinabilir-loto-kutusu",
    "lowres": [
     "LS-Z03_n.jpg (594×354)"
-   ]
+   ],
+   "attrs": {
+    "kutu-tipi": [
+     "Loto kutusu"
+    ],
+    "tasinabilirlik": [
+     "Taşınabilir / portatif"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kapakli-asilabilir-duvara-buyuk-loto-istasyonu",
@@ -16201,7 +18193,23 @@
     "u-kapakli-asilabilir-duvara-buyuk-loto-istasyonu"
    ],
    "source_url": "https://www.incloto.com/tr/urun/kapakli-asilabilir-duvara-buyuk-loto-istasyonu",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "urun-turu": [
+     "İstasyon"
+    ],
+    "kapak": [
+     "Kapaklı"
+    ],
+    "montaj": [
+     "Duvara asılabilir / monte"
+    ],
+    "boyut": [
+     "Büyük boy"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "5-veya-10-asma-kilit-asilabilen-loto-istasyonu",
@@ -16260,6 +18268,21 @@
    "source_url": "https://www.incloto.com/tr/urun/5-veya-10-asma-kilit-asilabilen-loto-istasyonu",
    "lowres": [
     "LS-B101_n.jpg (429×335)"
+   ],
+   "attrs": {
+    "urun-turu": [
+     "İstasyon"
+    ],
+    "kapasite": [
+     "5 veya 10 asma kilit"
+    ]
+   },
+   "material": "",
+   "dims": [
+    [
+     "Toplam boyut",
+     "406x315x65mm."
+    ]
    ]
   },
   {
@@ -16334,6 +18357,21 @@
    "source_url": "https://www.incloto.com/tr/urun/10-veya-20-asma-kilit-asilabilen-loto-istasyonu",
    "lowres": [
     "LS-B10377_n.jpg (436×307)"
+   ],
+   "attrs": {
+    "urun-turu": [
+     "İstasyon"
+    ],
+    "kapasite": [
+     "10 veya 20 asma kilit"
+    ]
+   },
+   "material": "",
+   "dims": [
+    [
+     "Toplam boyut",
+     "558x393x65mm"
+    ]
    ]
   },
   {
@@ -16389,7 +18427,20 @@
    "source_url": "https://www.incloto.com/tr/urun/kucuk-boy-kapaksiz-loto-istasyonu",
    "lowres": [
     "LS-B105_n.jpg (420×543)"
-   ]
+   ],
+   "attrs": {
+    "urun-turu": [
+     "İstasyon"
+    ],
+    "kapak": [
+     "Kapaksız"
+    ],
+    "boyut": [
+     "Küçük boy"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "buyuk-boy-kapaksiz-asma-kilit-istasyonu-",
@@ -16442,7 +18493,20 @@
    "source_url": "https://www.incloto.com/tr/urun/buyuk-boy-kapaksiz-asma-kilit-istasyonu-",
    "lowres": [
     "LS-B302_n.jpg (457×418)"
-   ]
+   ],
+   "attrs": {
+    "urun-turu": [
+     "İstasyon"
+    ],
+    "kapak": [
+     "Kapaksız"
+    ],
+    "boyut": [
+     "Büyük boy"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kucuk-boy-kapaksiz-asma-kilit-istasyonu",
@@ -16493,7 +18557,20 @@
     "u-kucuk-boy-kapaksiz-asma-kilit-istasyonu"
    ],
    "source_url": "https://www.incloto.com/tr/urun/kucuk-boy-kapaksiz-asma-kilit-istasyonu",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "urun-turu": [
+     "İstasyon"
+    ],
+    "kapak": [
+     "Kapaksız"
+    ],
+    "boyut": [
+     "Küçük boy"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "emniyet-asma-kilit-asma-aparati",
@@ -16572,7 +18649,14 @@
     "u-emniyet-asma-kilit-asma-aparati"
    ],
    "source_url": "https://www.incloto.com/tr/urun/emniyet-asma-kilit-asma-aparati",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "urun-turu": [
+     "Askı / aparat"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "buyuk-metal-loto-dolabi",
@@ -16629,7 +18713,20 @@
    "source_url": "https://www.incloto.com/tr/urun/buyuk-metal-loto-dolabi",
    "lowres": [
     "LS-X07_n.jpg (404×499)"
-   ]
+   ],
+   "attrs": {
+    "urun-turu": [
+     "Dolap / kabin"
+    ],
+    "malzeme": [
+     "Metal"
+    ],
+    "boyut": [
+     "Büyük boy"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "metal-asma-kilit-istasyonu",
@@ -16686,7 +18783,17 @@
    "source_url": "https://www.incloto.com/tr/urun/metal-asma-kilit-istasyonu",
    "lowres": [
     "LS-X08_n.jpg (329×298)"
-   ]
+   ],
+   "attrs": {
+    "urun-turu": [
+     "İstasyon"
+    ],
+    "malzeme": [
+     "Metal"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "buyuk-plastik-duvara-monte-edilebilen-asma-kilit-istasyonlari",
@@ -16741,7 +18848,23 @@
     "u-buyuk-plastik-duvara-monte-edilebilen-asma-kilit-istasyonlari"
    ],
    "source_url": "https://www.incloto.com/tr/urun/buyuk-plastik-duvara-monte-edilebilen-asma-kilit-istasyonlari",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "urun-turu": [
+     "İstasyon"
+    ],
+    "montaj": [
+     "Duvara asılabilir / monte"
+    ],
+    "malzeme": [
+     "Plastik"
+    ],
+    "boyut": [
+     "Büyük boy"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "metal-anahtar-saklama-kabin-istasyonlari",
@@ -16839,7 +18962,18 @@
    "source_url": "https://www.incloto.com/tr/urun/metal-anahtar-saklama-kabin-istasyonlari",
    "lowres": [
     "LS-B61_n.jpg (568×352)"
-   ]
+   ],
+   "attrs": {
+    "urun-turu": [
+     "İstasyon",
+     "Dolap / kabin"
+    ],
+    "malzeme": [
+     "Metal"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "plastik-asma-kilit-askisi-",
@@ -16893,7 +19027,17 @@
    "source_url": "https://www.incloto.com/tr/urun/plastik-asma-kilit-askisi-",
    "lowres": [
     "LS-B41_n.jpg (590×519)"
-   ]
+   ],
+   "attrs": {
+    "urun-turu": [
+     "Askı / aparat"
+    ],
+    "malzeme": [
+     "Plastik"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "3-gozlu-loto-bel-cantasi",
@@ -16954,7 +19098,17 @@
    "source_url": "https://www.incloto.com/tr/urun/3-gozlu-loto-bel-cantasi",
    "lowres": [
     "Slayt15_n.JPG (531×252)"
-   ]
+   ],
+   "attrs": {
+    "urun-turu": [
+     "Çanta"
+    ],
+    "montaj": [
+     "Taşınabilir"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "duvara-asilabilen-loto-istasyonu",
@@ -17026,7 +19180,17 @@
    "lowres": [
     "LS-B1100_n.jpg (502×575)",
     "LS-B1100-1_n.jpg (485×569)"
-   ]
+   ],
+   "attrs": {
+    "urun-turu": [
+     "İstasyon"
+    ],
+    "montaj": [
+     "Duvara asılabilir / monte"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "aluminyum-kapaksiz-duvara-asilabilen-loto-istasyonlari",
@@ -17116,7 +19280,23 @@
    "source_url": "https://www.incloto.com/tr/urun/aluminyum-kapaksiz-duvara-asilabilen-loto-istasyonlari",
    "lowres": [
     "LS-B7-1_n.jpg (392×594)"
-   ]
+   ],
+   "attrs": {
+    "urun-turu": [
+     "İstasyon"
+    ],
+    "kapak": [
+     "Kapaksız"
+    ],
+    "montaj": [
+     "Duvara asılabilir / monte"
+    ],
+    "malzeme": [
+     "Alüminyum"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "plastik-kapaksiz-asma-kilit-istasyonlari",
@@ -17261,6 +19441,24 @@
     "LS-S62_n.jpg (541×538)",
     "LS-S51_n.jpg (303×481)",
     "LS-S81_n.jpg (519×521)"
+   ],
+   "attrs": {
+    "urun-turu": [
+     "İstasyon"
+    ],
+    "kapak": [
+     "Kapaksız"
+    ],
+    "malzeme": [
+     "Plastik"
+    ]
+   },
+   "material": "yüksek Kaliteli Plastik istasyon",
+   "dims": [
+    [
+     "Boyutu",
+     "53.6cmx49cmx0.5cm"
+    ]
    ]
   },
   {
@@ -17317,7 +19515,17 @@
    "source_url": "https://www.incloto.com/tr/urun/tasinabilir-loto-cantasi",
    "lowres": [
     "cats33_n.jpg (257×194)"
-   ]
+   ],
+   "attrs": {
+    "urun-turu": [
+     "Çanta"
+    ],
+    "montaj": [
+     "Taşınabilir"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "rogar-kilit-torbasi-",
@@ -17408,7 +19616,14 @@
     "LS-D73-1_n.jpg (316×299)",
     "LS-D73-2_n.jpg (246×259)",
     "LS-D73-3_n.jpg (243×245)"
-   ]
+   ],
+   "attrs": {
+    "urun-turu": [
+     "Torba"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kilitleme-etiketi",
@@ -17458,6 +19673,21 @@
    "source_url": "https://www.incloto.com/tr/urun/kilitleme-etiketi",
    "lowres": [
     "LS-LT02_n.jpg (503×468)"
+   ],
+   "attrs": {
+    "etiket-tipi": [
+     "Kilitleme etiketi"
+    ],
+    "olcu": [
+     "75 × 146 mm"
+    ]
+   },
+   "material": "",
+   "dims": [
+    [
+     "e) Boyut",
+     "75x146mm"
+    ]
    ]
   },
   {
@@ -17505,7 +19735,22 @@
     "u-guvenlik-uyari-etiketi"
    ],
    "source_url": "https://www.incloto.com/tr/urun/guvenlik-uyari-etiketi",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "etiket-tipi": [
+     "Güvenlik uyarı etiketi"
+    ],
+    "olcu": [
+     "75 × 146 mm"
+    ]
+   },
+   "material": "",
+   "dims": [
+    [
+     "e) Boyut",
+     "75x146mm"
+    ]
+   ]
   },
   {
    "id": "kilitleme-etiketi4",
@@ -17553,7 +19798,22 @@
     "u-kilitleme-etiketi-2"
    ],
    "source_url": "https://www.incloto.com/tr/urun/kilitleme-etiketi4",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "etiket-tipi": [
+     "Kilitleme etiketi"
+    ],
+    "olcu": [
+     "75 × 146 mm"
+    ]
+   },
+   "material": "",
+   "dims": [
+    [
+     "e) Boyut",
+     "75x146mm"
+    ]
+   ]
   },
   {
    "id": "ozellestirilmis-kimlik-etiketi",
@@ -17601,6 +19861,21 @@
    "source_url": "https://www.incloto.com/tr/urun/ozellestirilmis-kimlik-etiketi",
    "lowres": [
     "LS-LT04_n.jpg (437×342)"
+   ],
+   "attrs": {
+    "etiket-tipi": [
+     "Kimlik etiketi"
+    ],
+    "olcu": [
+     "54 × 86 mm"
+    ]
+   },
+   "material": "",
+   "dims": [
+    [
+     "d) Toplam ebat",
+     "54 x 86 mm. Kredi kartı boyutuyla aynı."
+    ]
    ]
   },
   {
@@ -17648,7 +19923,22 @@
     "u-iskele-etiketi-2"
    ],
    "source_url": "https://www.incloto.com/tr/urun/iskele-etiketi",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "etiket-tipi": [
+     "İskele etiketi"
+    ],
+    "olcu": [
+     "309 × 92 mm"
+    ]
+   },
+   "material": "",
+   "dims": [
+    [
+     "d) Toplam ebat",
+     "309x92 mm"
+    ]
+   ]
   },
   {
    "id": "4",
@@ -17693,7 +19983,14 @@
    "source_url": "https://www.incloto.com/tr/urun/4",
    "lowres": [
     "LT-P35_n.jpg (471×504)"
-   ]
+   ],
+   "attrs": {
+    "etiket-tipi": [
+     "İskele etiketi"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "ozel-hizmetler-plastik-abs-guvenlik-isaretleri-iskele-tehlike-etiketleri",
@@ -17734,7 +20031,17 @@
     "u-ozel-hizmetler-plastik-abs-guvenlik-isaretleri-iskele-tehlike-etiketle"
    ],
    "source_url": "https://www.incloto.com/tr/urun/ozel-hizmetler-plastik-abs-guvenlik-isaretleri-iskele-tehlike-etiketleri",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "etiket-tipi": [
+     "İskele etiketi"
+    ],
+    "malzeme": [
+     "ABS plastik"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "universal-kilitleme-seti-ls-x07un",
@@ -17792,7 +20099,14 @@
    "source_url": "https://www.incloto.com/tr/urun/universal-kilitleme-seti-ls-x07un",
    "lowres": [
     "LS-X07UN_n.PNG (458×333)"
-   ]
+   ],
+   "attrs": {
+    "kullanim": [
+     "Universal"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "pnomatik-kilitleme-seti-ls-ps02s",
@@ -17848,7 +20162,14 @@
    "source_url": "https://www.incloto.com/tr/urun/pnomatik-kilitleme-seti-ls-ps02s",
    "lowres": [
     "LS-PS02S_n.PNG (331×348)"
-   ]
+   ],
+   "attrs": {
+    "kullanim": [
+     "Pnömatik"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "genis-kapsamli-elektriksel-kilitleme-urun-seti-ls-elk2394s",
@@ -17909,7 +20230,14 @@
    "source_url": "https://www.incloto.com/tr/urun/genis-kapsamli-elektriksel-kilitleme-urun-seti-ls-elk2394s",
    "lowres": [
     "LS-ELK2394S_n.PNG (441×496)"
-   ]
+   ],
+   "attrs": {
+    "kullanim": [
+     "Elektriksel"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "kisisel-guvenlik-kilitleme-setils-x02c",
@@ -17966,7 +20294,14 @@
    "source_url": "https://www.incloto.com/tr/urun/kisisel-guvenlik-kilitleme-setils-x02c",
    "lowres": [
     "LS-X02C2_n.PNG (369×487)"
-   ]
+   ],
+   "attrs": {
+    "kullanim": [
+     "Kişisel"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "metal-loto-istasyon-seti-ls-x07s",
@@ -18027,7 +20362,14 @@
    "source_url": "https://www.incloto.com/tr/urun/metal-loto-istasyon-seti-ls-x07s",
    "lowres": [
     "LS-X07S_n.JPG (410×577)"
-   ]
+   ],
+   "attrs": {
+    "set-tipi": [
+     "İstasyon seti"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "genis-kapsamli-duvara-asilabilen-loto-istasyon-setils-b1100s",
@@ -18085,7 +20427,14 @@
     "u-genis-kapsamli-duvara-asilabilen-loto-istasyon-seti-ls-b1100s"
    ],
    "source_url": "https://www.incloto.com/tr/urun/genis-kapsamli-duvara-asilabilen-loto-istasyon-setils-b1100s",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "set-tipi": [
+     "İstasyon seti"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "grup-loto-kutusu-seti-ls-8812s",
@@ -18138,7 +20487,17 @@
    "source_url": "https://www.incloto.com/tr/urun/grup-loto-kutusu-seti-ls-8812s",
    "lowres": [
     "cats555_n.jpg (272×344)"
-   ]
+   ],
+   "attrs": {
+    "kullanim": [
+     "Grup"
+    ],
+    "set-tipi": [
+     "Kutu seti"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "genis-kapsamli-vana-kilitleme-setils-vn-02",
@@ -18195,7 +20554,14 @@
    "source_url": "https://www.incloto.com/tr/urun/genis-kapsamli-vana-kilitleme-setils-vn-02",
    "lowres": [
     "Slayt11_n.PNG (456×369)"
-   ]
+   ],
+   "attrs": {
+    "kullanim": [
+     "Vana"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "3-gozlu-v-otomat-elektrikci-loto-seti-ls-l1010-elk-set",
@@ -18252,7 +20618,17 @@
    "source_url": "https://www.incloto.com/tr/urun/3-gozlu-v-otomat-elektrikci-loto-seti-ls-l1010-elk-set",
    "lowres": [
     "LS-L1010-ELK_n.PNG (408×331)"
-   ]
+   ],
+   "attrs": {
+    "kullanim": [
+     "Elektriksel"
+    ],
+    "set-tipi": [
+     "Bel çantası seti"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "genis-kapsamli-elektrikci-loto-seti-ls-x02-elk-set",
@@ -18313,7 +20689,14 @@
    "source_url": "https://www.incloto.com/tr/urun/genis-kapsamli-elektrikci-loto-seti-ls-x02-elk-set",
    "lowres": [
     "LS-X02-ELKSET_n.PNG (411×438)"
-   ]
+   ],
+   "attrs": {
+    "kullanim": [
+     "Elektriksel"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "elektriksel-kilitleme-seti",
@@ -18360,7 +20743,14 @@
     "u-elektriksel-kilitleme-seti"
    ],
    "source_url": "https://www.incloto.com/tr/urun/elektriksel-kilitleme-seti",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kullanim": [
+     "Elektriksel"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "genis-elektriksel-bel-cantasi-loto-seti",
@@ -18417,7 +20807,17 @@
     "u-genis-elektriksel-bel-cantasi-loto-seti"
    ],
    "source_url": "https://www.incloto.com/tr/urun/genis-elektriksel-bel-cantasi-loto-seti",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kullanim": [
+     "Elektriksel"
+    ],
+    "set-tipi": [
+     "Bel çantası seti"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "genis-kapsamli-profesyonel-elektriksel-loto-seti",
@@ -18480,7 +20880,14 @@
     "u-genis-kapsamli-profesyonel-elektriksel-loto-seti"
    ],
    "source_url": "https://www.incloto.com/tr/urun/genis-kapsamli-profesyonel-elektriksel-loto-seti",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kullanim": [
+     "Elektriksel"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "mini-universal-elektrikrsel-loto-kiti",
@@ -18561,7 +20968,15 @@
     "u-mini-universal-elektrikrsel-loto-kiti"
    ],
    "source_url": "https://www.incloto.com/tr/urun/mini-universal-elektrikrsel-loto-kiti",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kullanim": [
+     "Elektriksel",
+     "Universal"
+    ]
+   },
+   "material": "",
+   "dims": []
   },
   {
    "id": "genis-kapsamli-profesyonel-mekaniksel-loto-seti",
@@ -18637,7 +21052,1080 @@
     "u-genis-kapsamli-profesyonel-mekaniksel-loto-seti"
    ],
    "source_url": "https://www.incloto.com/tr/urun/genis-kapsamli-profesyonel-mekaniksel-loto-seti",
-   "lowres": []
+   "lowres": [],
+   "attrs": {
+    "kullanim": [
+     "Mekanik"
+    ]
+   },
+   "material": "",
+   "dims": []
   }
- ]
+ ],
+ "filters": {
+  "emniyet-asma-kilitler": [
+   {
+    "key": "cene-malzemesi",
+    "label": "Çene malzemesi",
+    "values": [
+     {
+      "v": "Çelik",
+      "s": "celik",
+      "n": 26
+     },
+     {
+      "v": "Plastik",
+      "s": "plastik",
+      "n": 20
+     },
+     {
+      "v": "Çelik kablo",
+      "s": "celik-kablo",
+      "n": 9
+     }
+    ],
+    "covered": 55
+   },
+   {
+    "key": "cene-uzunlugu",
+    "label": "Çene uzunluğu",
+    "values": [
+     {
+      "v": "25 mm",
+      "s": "25-mm",
+      "n": 1
+     },
+     {
+      "v": "38 mm",
+      "s": "38-mm",
+      "n": 27
+     },
+     {
+      "v": "76 mm",
+      "s": "76-mm",
+      "n": 16
+     }
+    ],
+    "covered": 44
+   },
+   {
+    "key": "cene-tipi",
+    "label": "Çene tipi",
+    "values": [
+     {
+      "v": "Uzun çene",
+      "s": "uzun-cene",
+      "n": 9
+     },
+     {
+      "v": "İnce çene",
+      "s": "ince-cene",
+      "n": 3
+     }
+    ],
+    "covered": 12
+   },
+   {
+    "key": "toz-korumasi",
+    "label": "Toz koruması",
+    "values": [
+     {
+      "v": "Toz korumalı",
+      "s": "toz-korumali",
+      "n": 9
+     }
+    ],
+    "covered": 9
+   },
+   {
+    "key": "kilit-tipi",
+    "label": "Kilit tipi",
+    "values": [
+     {
+      "v": "Kısa gövde",
+      "s": "kisa-govde",
+      "n": 1
+     },
+     {
+      "v": "Kare tip (alüminyum alaşımlı)",
+      "s": "kare-tip-aluminyum-alasimli",
+      "n": 4
+     },
+     {
+      "v": "Kablolu (plastik gövde)",
+      "s": "kablolu-plastik-govde",
+      "n": 9
+     }
+    ],
+    "covered": 14
+   },
+   {
+    "key": "renk",
+    "label": "Renk",
+    "values": [
+     {
+      "v": "Kırmızı",
+      "s": "kirmizi",
+      "n": 12
+     },
+     {
+      "v": "Sarı",
+      "s": "sari",
+      "n": 9
+     },
+     {
+      "v": "Mavi",
+      "s": "mavi",
+      "n": 8
+     },
+     {
+      "v": "Yeşil",
+      "s": "yesil",
+      "n": 7
+     },
+     {
+      "v": "Siyah",
+      "s": "siyah",
+      "n": 7
+     },
+     {
+      "v": "Turuncu",
+      "s": "turuncu",
+      "n": 5
+     },
+     {
+      "v": "Mor",
+      "s": "mor",
+      "n": 5
+     },
+     {
+      "v": "Gri",
+      "s": "gri",
+      "n": 3
+     },
+     {
+      "v": "Kahverengi",
+      "s": "kahverengi",
+      "n": 3
+     },
+     {
+      "v": "Beyaz",
+      "s": "beyaz",
+      "n": 1
+     }
+    ],
+    "covered": 57
+   }
+  ],
+  "elektrik-devre-kesiciler": [
+   {
+    "key": "kesici-tipi",
+    "label": "Kesici / uygulama tipi",
+    "values": [
+     {
+      "v": "Minyatür devre kesici (MCB)",
+      "s": "minyatur-devre-kesici-mcb",
+      "n": 11
+     },
+     {
+      "v": "Kompakt şalter (MCCB)",
+      "s": "kompakt-salter-mccb",
+      "n": 8
+     },
+     {
+      "v": "Acil stop butonu",
+      "s": "acil-stop-butonu",
+      "n": 4
+     },
+     {
+      "v": "Soket",
+      "s": "soket",
+      "n": 2
+     },
+     {
+      "v": "Bıçak / çubuk şalter",
+      "s": "bicak-cubuk-salter",
+      "n": 2
+     },
+     {
+      "v": "Pano kapağı, buton ve şalter kolu",
+      "s": "pano-kapagi-buton-ve-salter-kolu",
+      "n": 1
+     },
+     {
+      "v": "Şalter kolu",
+      "s": "salter-kolu",
+      "n": 1
+     }
+    ],
+    "covered": 29
+   },
+   {
+    "key": "boyut",
+    "label": "Boyut",
+    "values": [
+     {
+      "v": "Küçük boy",
+      "s": "kucuk-boy",
+      "n": 2
+     },
+     {
+      "v": "Büyük boy",
+      "s": "buyuk-boy",
+      "n": 4
+     }
+    ],
+    "covered": 6
+   },
+   {
+    "key": "gerilim",
+    "label": "Gerilim (ürün adında)",
+    "values": [
+     {
+      "v": "120 / 277 V",
+      "s": "120-277-v",
+      "n": 1
+     },
+     {
+      "v": "480 – 600 V",
+      "s": "480-600-v",
+      "n": 2
+     },
+     {
+      "v": "600 V ve üstü",
+      "s": "600-v-ve-ustu",
+      "n": 1
+     }
+    ],
+    "covered": 4
+   },
+   {
+    "key": "mekanizma",
+    "label": "Kilitleme mekanizması",
+    "values": [
+     {
+      "v": "Vidalı",
+      "s": "vidali",
+      "n": 1
+     },
+     {
+      "v": "Sıkıştırmalı",
+      "s": "sikistirmali",
+      "n": 1
+     },
+     {
+      "v": "Yapışkanlı",
+      "s": "yapiskanli",
+      "n": 2
+     }
+    ],
+    "covered": 4
+   },
+   {
+    "key": "model",
+    "label": "Ürün modeli",
+    "values": [
+     {
+      "v": "POS",
+      "s": "pos",
+      "n": 1
+     },
+     {
+      "v": "PIS",
+      "s": "pis",
+      "n": 1
+     },
+     {
+      "v": "POW",
+      "s": "pow",
+      "n": 1
+     },
+     {
+      "v": "TBLO",
+      "s": "tblo",
+      "n": 1
+     },
+     {
+      "v": "Universal",
+      "s": "universal",
+      "n": 4
+     },
+     {
+      "v": "Çok kutuplu (3 faz)",
+      "s": "cok-kutuplu-3-faz",
+      "n": 1
+     }
+    ],
+    "covered": 9
+   },
+   {
+    "key": "malzeme",
+    "label": "Malzeme (ürün adında)",
+    "values": [
+     {
+      "v": "Alüminyum",
+      "s": "aluminyum",
+      "n": 1
+     },
+     {
+      "v": "Polipropilen",
+      "s": "polipropilen",
+      "n": 1
+     }
+    ],
+    "covered": 2
+   }
+  ],
+  "kablo-kilitleme-ekipmanlari": [
+   {
+    "key": "urun-tipi",
+    "label": "Ürün tipi",
+    "values": [
+     {
+      "v": "Çok amaçlı",
+      "s": "cok-amacli",
+      "n": 5
+     },
+     {
+      "v": "Ayarlanabilir",
+      "s": "ayarlanabilir",
+      "n": 2
+     },
+     {
+      "v": "Tekerlek tip",
+      "s": "tekerlek-tip",
+      "n": 1
+     },
+     {
+      "v": "Otomatik geri çekilebilir",
+      "s": "otomatik-geri-cekilebilir",
+      "n": 1
+     },
+     {
+      "v": "Akrep tip",
+      "s": "akrep-tip",
+      "n": 1
+     },
+     {
+      "v": "Kablo güvenlik kilidi",
+      "s": "kablo-guvenlik-kilidi",
+      "n": 2
+     }
+    ],
+    "covered": 11
+   },
+   {
+    "key": "kablo-malzemesi",
+    "label": "Kablo malzemesi",
+    "values": [
+     {
+      "v": "Paslanmaz çelik",
+      "s": "paslanmaz-celik",
+      "n": 4
+     },
+     {
+      "v": "Çelik",
+      "s": "celik",
+      "n": 2
+     }
+    ],
+    "covered": 6
+   },
+   {
+    "key": "kaplama",
+    "label": "Kaplama",
+    "values": [
+     {
+      "v": "Vinil kaplı",
+      "s": "vinil-kapli",
+      "n": 2
+     },
+     {
+      "v": "Kılıflı",
+      "s": "kilifli",
+      "n": 1
+     },
+     {
+      "v": "Yalıtımlı",
+      "s": "yalitimli",
+      "n": 2
+     }
+    ],
+    "covered": 5
+   },
+   {
+    "key": "kablo-uzunlugu",
+    "label": "Kablo uzunluğu (ürün adında)",
+    "values": [
+     {
+      "v": "2 m",
+      "s": "2-m",
+      "n": 2
+     },
+     {
+      "v": "2,4 m",
+      "s": "2-4-m",
+      "n": 1
+     }
+    ],
+    "covered": 3
+   },
+   {
+    "key": "delik",
+    "label": "Delik sayısı",
+    "values": [
+     {
+      "v": "6 delikli",
+      "s": "6-delikli",
+      "n": 2
+     }
+    ],
+    "covered": 2
+   }
+  ],
+  "vana-kilitleme-ekipmanlari": [
+   {
+    "key": "vana-tipi",
+    "label": "Vana tipi",
+    "values": [
+     {
+      "v": "Küresel vana",
+      "s": "kuresel-vana",
+      "n": 9
+     },
+     {
+      "v": "Kelebek vana",
+      "s": "kelebek-vana",
+      "n": 4
+     },
+     {
+      "v": "Sürgülü vana",
+      "s": "surgulu-vana",
+      "n": 2
+     },
+     {
+      "v": "Universal",
+      "s": "universal",
+      "n": 5
+     },
+     {
+      "v": "Kör flanş",
+      "s": "kor-flans",
+      "n": 3
+     },
+     {
+      "v": "Flanşlı küresel vana",
+      "s": "flansli-kuresel-vana",
+      "n": 1
+     },
+     {
+      "v": "Kapak valfi",
+      "s": "kapak-valfi",
+      "n": 1
+     }
+    ],
+    "covered": 23
+   },
+   {
+    "key": "olcu",
+    "label": "Ürün ölçüsü",
+    "values": [
+     {
+      "v": "Küçük boy",
+      "s": "kucuk-boy",
+      "n": 4
+     },
+     {
+      "v": "Orta boy",
+      "s": "orta-boy",
+      "n": 1
+     },
+     {
+      "v": "Büyük boy",
+      "s": "buyuk-boy",
+      "n": 3
+     }
+    ],
+    "covered": 8
+   },
+   {
+    "key": "ekipman-tipi",
+    "label": "Kilitleme ekipmanı tipi",
+    "values": [
+     {
+      "v": "Ayarlanabilir",
+      "s": "ayarlanabilir",
+      "n": 6
+     },
+     {
+      "v": "Kablolu",
+      "s": "kablolu",
+      "n": 1
+     },
+     {
+      "v": "Çubuklu",
+      "s": "cubuklu",
+      "n": 1
+     },
+     {
+      "v": "Kollu",
+      "s": "kollu",
+      "n": 2
+     },
+     {
+      "v": "Bariyerli",
+      "s": "bariyerli",
+      "n": 1
+     }
+    ],
+    "covered": 11
+   },
+   {
+    "key": "malzeme",
+    "label": "Malzeme (ürün adında)",
+    "values": [
+     {
+      "v": "Çelik",
+      "s": "celik",
+      "n": 2
+     },
+     {
+      "v": "Polipropilen",
+      "s": "polipropilen",
+      "n": 2
+     },
+     {
+      "v": "Döküm metal",
+      "s": "dokum-metal",
+      "n": 1
+     },
+     {
+      "v": "Demir",
+      "s": "demir",
+      "n": 1
+     }
+    ],
+    "covered": 6
+   }
+  ],
+  "kilit-coklandiricilar": [
+   {
+    "key": "delik",
+    "label": "Delik sayısı",
+    "values": [
+     {
+      "v": "5 delikli",
+      "s": "5-delikli",
+      "n": 1
+     },
+     {
+      "v": "6 delikli",
+      "s": "6-delikli",
+      "n": 8
+     },
+     {
+      "v": "12 delikli",
+      "s": "12-delikli",
+      "n": 1
+     },
+     {
+      "v": "24 delikli",
+      "s": "24-delikli",
+      "n": 1
+     }
+    ],
+    "covered": 11
+   },
+   {
+    "key": "malzeme",
+    "label": "Malzeme",
+    "values": [
+     {
+      "v": "Çelik",
+      "s": "celik",
+      "n": 5
+     },
+     {
+      "v": "Alüminyum",
+      "s": "aluminyum",
+      "n": 9
+     },
+     {
+      "v": "Plastik",
+      "s": "plastik",
+      "n": 2
+     },
+     {
+      "v": "Naylon",
+      "s": "naylon",
+      "n": 3
+     }
+    ],
+    "covered": 19
+   },
+   {
+    "key": "tip",
+    "label": "Çoklandırıcı tipi",
+    "values": [
+     {
+      "v": "Akrep tip",
+      "s": "akrep-tip",
+      "n": 2
+     },
+     {
+      "v": "Kelebek tip",
+      "s": "kelebek-tip",
+      "n": 1
+     },
+     {
+      "v": "Sürgülü",
+      "s": "surgulu",
+      "n": 2
+     },
+     {
+      "v": "Etiketli",
+      "s": "etiketli",
+      "n": 3
+     },
+     {
+      "v": "Çift başlı",
+      "s": "cift-basli",
+      "n": 1
+     },
+     {
+      "v": "İletken olmayan",
+      "s": "iletken-olmayan",
+      "n": 2
+     },
+     {
+      "v": "Vinil kaplı",
+      "s": "vinil-kapli",
+      "n": 4
+     }
+    ],
+    "covered": 15
+   },
+   {
+    "key": "cene-capi",
+    "label": "Çene çapı (ürün adında)",
+    "values": [
+     {
+      "v": "25 mm",
+      "s": "25-mm",
+      "n": 5
+     },
+     {
+      "v": "38 mm",
+      "s": "38-mm",
+      "n": 3
+     }
+    ],
+    "covered": 8
+   }
+  ],
+  "elektrik-ve-pnomatik-kilitleme-ekipmanlari": [
+   {
+    "key": "enerji",
+    "label": "Enerji türü",
+    "values": [
+     {
+      "v": "Elektrik",
+      "s": "elektrik",
+      "n": 4
+     },
+     {
+      "v": "Pnömatik",
+      "s": "pnomatik",
+      "n": 5
+     },
+     {
+      "v": "Gaz",
+      "s": "gaz",
+      "n": 2
+     }
+    ],
+    "covered": 8
+   },
+   {
+    "key": "ekipman-tipi",
+    "label": "Ekipman tipi",
+    "values": [
+     {
+      "v": "Fiş kilidi",
+      "s": "fis-kilidi",
+      "n": 4
+     },
+     {
+      "v": "Hızlı bağlantı kilidi",
+      "s": "hizli-baglanti-kilidi",
+      "n": 1
+     },
+     {
+      "v": "Silindir / tank kilidi",
+      "s": "silindir-tank-kilidi",
+      "n": 2
+     },
+     {
+      "v": "Gaz kaynağı kilidi",
+      "s": "gaz-kaynagi-kilidi",
+      "n": 1
+     },
+     {
+      "v": "Torba kilit",
+      "s": "torba-kilit",
+      "n": 1
+     }
+    ],
+    "covered": 9
+   },
+   {
+    "key": "malzeme",
+    "label": "Malzeme (ürün adında)",
+    "values": [
+     {
+      "v": "ABS plastik",
+      "s": "abs-plastik",
+      "n": 1
+     },
+     {
+      "v": "Polistiren",
+      "s": "polistiren",
+      "n": 1
+     },
+     {
+      "v": "Plastik",
+      "s": "plastik",
+      "n": 1
+     }
+    ],
+    "covered": 3
+   }
+  ],
+  "grup-kilit-kutusu": [
+   {
+    "key": "kutu-tipi",
+    "label": "Kutu tipi",
+    "values": [
+     {
+      "v": "Grup kilit kutusu",
+      "s": "grup-kilit-kutusu",
+      "n": 2
+     },
+     {
+      "v": "Emniyet / güvenlik kilit kutusu",
+      "s": "emniyet-guvenlik-kilit-kutusu",
+      "n": 4
+     },
+     {
+      "v": "Kilitleme kiti",
+      "s": "kilitleme-kiti",
+      "n": 1
+     },
+     {
+      "v": "Asma kilit istasyonu",
+      "s": "asma-kilit-istasyonu",
+      "n": 1
+     },
+     {
+      "v": "Loto kutusu",
+      "s": "loto-kutusu",
+      "n": 1
+     }
+    ],
+    "covered": 8
+   },
+   {
+    "key": "malzeme",
+    "label": "Malzeme (ürün adında)",
+    "values": [
+     {
+      "v": "Çelik",
+      "s": "celik",
+      "n": 4
+     },
+     {
+      "v": "Metal",
+      "s": "metal",
+      "n": 1
+     },
+     {
+      "v": "Plastik",
+      "s": "plastik",
+      "n": 2
+     }
+    ],
+    "covered": 5
+   },
+   {
+    "key": "tasinabilirlik",
+    "label": "Taşınabilirlik",
+    "values": [
+     {
+      "v": "Taşınabilir / portatif",
+      "s": "tasinabilir-portatif",
+      "n": 6
+     }
+    ],
+    "covered": 6
+   },
+   {
+    "key": "kapasite",
+    "label": "Kapasite (ürün adında)",
+    "values": [
+     {
+      "v": "12 asma kilit",
+      "s": "12-asma-kilit",
+      "n": 1
+     },
+     {
+      "v": "Büyük kapasiteli",
+      "s": "buyuk-kapasiteli",
+      "n": 1
+     }
+    ],
+    "covered": 2
+   }
+  ],
+  "lockout-istasyon-canta": [
+   {
+    "key": "urun-turu",
+    "label": "İstasyon / çanta / dolap",
+    "values": [
+     {
+      "v": "İstasyon",
+      "s": "istasyon",
+      "n": 12
+     },
+     {
+      "v": "Dolap / kabin",
+      "s": "dolap-kabin",
+      "n": 2
+     },
+     {
+      "v": "Çanta",
+      "s": "canta",
+      "n": 2
+     },
+     {
+      "v": "Torba",
+      "s": "torba",
+      "n": 1
+     },
+     {
+      "v": "Askı / aparat",
+      "s": "aski-aparat",
+      "n": 2
+     }
+    ],
+    "covered": 18
+   },
+   {
+    "key": "kapak",
+    "label": "Kapak",
+    "values": [
+     {
+      "v": "Kapaklı",
+      "s": "kapakli",
+      "n": 1
+     },
+     {
+      "v": "Kapaksız",
+      "s": "kapaksiz",
+      "n": 5
+     }
+    ],
+    "covered": 6
+   },
+   {
+    "key": "kapasite",
+    "label": "Kilit kapasitesi (ürün adında)",
+    "values": [
+     {
+      "v": "5 veya 10 asma kilit",
+      "s": "5-veya-10-asma-kilit",
+      "n": 1
+     },
+     {
+      "v": "10 veya 20 asma kilit",
+      "s": "10-veya-20-asma-kilit",
+      "n": 1
+     }
+    ],
+    "covered": 2
+   },
+   {
+    "key": "montaj",
+    "label": "Montaj / kullanım",
+    "values": [
+     {
+      "v": "Duvara asılabilir / monte",
+      "s": "duvara-asilabilir-monte",
+      "n": 4
+     },
+     {
+      "v": "Taşınabilir",
+      "s": "tasinabilir",
+      "n": 2
+     }
+    ],
+    "covered": 6
+   },
+   {
+    "key": "malzeme",
+    "label": "Malzeme (ürün adında)",
+    "values": [
+     {
+      "v": "Plastik",
+      "s": "plastik",
+      "n": 3
+     },
+     {
+      "v": "Metal",
+      "s": "metal",
+      "n": 3
+     },
+     {
+      "v": "Alüminyum",
+      "s": "aluminyum",
+      "n": 1
+     }
+    ],
+    "covered": 7
+   },
+   {
+    "key": "boyut",
+    "label": "Boyut",
+    "values": [
+     {
+      "v": "Küçük boy",
+      "s": "kucuk-boy",
+      "n": 2
+     },
+     {
+      "v": "Büyük boy",
+      "s": "buyuk-boy",
+      "n": 4
+     }
+    ],
+    "covered": 6
+   }
+  ],
+  "tehlike-uyari-etiketleri": [
+   {
+    "key": "etiket-tipi",
+    "label": "Etiket tipi",
+    "values": [
+     {
+      "v": "Kilitleme etiketi",
+      "s": "kilitleme-etiketi",
+      "n": 2
+     },
+     {
+      "v": "Güvenlik uyarı etiketi",
+      "s": "guvenlik-uyari-etiketi",
+      "n": 1
+     },
+     {
+      "v": "Kimlik etiketi",
+      "s": "kimlik-etiketi",
+      "n": 1
+     },
+     {
+      "v": "İskele etiketi",
+      "s": "iskele-etiketi",
+      "n": 3
+     }
+    ],
+    "covered": 7
+   },
+   {
+    "key": "olcu",
+    "label": "Ölçü",
+    "values": [
+     {
+      "v": "309 × 92 mm",
+      "s": "309-92-mm",
+      "n": 1
+     },
+     {
+      "v": "54 × 86 mm",
+      "s": "54-86-mm",
+      "n": 1
+     },
+     {
+      "v": "75 × 146 mm",
+      "s": "75-146-mm",
+      "n": 3
+     }
+    ],
+    "covered": 5
+   }
+  ],
+  "set-urunler": [
+   {
+    "key": "kullanim",
+    "label": "Kullanım alanı",
+    "values": [
+     {
+      "v": "Elektriksel",
+      "s": "elektriksel",
+      "n": 7
+     },
+     {
+      "v": "Mekanik",
+      "s": "mekanik",
+      "n": 1
+     },
+     {
+      "v": "Pnömatik",
+      "s": "pnomatik",
+      "n": 1
+     },
+     {
+      "v": "Vana",
+      "s": "vana",
+      "n": 1
+     },
+     {
+      "v": "Universal",
+      "s": "universal",
+      "n": 2
+     },
+     {
+      "v": "Kişisel",
+      "s": "kisisel",
+      "n": 1
+     },
+     {
+      "v": "Grup",
+      "s": "grup",
+      "n": 1
+     }
+    ],
+    "covered": 13
+   },
+   {
+    "key": "set-tipi",
+    "label": "Set tipi",
+    "values": [
+     {
+      "v": "İstasyon seti",
+      "s": "istasyon-seti",
+      "n": 2
+     },
+     {
+      "v": "Kutu seti",
+      "s": "kutu-seti",
+      "n": 1
+     },
+     {
+      "v": "Bel çantası seti",
+      "s": "bel-cantasi-seti",
+      "n": 2
+     }
+    ],
+    "covered": 5
+   }
+  ]
+ }
 }

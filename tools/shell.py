@@ -42,39 +42,19 @@ def slug(s):
     s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')[:70]
 
-# ---------- 1. Veri: kategoriler ----------
-uru = (ROOT / 'urunler.html').read_text(encoding='utf-8')
-CATS = []
-for m in re.finditer(r'<a class="ccat" href="([^"]+)"><span class="pic"><img src="([^"]+)" alt="[^"]*"[^>]*></span><span class="ccat-body"><b>([^<]+)</b>.*?<em>(\d+) ürün', uru, re.S):
-    CATS.append({'page': m.group(1), 'img': m.group(2), 'n': html.unescape(m.group(3)), 'count': int(m.group(4))})
-assert len(CATS) == 10, f'kategori sayısı {len(CATS)}'
+# ---------- 1. Veri ----------
+CATALOG = json.loads((ROOT / 'tools/catalog.json').read_text(encoding='utf-8'))
+CATS = [{'page': c['page'], 'img': c['cover'], 'n': c['name'], 'id': c['id'],
+         'count': sum(1 for p in CATALOG['products'] if p['cat'] == c['id'])} for c in CATALOG['categories']]
 CAT_PAGES = {c['page'] for c in CATS}
+TOTAL = len(CATALOG['products'])
 
-# ---------- 2. Veri: ürünler (+ kalıcı id) ----------
-items = []
-art_re = re.compile(r'<article class="prod"( id="[^"]*")? data-q="([^"]*)"><div class="pimg"><img src="([^"]+)" alt="([^"]*)"[^>]*></div><h3>([^<]*)</h3>')
-for ci, c in enumerate(CATS):
-    path = ROOT / c['page']
-    src = path.read_text(encoding='utf-8')
-    used = set()
-    def add_id(m):
-        name = html.unescape(m.group(5))
-        base = 'u-' + slug(name)
-        pid, k = base, 2
-        while pid in used:
-            pid, k = f'{base}-{k}', k + 1
-        used.add(pid)
-        code = re.search(r'\b((?:LS|BD)-[A-Z0-9]+(?:-[A-Z0-9]+)*)', name)
-        items.append({'n': name, 'c': ci, 'id': pid, 'img': m.group(3), 'code': code.group(1) if code else ''})
-        return f'<article class="prod" id="{pid}" data-q="{m.group(2)}"><div class="pimg"><img src="{m.group(3)}" alt="{m.group(4)}"' + m.group(0)[m.group(0).index('"', m.group(0).index('alt="') + 5) + 1:]
-    src = art_re.sub(add_id, src)
-    path.write_text(src, encoding='utf-8')
-assert len(items) == sum(c['count'] for c in CATS), (len(items), sum(c['count'] for c in CATS))
-data = {'cats': [{'n': c['n'], 'p': c['page'], 'img': c['img'], 'count': c['count']} for c in CATS],
-        'items': items}
-(ROOT / 'assets/data').mkdir(parents=True, exist_ok=True)
-(ROOT / 'assets/data/products.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-TOTAL = len(items)
+def rel(html_, P):
+    """Kök göreli bağlantıları alt klasör sayfaları için önekler."""
+    if not P:
+        return html_
+    return re.sub(r'(href|src)="(?!https?:|tel:|mailto:|#|/|data:)', lambda m: f'{m.group(1)}="{P}', html_)
+
 
 # ---------- 3. Header ----------
 NAV = [('index.html', 'Ana Sayfa'), ('urunler.html', 'Ürünler'), ('egitim-ve-danismanlik.html', 'Eğitim ve Danışmanlık'),
@@ -85,7 +65,7 @@ def section_of(page):
         return 'urunler.html'
     return page
 
-def header(page):
+def header(page, P=''):
     sec = section_of(page)
     cur = lambda h: ' aria-current="page"' if h == page else ''
     links = []
@@ -102,7 +82,7 @@ def header(page):
         for c in CATS)
     m_links = ''.join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in NAV if h != 'urunler.html')
     support = WA + '?text=' + quote('Merhaba, ürünleriniz hakkında teknik destek almak istiyorum.')
-    return f'''<a class="skip" href="#icerik">İçeriğe geç</a>
+    return rel(f'''<a class="skip" href="#icerik">İçeriğe geç</a>
 <div class="topbar"><div class="wrap">
   <div class="topbar-l"><a href="tel:{TEL}">{I["phone"]}{TEL_H}</a><span class="tb-sep" aria-hidden="true"></span><a class="tb-mail" href="mailto:{MAIL}">{I["mail"]}{MAIL}</a></div>
   <div class="topbar-r"><a href="{support}">{I["headset"]}Teknik destek</a></div>
@@ -161,12 +141,12 @@ def header(page):
     </div>
   </div>
 </div>
-'''
+''', P)
 
 # ---------- 4. Footer ----------
-def footer():
+def footer(P=''):
     cats = ''.join(f'<li><a href="{c["page"]}">{e(c["n"])}</a></li>' for c in CATS)
-    return f'''<section class="footer-cta" aria-labelledby="fcta-title"><div class="wrap">
+    return rel(f'''<section class="footer-cta" aria-labelledby="fcta-title"><div class="wrap">
   <div><h2 id="fcta-title">Tesisiniz için doğru kilitleme çözümünü birlikte belirleyelim.</h2><p>Makinelerinizi ve kilitleme noktalarınızı paylaşın; uygun ekipmanı ve fiyatı aynı gün iletelim.</p></div>
   <div class="ctas"><a class="btn btn-dark btn-lg" href="iletisim.html#teklif">Teklif Al {I["arrow"]}</a><a class="btn btn-outline-light btn-lg" href="{WA}">{I["wa"]} Uzman Ekibimize Ulaşın</a></div>
 </div></section>
@@ -192,21 +172,26 @@ def footer():
 </footer>
 <a class="wa-float" href="{WA}" aria-label="WhatsApp'tan yazın">{I["wa"]}</a>
 <script src="assets/js/main.js"></script>
-'''
+''', P)
 
-# ---------- 5. Sayfalara uygula ----------
+# ---------- 5. Kabuğu bir sayfaya uygula ----------
 GENERIC_CTA = re.compile(r'<section class="band"><div class="wrap"><div class="cta">\s*<div><h2>Kaç noktayı kilitleyeceksiniz\?</h2>.*?</div></div></section>\s*', re.S)
-pages = sorted(p.name for p in ROOT.glob('*.html'))
-for name in pages:
-    p = ROOT / name
-    s = p.read_text(encoding='utf-8')
+
+def apply_shell(s, page, P=''):
     s = re.sub(r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet">', FONTS, s, count=1)
-    a = s.index('<body>') + len('<body>')
+    if '<html lang="tr">' in s and P:
+        s = s.replace('<html lang="tr">', f'<html lang="tr" data-root="{P}">', 1)
+    a = re.search(r'<body[^>]*>', s).end()
     b = s.index('<main id="icerik">')
-    s = s[:a] + '\n' + header(name) + s[b:]
+    s = s[:a] + '\n' + header(page, P) + s[b:]
     s = GENERIC_CTA.sub('', s)
     a = s.index('</main>') + len('</main>')
     b = s.index('</body>')
-    s = s[:a] + '\n' + footer() + s[b:]
-    p.write_text(s, encoding='utf-8')
-print(f'{len(pages)} sayfa güncellendi · {len(CATS)} kategori · {TOTAL} ürün')
+    return s[:a] + '\n' + footer(P) + s[b:]
+
+
+if __name__ == '__main__':
+    for name in ('index.html', 'egitim-ve-danismanlik.html', 'kurumsal.html', 'iletisim.html'):
+        p = ROOT / name
+        p.write_text(apply_shell(p.read_text(encoding='utf-8'), name), encoding='utf-8')
+    print('kabuk uygulandı')

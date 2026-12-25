@@ -88,8 +88,9 @@
     let data = null, loading = null, active = -1, lastFocus = null;
     const fold = (t) => t.toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^\p{L}\p{N}]+/gu, ' ');
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const load = () => loading || (loading = fetch('assets/data/products.json').then((r) => r.json()).then((d) => {
-      d.items.forEach((it) => { const c = d.cats[it.c]; it.cat = c.n; it.page = c.p; it.f = fold(it.n); it.fc = fold(c.n); it.fk = fold(it.code || '').replace(/ /g, ''); });
+    const ROOT = document.documentElement.dataset.root || '';
+    const load = () => loading || (loading = fetch(ROOT + 'assets/data/products.json').then((r) => r.json()).then((d) => {
+      d.items.forEach((it) => { const c = d.cats[it.c]; it.cat = c.n; it.page = c.p; it.f = fold(it.n + ' ' + (it.col || '') + ' ' + (it.f || '')); it.fc = fold(c.n); it.fk = fold(it.code || '').replace(/ /g, ''); });
       d.cats.forEach((c) => { c.f = fold(c.n); });
       data = d; return d;
     }));
@@ -118,12 +119,12 @@
       active = -1;
       if (!tokens.length) {
         countEl.textContent = data.items.length + ' ürün içinde arayın';
-        catsEl.innerHTML = data.cats.map((c) => '<a href="' + esc(c.p) + '">' + esc(c.n) + '</a>').join('');
+        catsEl.innerHTML = data.cats.map((c) => '<a href="' + esc(ROOT + c.p) + '">' + esc(c.n) + '</a>').join('');
         list.innerHTML = '<li class="search-tip">Ürün adı (ör. <b>kelebek vana</b>), ürün grubu (ör. <b>çoklandırıcı</b>) ya da ürün kodu (ör. <b>LS-X07UN</b>) yazın.</li>';
         return;
       }
       const cats = data.cats.filter((c) => tokens.every((t) => c.f.includes(t)));
-      catsEl.innerHTML = cats.map((c) => '<a href="' + esc(c.p) + '">' + esc(c.n) + ' · ' + c.count + ' ürün</a>').join('');
+      catsEl.innerHTML = cats.map((c) => '<a href="' + esc(ROOT + c.p) + '">' + esc(c.n) + ' · ' + c.count + ' ürün</a>').join('');
       const res = [];
       data.items.forEach((it) => {
         const hay = it.f + ' ' + it.fc + ' ' + it.fk;
@@ -141,11 +142,12 @@
         return;
       }
       list.innerHTML = res.slice(0, 40).map(([, it]) =>
-        '<li><a role="option" aria-selected="false" href="' + esc(it.page) + '#' + esc(it.id) + '"><img src="' + esc(it.img) + '" alt="" width="52" height="52" loading="lazy"><span><b>' + mark(it.n, tokens) + '</b><small><span>' + esc(it.cat) + '</span>' + (it.code ? '<span class="code">' + esc(it.code) + '</span>' : '') + '</small></span></a></li>'
+        '<li><a role="option" aria-selected="false" href="' + esc(ROOT + it.u) + '"><img src="' + esc(ROOT + it.img) + '" alt="" width="52" height="52" loading="lazy"><span><b>' + mark(it.n, tokens) + '</b><small><span>' + esc(it.cat) + '</span>' + (it.col ? '<span>' + esc(it.col) + '</span>' : '') + (it.code ? '<span class="code">' + esc(it.code) + '</span>' : '') + '</small></span></a></li>'
       ).join('') + (res.length > 40 ? '<li class="search-tip">İlk 40 sonuç gösteriliyor. Aramayı daraltın.</li>' : '');
     };
-    const openS = () => {
+    const openS = (q) => {
       lastFocus = document.activeElement;
+      if (typeof q === 'string') input.value = q;
       sp.hidden = false; void sp.offsetWidth; sp.classList.add('is-open');
       openers.forEach((b) => b.setAttribute('aria-expanded', 'true'));
       document.body.classList.add('is-locked');
@@ -158,7 +160,8 @@
       setTimeout(() => { sp.hidden = true; }, 200);
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
-    openers.forEach((b) => b.addEventListener('click', openS));
+    openers.forEach((b) => b.addEventListener('click', () => openS()));
+    document.querySelectorAll('[data-hub-search]').forEach((f) => f.addEventListener('submit', (e) => { e.preventDefault(); openS(f.querySelector('input').value); }));
     sp.querySelectorAll('[data-search-close]').forEach((b) => b.addEventListener('click', closeS));
     sp.addEventListener('click', (e) => { if (e.target === sp) closeS(); });
     input.addEventListener('input', render);
@@ -188,10 +191,13 @@
 
   /* Hedef ürüne yumuşak odak */
   const hit = () => {
-    document.querySelectorAll('.prod.is-hit').forEach((x) => x.classList.remove('is-hit'));
+    document.querySelectorAll('.prod.is-hit,.pc.is-hit').forEach((x) => x.classList.remove('is-hit'));
     if (!location.hash.startsWith('#u-')) return;
     const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (el) { el.hidden = false; el.classList.add('is-hit'); }
+    if (!el) return;
+    const card = el.closest('.pc');
+    if (card) { card.classList.add('is-hit'); card.hidden = false; card.dispatchEvent(new CustomEvent('pc:select', { detail: +el.dataset.v || 0 })); setTimeout(() => card.scrollIntoView({ block: 'center' }), 50); return; }
+    el.hidden = false; el.classList.add('is-hit');
   };
   hit(); window.addEventListener('hashchange', hit);
 
@@ -343,4 +349,127 @@
       });
     }
   });
+
+  /* ================= Katalog listesi (kategori sayfaları) ================= */
+  const prods = document.querySelector('[data-prods]');
+  if (prods) {
+    const cards = Array.from(prods.querySelectorAll('.pc'));
+    const fold = (t) => t.toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^\p{L}\p{N}]+/gu, ' ');
+    const size = +prods.dataset.pageSize || 12;
+    const more = document.querySelector('[data-more]');
+    const countEl = document.querySelector('[data-count]');
+    const empty = document.querySelector('[data-empty]');
+    const qIn = document.querySelector('[data-cat-search]');
+    const sortSel = document.querySelector('[data-sort]');
+    let shown = size, q = '';
+    cards.forEach((c) => { c._q = fold(c.dataset.q); });
+    // Aşama 3 filtreleri için kayıt noktası: INC.filters[id] = (kart) => boolean; ardından INC.refresh()
+    window.INC = window.INC || {}; window.INC.filters = window.INC.filters || {};
+    const apply = () => {
+      const fq = fold(q).trim();
+      const tokens = fq.split(/\s+/).filter(Boolean);
+      const qk = fq.replace(/ /g, '');
+      const f = Object.values(window.INC.filters);
+      const match = cards.filter((c) => (!tokens.length || tokens.every((t) => c._q.includes(t)) || (qk.length > 2 && c._q.replace(/ /g, '').includes(qk))) && f.every((fn) => fn(c)));
+      cards.forEach((c) => { c.hidden = true; });
+      match.forEach((c, i) => { c.hidden = i >= shown && !c.classList.contains('is-hit'); });
+      countEl.textContent = match.length;
+      empty.hidden = match.length > 0;
+      const left = match.filter((c) => c.hidden).length;
+      more.hidden = left <= 0;
+      more.textContent = 'Daha fazla ürün göster (' + left + ')';
+    };
+    window.INC.refresh = apply;
+    more.addEventListener('click', () => {
+      const first = cards.find((c) => c.hidden && c.parentNode);
+      shown += size; apply();
+      const a = first && !first.hidden && first.querySelector('.pc-name a'); if (a) a.focus({ preventScroll: true });
+    });
+    if (qIn) qIn.addEventListener('input', () => { q = qIn.value; shown = size; apply(); });
+    if (sortSel) sortSel.addEventListener('change', () => {
+      const v = sortSel.value;
+      const cmp = v === 'order' ? (a, b) => a.dataset.order - b.dataset.order : (a, b) => a.dataset.name.localeCompare(b.dataset.name, 'tr') * (v === 'za' ? -1 : 1);
+      cards.sort(cmp).forEach((c) => prods.appendChild(c)); apply();
+    });
+    document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-view]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      prods.classList.toggle('is-list', b.dataset.view === 'list');
+      try { localStorage.setItem('inc-view', b.dataset.view); } catch (e) {}
+    }));
+    try { if (localStorage.getItem('inc-view') === 'list') document.querySelector('[data-view="list"]').click(); } catch (e) {}
+    // Renk varyantları: kart içinde seçim
+    cards.forEach((c) => {
+      const vs = JSON.parse(c.dataset.variants);
+      const img = c.querySelector('.pc-img img'), code = c.querySelector('[data-code]');
+      const sel = (i) => {
+        const v = vs[i]; if (!v) return;
+        img.src = v.i; img.alt = v.n;
+        code.textContent = v.c || '';
+        c.querySelectorAll('[data-link], .pc-img').forEach((a) => { a.href = v.u; });
+        c.querySelector('[data-ask]').href = v.w;
+        c.querySelectorAll('.sw').forEach((s) => s.setAttribute('aria-pressed', +s.dataset.v === i ? 'true' : 'false'));
+        const n = c.querySelector('.sw-n'); if (n && vs.length > 1) n.textContent = v.col;
+      };
+      c.querySelectorAll('.sw').forEach((s) => s.addEventListener('click', () => sel(+s.dataset.v)));
+      c.addEventListener('pc:select', (e) => { sel(e.detail); });
+    });
+    hit(); apply();
+    const nav = document.querySelector('[data-catnav]');
+    const mq = matchMedia('(min-width: 900px)');
+    const syncNav = () => { if (nav) nav.open = mq.matches; };
+    syncNav(); mq.addEventListener('change', syncNav);
+  }
+
+  /* ================= Ürün detay ================= */
+  const gal = document.querySelector('[data-gallery]');
+  if (gal) {
+    const srcs = JSON.parse(gal.dataset.gallery);
+    const main = gal.querySelector('[data-main]');
+    const zoomBtn = gal.querySelector('[data-lightbox]');
+    let cur = 0;
+    const show = (i) => {
+      cur = (i + srcs.length) % srcs.length; main.src = srcs[cur];
+      gal.querySelectorAll('[data-thumb]').forEach((t) => t.setAttribute('aria-pressed', +t.dataset.thumb === cur ? 'true' : 'false'));
+    };
+    gal.querySelectorAll('[data-thumb]').forEach((t) => t.addEventListener('click', () => show(+t.dataset.thumb)));
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      zoomBtn.addEventListener('mousemove', (e) => {
+        const r = zoomBtn.getBoundingClientRect();
+        main.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%';
+        zoomBtn.classList.add('is-zoom');
+      });
+      zoomBtn.addEventListener('mouseleave', () => zoomBtn.classList.remove('is-zoom'));
+    }
+    const lb = document.querySelector('[data-lb]');
+    const lbImg = lb && lb.querySelector('[data-lb-img]');
+    if (lb && lb.showModal) {
+      const step = (d) => { show(cur + d); lbImg.src = srcs[cur]; };
+      zoomBtn.addEventListener('click', () => { zoomBtn.classList.remove('is-zoom'); lbImg.src = srcs[cur]; lb.showModal(); document.body.classList.add('is-locked'); });
+      lb.addEventListener('close', () => { document.body.classList.remove('is-locked'); zoomBtn.focus(); });
+      lb.querySelector('[data-lb-close]').addEventListener('click', () => lb.close());
+      lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+      lb.querySelectorAll('[data-lb-step]').forEach((b) => b.addEventListener('click', () => step(+b.dataset.lbStep)));
+      lb.addEventListener('keydown', (e) => {
+        if (srcs.length < 2) return;
+        if (e.key === 'ArrowRight') step(1);
+        if (e.key === 'ArrowLeft') step(-1);
+      });
+    }
+  }
+  const qtyIn = document.querySelector('[data-qty-input]');
+  if (qtyIn) {
+    const prices = document.querySelectorAll('[data-price]');
+    const upd = () => {
+      let n = parseInt(qtyIn.value, 10); if (!(n > 0)) n = 1; if (n > 9999) n = 9999;
+      prices.forEach((a) => { a.href = waLink(a.dataset.template.replace('{ADET}', n)); });
+      return n;
+    };
+    document.querySelectorAll('[data-qty]').forEach((b) => b.addEventListener('click', () => { qtyIn.value = Math.max(1, upd() + +b.dataset.qty); upd(); }));
+    qtyIn.addEventListener('input', upd);
+    qtyIn.addEventListener('blur', () => { qtyIn.value = upd(); });
+    const bar = document.querySelector('.pd-sticky'), mainBtn = document.querySelector('.pd-buy');
+    if (bar && mainBtn && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { bar.classList.toggle('is-on', !en.isIntersecting && en.boundingClientRect.top < 0); }).observe(mainBtn);
+    }
+  }
 }

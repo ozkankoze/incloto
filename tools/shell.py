@@ -148,17 +148,18 @@ def header(page, P=''):
 ''', P)
 
 # ---------- 4. Footer ----------
-def footer(P=''):
+def footer(P='', cta=True):
     cats = ''.join(f'<li><a href="{c["page"]}">{e(c["n"])}</a></li>' for c in CATS)
-    return rel(f'''<section class="footer-cta" aria-labelledby="fcta-title"><div class="wrap">
+    fcta = '' if not cta else f'''<section class="footer-cta" aria-labelledby="fcta-title"><div class="wrap">
   <div><h2 id="fcta-title">Tesisiniz için doğru kilitleme çözümünü birlikte belirleyelim.</h2><p>Makinelerinizi ve kilitleme noktalarınızı paylaşın; uygun ekipmanı ve fiyat teklifini size iletelim.</p></div>
   <div class="ctas"><a class="btn btn-dark btn-lg" href="iletisim.html#teklif">Teklif Al {I["arrow"]}</a><a class="btn btn-outline-light btn-lg" href="{WA}">{I["wa"]} Uzman Ekibimize Ulaşın</a></div>
 </div></section>
-<footer class="site-footer">
+'''
+    return rel(fcta + f'''<footer class="site-footer">
   <div class="wrap foot-main">
     <div class="foot-brand">
       <a href="index.html" aria-label="İNC Loto ana sayfa"><img src="assets/img/logo-light.png" alt="İNC Loto Ekipmanları" width="343" height="112" loading="lazy"></a>
-      <p>İNC Loto Ekipmanları; endüstride faaliyet gösteren işletmelere sertifikalı etiketleme kilitleme (EKED / LOTO) ekipmanları, eğitim ve danışmanlık sunar.</p>
+      <p>İNC Loto Ekipmanları; endüstride faaliyet gösteren işletmelere etiketleme kilitleme (EKED / LOTO) ekipmanları, eğitim ve danışmanlık sunar.</p>
     </div>
     <nav class="foot-col foot-cats" aria-label="Ürün grupları"><h3>Ürün grupları</h3><ul>{cats}</ul></nav>
     <nav class="foot-col" aria-label="Kurumsal"><h3>Kurumsal</h3><ul><li><a href="kurumsal.html">Kurumsal</a></li><li><a href="egitim-ve-danismanlik.html">Eğitim ve Danışmanlık</a></li><li><a href="urunler.html">Ürünler</a></li><li><a href="iletisim.html">İletişim</a></li></ul></nav>
@@ -181,7 +182,7 @@ def footer(P=''):
 # ---------- 5. Kabuğu bir sayfaya uygula ----------
 GENERIC_CTA = re.compile(r'<section class="band"><div class="wrap"><div class="cta">\s*<div><h2>Kaç noktayı kilitleyeceksiniz\?</h2>.*?</div></div></section>\s*', re.S)
 
-def apply_shell(s, page, P=''):
+def apply_shell(s, page, P='', cta=True):
     s = re.sub(r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet">', FONTS, s, count=1)
     if '<html lang="tr">' in s and P:
         s = s.replace('<html lang="tr">', f'<html lang="tr" data-root="{P}">', 1)
@@ -191,7 +192,7 @@ def apply_shell(s, page, P=''):
     s = GENERIC_CTA.sub('', s)
     a = s.index('</main>') + len('</main>')
     b = s.index('</body>')
-    return s[:a] + '\n' + footer(P) + s[b:]
+    return s[:a] + '\n' + footer(P, cta) + s[b:]
 
 
 if __name__ == '__main__':

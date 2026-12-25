@@ -204,152 +204,6 @@
   // Yıl
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-  // İstasyondaki kilitler: dokununca öne çıkar
-  const hooks = document.querySelectorAll('.hook[data-code]');
-  const hookOut = document.getElementById('hook-out');
-  document.querySelectorAll('.ystation [data-info]').forEach((el) => {
-    const say = () => { if (hookOut) hookOut.textContent = el.dataset.info; };
-    el.addEventListener('mouseenter', say);
-    el.addEventListener('focus', say);
-  });
-  hooks.forEach((h) => {
-    h.addEventListener('mouseenter', () => { if (hookOut) hookOut.textContent = h.dataset.code + ' · ' + h.dataset.name; });
-    h.addEventListener('click', () => {
-      hooks.forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
-      h.classList.add('on');
-      h.setAttribute('aria-pressed', 'true');
-      if (hookOut) hookOut.textContent = h.dataset.code + ' · ' + h.dataset.name;
-    });
-  });
-
-  // Şalter kilitleme demosu
-  const panel = document.getElementById('panel');
-  if (panel) {
-    const btn = document.getElementById('demo-next');
-    const reset = document.getElementById('demo-reset');
-    const target = panel.querySelector('.mcb.target');
-    const statusText = document.getElementById('status-text');
-    const items = document.querySelectorAll('#demo-steps li');
-    const labels = ['Şalteri indir', 'Kilitleme aparatını tak', 'Kilidi ve etiketi as', 'Tekrar dene'];
-    const states = ['Enerji var · çalışıyor', 'Şalter kapalı · kilitsiz', 'Aparat takılı · kilit bekleniyor', 'Kilitli · bakım başlayabilir'];
-    let step = 0;
-    const draw = () => {
-      panel.dataset.step = String(step);
-      target.classList.toggle('off', step > 0);
-      statusText.textContent = states[step];
-      btn.textContent = labels[step];
-      items.forEach((li, i) => {
-        li.classList.toggle('done', i < step);
-        li.classList.toggle('now', i === step);
-        li.querySelector('.tick').textContent = i < step ? '✓' : String(i + 1);
-      });
-      reset.hidden = step === 0;
-    };
-    btn.addEventListener('click', () => { step = step >= 3 ? 0 : step + 1; draw(); });
-    reset.addEventListener('click', () => { step = 0; draw(); });
-    draw();
-  }
-
-  // Sekmeler (Kurumsal)
-  document.querySelectorAll('[role=tablist]').forEach((list) => {
-    const tabs = [...list.querySelectorAll('[role=tab]')];
-    const show = (t) => {
-      tabs.forEach((x) => {
-        const on = x === t;
-        x.setAttribute('aria-selected', on ? 'true' : 'false');
-        x.tabIndex = on ? 0 : -1;
-        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
-      });
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => show(t));
-      t.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-          show(n); n.focus();
-        }
-      });
-    });
-    const h = (location.hash || '').slice(1);
-    const pre = tabs.find((t) => t.dataset.hash === h);
-    if (pre) show(pre);
-  });
-
-  // Kategori sayfası: ürün arama
-  const filt = document.querySelector('[data-filter]');
-  if (filt) {
-    const prods = [...document.querySelectorAll('.prod')];
-    const empty = document.querySelector('.empty-note');
-    const norm = (x) => x.toLocaleLowerCase('tr');
-    filt.addEventListener('input', () => {
-      const q = norm(filt.value.trim());
-      let n = 0;
-      prods.forEach((p) => { const ok = !q || p.dataset.q.includes(q); p.hidden = !ok; if (ok) n++; });
-      empty.hidden = n > 0;
-    });
-  }
-
-  // Ürünler: aktif kategori çipi
-  const chips = document.querySelectorAll('.chips a');
-  if (chips.length && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          chips.forEach((c) => c.classList.toggle('on', c.getAttribute('href') === '#' + en.target.id));
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('.pgroup').forEach((s) => io.observe(s));
-  }
-
-  // Teklif formları: WhatsApp mesajına dönüştür
-  document.querySelectorAll('form[data-wa]').forEach((form) => {
-    const out = form.parentElement.querySelector('.form-out');
-    const pre = new URLSearchParams(location.search).get('konu');
-    if (pre && form.elements.konu) form.elements.konu.value = pre;
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      let ok = true;
-      form.querySelectorAll('[required]').forEach((inp) => {
-        const bad = !inp.value.trim();
-        inp.closest('.field').classList.toggle('bad', bad);
-        if (bad && ok) { inp.focus(); ok = false; }
-      });
-      if (!ok) return;
-      const f = form.elements;
-      const types = [...form.querySelectorAll('input[name=tur]:checked')].map((x) => x.value).join(', ');
-      const lines = [
-        'Merhaba İNC Loto, teklif almak istiyorum.',
-        'Firma: ' + f.firma.value,
-        'Ad soyad: ' + f.ad.value,
-        'Telefon: ' + f.tel.value,
-        f.konu ? 'Konu: ' + f.konu.value : '',
-        types ? 'Enerji türü: ' + types : '',
-        f.nokta && f.nokta.value ? 'Kilitlenecek nokta sayısı: ' + f.nokta.value : '',
-        f.mesaj.value ? 'Not: ' + f.mesaj.value : ''
-      ].filter(Boolean);
-      const text = lines.join('\n');
-      const wa = out.querySelector('[data-out=wa]');
-      const mail = out.querySelector('[data-out=mail]');
-      wa.href = waLink(text);
-      mail.href = 'mailto:info@incloto.com?subject=' + encodeURIComponent('Teklif talebi: ' + f.firma.value) + '&body=' + encodeURIComponent(text);
-      out.querySelector('[data-out=text]').textContent = text;
-      out.classList.add('show');
-      out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
-    const copy = out && out.querySelector('[data-out=copy]');
-    if (copy) {
-      copy.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(out.querySelector('[data-out=text]').textContent);
-          copy.textContent = 'Kopyalandı';
-        } catch (err) {
-          copy.textContent = 'Kopyalanamadı, metni seçip kopyalayın';
-        }
-      });
-    }
-  });
-
   /* ================= Ortak: yerel depolama, teklif ve karşılaştırma listeleri ================= */
   const ROOTP = document.documentElement.dataset.root || '';
   const foldT = (t) => String(t || '').toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^\p{L}\p{N}]+/gu, ' ');
@@ -1097,4 +951,116 @@
   document.addEventListener('scroll', (e) => { if (e.target.classList && e.target.classList.contains('c-scroll')) syncScrollHint(e.target); }, true);
   window.addEventListener('resize', () => document.querySelectorAll('.c-scroll').forEach(syncScrollHint));
   window.INC = window.INC || {}; window.INC.syncScrollHint = syncScrollHint;
+
+  /* ================= Ana sayfa: lockout istasyonu ================= */
+  const stx = document.querySelector('[data-station]');
+  if (stx) {
+    const S5 = JSON.parse(stx.dataset.station);
+    const info = document.querySelector('[data-sinfo]');
+    const def = info.querySelector('.sinfo-def'), cardEl = info.querySelector('[data-sinfo-card]');
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    let cur = null;
+    const render = (d) => '<img src="' + escH('assets/img/cut/' + d.id + '.webp') + '" alt="" width="160" height="200">' +
+      '<div><p class="sinfo-k"><a href="' + escH(d.cp) + '">' + escH(d.c) + '</a></p><h3>' + escH(d.n) + '</h3>' +
+      '<p class="sinfo-m">' + (d.k ? 'Ürün kodu <b>' + escH(d.k) + '</b>' : 'Ürün kodu için ekibimize danışın') + (d.col ? ' · ' + escH(d.col) : '') + '</p>' +
+      '<p class="sinfo-a"><a class="btn btn-dark btn-sm" href="' + escH(d.u) + '">Ürünü İncele</a><button class="btn btn-white btn-sm" type="button" data-quote-add="' + escH(d.id) + '">Teklife ekle</button></p></div>';
+    const show = (id) => {
+      const d = S5[id]; if (!d || cur === id) return;
+      cur = id; def.hidden = true; cardEl.hidden = false; cardEl.innerHTML = render(d);
+      stx.querySelectorAll('.si').forEach((a) => a.classList.toggle('is-on', a.dataset.sid === id));
+    };
+    stx.querySelectorAll('.si').forEach((a) => {
+      a.addEventListener('mouseenter', () => { if (fine.matches) show(a.dataset.sid); });
+      a.addEventListener('focus', () => show(a.dataset.sid));
+      a.addEventListener('click', (ev) => { if (!fine.matches && cur !== a.dataset.sid) { ev.preventDefault(); show(a.dataset.sid); } });
+    });
+    // Mobil gruplar
+    document.querySelectorAll('.mg').forEach((g) => {
+      const track = g.querySelector('[data-mg-track]'), pos = g.querySelector('[data-mg-pos]'), box = g.querySelector('[data-mg-info]');
+      const tiles = Array.from(track.querySelectorAll('.mt'));
+      const upd = () => {
+        const w = track.clientWidth, sl = track.scrollLeft, kids = Array.from(track.children); let first = -1, last = -1;
+        kids.forEach((li, i) => { if (first < 0 && li.offsetLeft + li.offsetWidth > sl + 8) first = i; if (li.offsetLeft < sl + w - 8) last = i; });
+        pos.textContent = (first + 1) + (last > first ? '–' + (last + 1) : '') + ' / ' + kids.length;
+        g.classList.toggle('at-start', sl < 4); g.classList.toggle('at-end', sl + w >= track.scrollWidth - 4);
+      };
+      track.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+      window.addEventListener('resize', upd); upd();
+      g.querySelectorAll('[data-mg-step]').forEach((b) => b.addEventListener('click', () => track.scrollBy({ left: +b.dataset.mgStep * track.clientWidth * 0.8, behavior: 'smooth' })));
+      tiles.forEach((t) => t.addEventListener('click', () => {
+        const on = t.getAttribute('aria-pressed') !== 'true';
+        tiles.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+        if (!on) { box.innerHTML = '<p class="mg-hint">Bilgi için bir ürüne dokunun.</p>'; return; }
+        t.setAttribute('aria-pressed', 'true');
+        const d = S5[t.dataset.sid];
+        box.innerHTML = '<div class="mg-card"><div><p class="sinfo-k">' + escH(d.c) + '</p><b>' + escH(d.n) + '</b><small>' + (d.k ? 'Ürün kodu ' + escH(d.k) : 'Ürün kodu için ekibimize danışın') + '</small></div><a class="btn btn-dark btn-sm" href="' + escH(d.u) + '">Ürünü İncele</a></div>';
+      }));
+    });
+  }
+
+  /* ================= Ana sayfa: ihtiyaca göre keşif (sekmeler) ================= */
+  const dxTabs = document.querySelector('.dx-tabs');
+  if (dxTabs) {
+    const tabs = Array.from(dxTabs.querySelectorAll('[role=tab]'));
+    const sel = (t, focus) => {
+      tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => sel(t));
+      t.addEventListener('keydown', (ev) => {
+        const vert = matchMedia('(min-width: 900px)').matches;
+        const next = vert ? 'ArrowDown' : 'ArrowRight', prev = vert ? 'ArrowUp' : 'ArrowLeft';
+        if (ev.key === next || ev.key === 'ArrowRight' || ev.key === 'ArrowDown') { ev.preventDefault(); sel(tabs[(i + 1) % tabs.length], true); }
+        else if (ev.key === prev || ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { ev.preventDefault(); sel(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+        else if (ev.key === 'Home') { ev.preventDefault(); sel(tabs[0], true); } else if (ev.key === 'End') { ev.preventDefault(); sel(tabs[tabs.length - 1], true); }
+      });
+    });
+  }
+
+  /* ================= Ana sayfa: ürün seçkisi kartları (renk varyantı) ================= */
+  document.querySelectorAll('[data-showcase] .pc').forEach((c) => {
+    const vs = JSON.parse(c.dataset.variants);
+    const sel = (i) => {
+      const v = vs[i]; if (!v) return;
+      const img = c.querySelector('.pc-img img'); img.src = v.i; img.alt = v.n;
+      c.querySelector('[data-code]').textContent = v.c || '';
+      c.querySelectorAll('[data-link], .pc-img').forEach((a) => { a.href = v.u; });
+      const qa = c.querySelector('[data-quote-add]'); qa.dataset.quoteAdd = v.id; qa.setAttribute('aria-label', v.n + ' ürününü teklif listesine ekle');
+      c.querySelector('[data-cmp]').dataset.cmp = v.id;
+      c.querySelectorAll('.sw').forEach((s) => s.setAttribute('aria-pressed', +s.dataset.v === i ? 'true' : 'false'));
+      const n = c.querySelector('.sw-n'); if (n && vs.length > 1) n.textContent = v.col;
+      syncCmp();
+    };
+    c.querySelectorAll('.sw').forEach((s) => s.addEventListener('click', () => sel(+s.dataset.v)));
+  });
+
+  /* ================= Ana sayfa: EKED canlandırması ================= */
+  const lx = document.querySelector('[data-lx]');
+  if (lx) {
+    const next = document.querySelector('[data-lx-next]'), reset = document.querySelector('[data-lx-reset]'), test = lx.querySelector('[data-lx-test]');
+    const status = lx.querySelector('[data-lx-status] span');
+    const items = document.querySelectorAll('[data-lx-steps] li');
+    const labels = JSON.parse(next.dataset.labels);
+    const msgs = ['Enerji var · makine çalışıyor', 'Şalter kapalı · kilitlenmedi, yeniden açılabilir', 'Aparat takılı · kişisel kilit bekleniyor', 'Kilitli ve etiketli · doğrulama yapın', 'Çalıştırma denendi · makine çalışmadı'];
+    let step = 0;
+    const set = (n) => {
+      step = n; lx.dataset.step = n; status.textContent = msgs[n];
+      items.forEach((li, i) => { li.classList.toggle('is-done', i < n); li.classList.toggle('is-cur', i === n); });
+      next.hidden = n >= 4; if (n < 4) next.textContent = labels[n];
+      reset.hidden = n === 0; test.disabled = n !== 3;
+      if (n === 4) reset.focus();
+    };
+    next.addEventListener('click', () => { if (step === 3) test.click(); else set(step + 1); });
+    test.addEventListener('click', () => { if (step !== 3) return; lx.classList.add('is-testing'); setTimeout(() => { lx.classList.remove('is-testing'); set(4); }, 700); });
+    reset.addEventListener('click', () => { set(0); next.focus(); });
+    set(0);
+  }
+
+  /* Bölümlerin yumuşak girişi (yalnız hareket tercih edilmiyorsa) */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el) => { el.classList.add('reveal-on'); io.observe(el); });
+  }
 }

@@ -35,3 +35,9 @@ Eksik veri listesi: `tools/eksik-veri-raporu.json`. Ürün detay sayfaları `uru
 - Temsili fotoğraflar: `tools/build_photos.py` (Pexels lisansı, kaynak listesi `tools/photo-credits.json`). Sayfada "Temsili görsel" etiketiyle gösterilir; İNC Loto'nun tesisi/çalışanı/eğitimi değildir.
 - Referans logoları: incloto.com/tr/referanslar sayfasındakiler, `tools/build_refs.py`.
 - Talep formları (İletişim + Eğitim) sunucuya göndermez; WhatsApp / e-posta / kopyala ile kullanıcı gönderir. Kişisel bilgiler saklanmaz.
+
+## Aşama 5: ana sayfa
+
+- `tools/home.py` ana sayfayı (index.html) üretir; tüm ürün bilgileri `catalog.json`'dan gelir.
+- Ürün kesimleri: `tools/build_cutouts.py` (rembg ile yalnız beyaz zemin kaldırılır; ürün değiştirilmez) → `assets/img/cut/`.
+- Footer'daki ortak teklif çağrısı sayfa bazında kapatılabilir: `page(..., cta=False)` (ana sayfa, Kurumsal, Eğitim, İletişim, Teklif listesi).

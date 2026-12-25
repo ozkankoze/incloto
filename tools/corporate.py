@@ -232,7 +232,7 @@ def build(ctx):
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
     out['egitim-ve-danismanlik.html'] = page('EKED / LOTO Eğitim ve Danışmanlık | İNC Loto',
         'Tesisinize uygun EKED / LOTO programı: saha keşfi, makineye özel kilitleme prosedürleri, ekipman seçimi, eğitim, uygulama danışmanlığı ve periyodik denetim.',
-        'egitim-ve-danismanlik.html', 'egitim-ve-danismanlik.html', edu, '', ld(faq_ld), f'{SITE}/assets/img/foto/saha-elektrik-panosu-1400.webp')
+        'egitim-ve-danismanlik.html', 'egitim-ve-danismanlik.html', edu, '', ld(faq_ld), f'{SITE}/assets/img/foto/saha-elektrik-panosu-1400.webp', cta=False)
 
     # ================================================================ KURUMSAL
     focus = [('Uzmanlık alanı', 'Tehlikeli enerjinin kontrolü: etiketleme ve kilitleme (EKED / LOTO) ekipmanları.'),
@@ -331,7 +331,7 @@ def build(ctx):
               "address": {"@type": "PostalAddress", "streetAddress": "Örnek Mah. Şehit Cahar Dudayev Cad. No:28 K:4 D:5", "addressLocality": "Ataşehir", "addressRegion": "İstanbul", "addressCountry": "TR"}}
     out['kurumsal.html'] = page('Kurumsal | İNC Loto Ekipmanları – Endüstriyel güvenlik çözüm ortağınız',
         f'İNC Loto Ekipmanları: {n_cats} kategoride {TOTAL} etiketleme ve kilitleme (EKED / LOTO) ürünü, teknik ürün desteği, tedarik, eğitim ve danışmanlık.',
-        'kurumsal.html', 'kurumsal.html', corp, '', ld(org_ld), f'{SITE}/assets/img/foto/tesis-buyuk-makine-1400.webp')
+        'kurumsal.html', 'kurumsal.html', corp, '', ld(org_ld), f'{SITE}/assets/img/foto/tesis-buyuk-makine-1400.webp', cta=False)
 
     # ================================================================ İLETİŞİM
     cat_opts = '<option value="">Seçin (isteğe bağlı)</option>' + ''.join(f'<option value="{c["id"]}">{e(c["name"])}</option>' for c in C['categories']) + '<option value="emin-degilim">Emin değilim</option>'
@@ -414,5 +414,5 @@ def build(ctx):
 '''
     out['iletisim.html'] = page('İletişim ve Teklif Talebi | İNC Loto',
         'Ürün teklifi, proje ve teknik destek ya da eğitim ve danışmanlık talebinizi oluşturun. Telefon, WhatsApp, e-posta ve Ataşehir / İstanbul adres bilgileri.',
-        'iletisim.html', 'iletisim.html', contact, '', '', f'{SITE}/assets/img/foto/sigorta-panosu-1400.webp')
+        'iletisim.html', 'iletisim.html', contact, '', '', f'{SITE}/assets/img/foto/sigorta-panosu-1400.webp', cta=False)
     return out

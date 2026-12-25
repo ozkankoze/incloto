@@ -88,9 +88,9 @@ def head(title, desc, path, P='', extra='', og=None):
 '''
 
 
-def page(title, desc, path, current, main, P='', extra='', og=None):
+def page(title, desc, path, current, main, P='', extra='', og=None, cta=True):
     h = head(title, desc, path, P, extra, og) + '<main id="icerik">\n' + main + '\n</main>\n</body>\n</html>\n'
-    return S.apply_shell(h, current, P)
+    return S.apply_shell(h, current, P, cta)
 
 
 def ld(obj):
@@ -529,7 +529,7 @@ def quote_page():
 </div></section>
 <div class="print-sheet" data-q-print-sheet aria-hidden="true"></div>
 """
-    return page('Teklif Listem | İNC Loto', 'Seçtiğiniz İNC Loto ürünleri için toplu teklif talebi hazırlayın.', 'teklif-listesi.html', 'teklif-listesi.html', main, '', NOINDEX)
+    return page('Teklif Listem | İNC Loto', 'Seçtiğiniz İNC Loto ürünleri için toplu teklif talebi hazırlayın.', 'teklif-listesi.html', 'teklif-listesi.html', main, '', NOINDEX, cta=False)
 
 
 def compare_page():
@@ -565,9 +565,10 @@ spec2 = importlib.util.spec_from_file_location('corporate', ROOT / 'tools/corpor
 CORP = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(CORP)
 for fn, txt in CORP.build({'S': S, 'C': C, 'page': page, 'I': I, 'ICO': ICO, 'wa': wa, 'TOTAL': TOTAL, 'CAT_BY': CAT_BY, 'P_BY': P_BY, 'ld': ld, 'SITE': SITE}).items():
     write(fn, txt)
-for name in ('index.html',):
-    f = ROOT / name
-    f.write_text(S.apply_shell(f.read_text(encoding='utf-8'), name), encoding='utf-8')
+spec3 = importlib.util.spec_from_file_location('home', ROOT / 'tools/home.py')
+HOME = importlib.util.module_from_spec(spec3); spec3.loader.exec_module(HOME)
+for fn, txt in HOME.build({'S': S, 'C': C, 'page': page, 'I': I, 'ICO': ICO, 'wa': wa, 'TOTAL': TOTAL, 'CAT_BY': CAT_BY, 'P_BY': P_BY, 'ld': ld, 'SITE': SITE, 'card': card, 'FAM_BY': FAM_BY}).items():
+    write(fn, txt)
 
 # arama verisi (tek kaynak: catalog.json)
 cat_idx = {c['id']: i for i, c in enumerate(C['categories'])}

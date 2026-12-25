@@ -22,11 +22,17 @@ HERO = ['76mm-uzun-celik-cene-emniyet-asma-kilit---sari', '38mm-plastik-cene-emn
         '38mm-celik-cene-emniyet-asma-kilit--kirmizi', 'plastik-govde-celik-kablo-emniyet-asma-kilit---siyah']
 
 
-def cut(pid, h, cls='', eager=False, alt=''):
+def cut(pid, h, cls='', eager=False, alt='', small=False, sizes=None, preload_hint=False):
+    """small=True: 360 px yüksekliğindeki hafif sürüm (<id>-s.webp). sizes verilirse srcset ile ikisi birden."""
     m = CUT[pid]
     w = round(m['w'] * h / m['h'])
+    sw = round(m['w'] * min(360, m['h']) / m['h'])
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-    return f'<img class="{cls}" src="assets/img/cut/{pid}.webp" alt="{e(alt)}" width="{w}" height="{h}" {load}>'
+    if sizes:
+        src = f'src="assets/img/cut/{pid}.webp" srcset="assets/img/cut/{pid}-s.webp {sw}w, assets/img/cut/{pid}.webp {m["w"]}w" sizes="{sizes}"'
+    else:
+        src = f'src="assets/img/cut/{pid}{"-s" if small else ""}.webp"'
+    return f'<img class="{cls}" {src} alt="{e(alt)}" width="{w}" height="{h}" {load}>'
 
 
 def photo_img(name, sizes, eager=False, cls=''):
@@ -52,11 +58,11 @@ def build(ctx):
     # ------------------------------------------------------------ HERO
     hero_imgs = ''
     for i, pid in enumerate(HERO):
-        hero_imgs += f'<a class="hp hp-{i + 1}" href="{P_BY[pid]["url"]}" aria-label="{e(P_BY[pid]["name"])}{" – " + e(P_BY[pid]["code"]) if P_BY[pid]["code"] else ""}">{cut(pid, 760, eager=True)}</a>'
+        hero_imgs += f'<a class="hp hp-{i + 1}" href="{P_BY[pid]["url"]}" aria-label="{e(P_BY[pid]["name"])}{" – " + e(P_BY[pid]["code"]) if P_BY[pid]["code"] else ""}">{cut(pid, 760, eager=True, sizes='(max-width: 899px) 22vw, 150px')}</a>'
     hero_list = ''.join(f'<li><a href="{P_BY[pid]["url"]}">{e(P_BY[pid]["code"] or P_BY[pid]["name"])}</a></li>' for pid in HERO)
     strip = f'''<div class="hstrip"><div class="wrap hstrip-in">
       <ul class="hstats" aria-label="Katalog bilgileri">
-        <li><b>{TOTAL}</b><span class="hs-l">Ürün</span><span class="hs-s">ürün koduyla, tek katalogda</span></li>
+        <li><b>{TOTAL}</b><span class="hs-l">Ürün</span><span class="hs-s">tek katalogda, detay sayfalarıyla</span></li>
         <li><b>{n_cats}</b><span class="hs-l">Kategori</span><span class="hs-s">asma kilitten set ürünlere</span></li>
         <li><b>{n_fam}</b><span class="hs-l">Renk seçenekli aile</span><span class="hs-s">{n_var} renk varyantı</span></li>
       </ul>
@@ -64,7 +70,7 @@ def build(ctx):
     </div></div>'''
     hero = f'''
 <section class="hx" aria-labelledby="hx-t">
-  <div class="hx-bg" aria-hidden="true"><img src="assets/img/foto/hero-bg-1280.webp" srcset="assets/img/foto/hero-bg-720.webp 720w, assets/img/foto/hero-bg-1280.webp 1280w, assets/img/foto/hero-bg-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1280" fetchpriority="high"></div>
+  <div class="hx-bg" aria-hidden="true"><img src="assets/img/foto/hero-bg-1280.webp" srcset="assets/img/foto/hero-bg-720.webp 720w, assets/img/foto/hero-bg-1280.webp 1280w, assets/img/foto/hero-bg-1920.webp 1920w" sizes="(max-width: 899px) 40vw, 100vw" alt="" width="1920" height="1280" fetchpriority="high"></div>
   <span class="ph-note hx-note">Arka plan: temsili görsel · Ürünler: gerçek İNC Loto ürünleri</span>
   <div class="wrap hx-grid">
     <div class="hx-text">
@@ -74,7 +80,7 @@ def build(ctx):
       <div class="hx-ctas"><a class="btn btn-red btn-lg" href="urunler.html">Ürünleri Keşfet {A}</a><a class="btn btn-outline-light btn-lg" href="iletisim.html?tur=proje#talep">Projeniz İçin Teklif Al</a></div>
       <form class="hx-search" role="search" data-hub-search>
         <label class="sr" for="hx-q">Ürün adı, ürün kodu veya kategori ara</label>
-        {I["search"]}<input id="hx-q" type="search" name="q" autocomplete="off" placeholder="Ürün adı, kodu veya kategori (ör. LS-G01, vana)">
+        {I["search"]}<input id="hx-q" type="search" name="q" autocomplete="off" placeholder="Ürün adı veya kodu ara" data-ph-wide="Ürün adı, kodu veya kategori (ör. LS-G01, vana)">
         <button class="btn btn-white btn-sm" type="submit">Ara</button>
       </form>
     </div>
@@ -94,7 +100,7 @@ def build(ctx):
     def si(pid, h, cls='si'):
         d = data[pid]
         label = d['n'] + (f' – {d["k"]}' if d['k'] else '')
-        return f'<a class="{cls}" href="{d["u"]}" data-sid="{pid}" aria-label="{e(label)}">{cut(pid, h)}</a>'
+        return f'<a class="{cls}" href="{d["u"]}" data-sid="{pid}" aria-label="{e(label)}">{cut(pid, h, small=True)}</a>'
     hooks = ''.join(f'<li class="hook">{si(pid, 230 if "76mm" in pid or "kablo" in pid else 190)}</li>' for pid in LOCKS)
     tags = ''.join(si(pid, 120) for pid in TAGS)
     hasps = ''.join(si(pid, 170 if 'akrep' not in pid else 190) for pid in HASPS)
@@ -103,7 +109,7 @@ def build(ctx):
               ('Uyarı etiketleri', TAGS, 'tehlike-uyari-etiketleri.html'), ('Kilitleme ekipmanları', EQUIP, 'urunler.html')]
     mob = ''
     for gi, (gname, ids, gpage) in enumerate(groups):
-        tiles = ''.join(f'<li><button type="button" class="mt" data-sid="{pid}" aria-pressed="false" aria-label="{e(data[pid]["n"])}{" – " + e(data[pid]["k"]) if data[pid]["k"] else ""}">{cut(pid, 150)}<span>{e(data[pid]["col"] or data[pid]["k"] or data[pid]["n"].split(" ")[0])}</span></button></li>' for pid in ids)
+        tiles = ''.join(f'<li><button type="button" class="mt" data-sid="{pid}" aria-pressed="false" aria-label="{e(data[pid]["n"])}{" – " + e(data[pid]["k"]) if data[pid]["k"] else ""}">{cut(pid, 150, small=True)}<span>{e(data[pid]["col"] or data[pid]["k"] or data[pid]["n"].split(" ")[0])}</span></button></li>' for pid in ids)
         mob += f'''<section class="mg" aria-labelledby="mg-{gi}"><div class="mg-head"><h3 id="mg-{gi}">{gname}</h3><span class="mg-pos" data-mg-pos aria-hidden="true">1–2 / {len(ids)}</span>
           <span class="mg-nav"><button type="button" class="mg-btn" data-mg-step="-1" aria-label="{gname}: önceki ürünler">‹</button><button type="button" class="mg-btn" data-mg-step="1" aria-label="{gname}: sonraki ürünler">›</button></span></div>
           <ul class="mg-track" data-mg-track>{tiles}</ul>
@@ -111,7 +117,7 @@ def build(ctx):
     station = f'''
 <section class="stx" id="istasyon" aria-labelledby="stx-t"><div class="wrap">
   <div class="stx-head reveal"><div><p class="kicker">İnteraktif lockout istasyonu</p><h2 id="stx-t">İstasyondaki her ürün, kataloğumuzdaki gerçek bir ürün.</h2></div>
-  <p class="stx-sub">Bir ürünün üzerine gelin veya dokunun; adını, ürün kodunu görün ve detay sayfasına geçin.</p></div>
+  <p class="stx-sub">Bir ürünün üzerine gelin veya dokunun; adını ve varsa ürün kodunu görün, detay sayfasına geçin.</p></div>
   <div class="stx-grid" data-station='{e(json.dumps(data, ensure_ascii=False))}'>
     <div class="board" role="group" aria-label="Lockout istasyonu">
       <i class="scr s1"></i><i class="scr s2"></i><i class="scr s3"></i><i class="scr s4"></i>
@@ -211,7 +217,7 @@ def build(ctx):
              ('Kişisel kilidinizi ve etiketinizi asın', 'Anahtarı sizde kalan emniyet asma kilidini ve kimin, neden kilitlediğini gösteren etiketi takın.', 'Kilit ve etiketi as',
               [('emniyet-asma-kilitler.html', 'Emniyet asma kilitler'), ('tehlike-uyari-etiketleri.html', 'Uyarı etiketleri')]),
              ('Enerjisiz olduğunu doğrulayın', 'Çalışmaya başlamadan önce makinenin çalışmadığını ve enerjinin kesildiğini kontrol edin.', 'Çalıştırmayı dene', [])]
-    st_html = ''.join(f'<li data-lstep="{i}"><span class="lx-n">{i + 1}</span><div><b>{t}</b><p>{d}</p>{"<p class=lx-links>" + " · ".join(f"<a href={h}>{l}</a>" for h, l in links) + "</p>" if links else ""}</div></li>' for i, (t, d, b, links) in enumerate(steps))
+    st_html = ''.join(f'<li data-lstep="{i}"><span class="lx-n">{i + 1}</span><div><b>{t}</b><p>{d}</p>{'<p class="lx-links">' + ' · '.join(f'<a href="{h}">{l}</a>' for h, l in links) + '</p>' if links else ''}</div></li>' for i, (t, d, b, links) in enumerate(steps))
     labels = json.dumps([b for _, _, b, _ in steps], ensure_ascii=False)
     breakers = ''.join(f'<div class="lx-mcb{" lx-target" if k == 2 else ""}"><span class="lx-cap">{l}</span><span class="lx-body"><span class="lx-slot"><span class="lx-lever"></span></span></span>'
                        + ('<span class="lx-clamp"></span><span class="lx-lock">' + lock_img + '</span><span class="lx-tag">' + tag_img + '</span>' if k == 2 else '') + '</div>'
@@ -276,7 +282,7 @@ def build(ctx):
 
     # ------------------------------------------------------------ KURUMSAL
     corp_items = [('Ürün çeşitliliği', f'{n_cats} kategoride {TOTAL} ürün; asma kilitten grup kutularına, vanadan elektrik fişine.'),
-                  ('Teknik ürün desteği', 'Telefon ve WhatsApp üzerinden ürün koduyla bilgilendirme.'),
+                  ('Teknik ürün desteği', 'Telefon ve WhatsApp üzerinden ürün seçimi ve teknik bilgilendirme.'),
                   ('Tedarik çözümleri', 'Tek üründen tesis genelindeki ihtiyaca; stok ve teslim bilgisi teklifte netleşir.'),
                   ('Eğitim ve danışmanlık', 'Saha keşfi, prosedür, eğitim ve periyodik denetim.')]
     corp_html = ''.join(f'<li><b>{t}</b><p>{d}</p></li>' for t, d in corp_items)
@@ -301,7 +307,7 @@ def build(ctx):
          "email": S.MAIL, "telephone": S.TEL,
          "address": {"@type": "PostalAddress", "streetAddress": "Örnek Mah. Şehit Cahar Dudayev Cad. No:28 K:4 D:5", "addressLocality": "Ataşehir", "addressRegion": "İstanbul", "addressCountry": "TR"}},
         {"@type": "WebSite", "name": "İNC Loto Ekipmanları", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "tr-TR"}]}
-    preload = '<link rel="preload" as="image" href="assets/img/foto/hero-bg-1280.webp" imagesrcset="assets/img/foto/hero-bg-720.webp 720w, assets/img/foto/hero-bg-1280.webp 1280w, assets/img/foto/hero-bg-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">\n'
+    preload = '<link rel="preload" as="image" href="assets/img/foto/hero-bg-1280.webp" imagesrcset="assets/img/foto/hero-bg-720.webp 720w, assets/img/foto/hero-bg-1280.webp 1280w, assets/img/foto/hero-bg-1920.webp 1920w" imagesizes="(max-width: 899px) 40vw, 100vw" fetchpriority="high">\n'
     return {'index.html': page('İNC Loto | EKED / LOTO Etiketleme Kilitleme Ekipmanları, Eğitim ve Danışmanlık',
                                f'{n_cats} kategoride {TOTAL} EKED / LOTO ürünü: emniyet asma kilitler, devre kesici, vana ve kablo kilitleme ekipmanları, grup kilit kutuları, istasyonlar ve setler. Eğitim ve teknik danışmanlık.',
                                '', 'index.html', main, '', preload + ld(org), f'{SITE}/assets/img/kapak-emniyet-asma-kilitler.jpg', cta=False)}

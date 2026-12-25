@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Demo ortami (vercel.app): tum sayfalar X-Robots-Tag: noindex ile isaretlidir.

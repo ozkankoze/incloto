@@ -241,17 +241,25 @@ def build(ctx):
              ('Eğitim ve danışmanlık', 'Saha keşfi, makineye özel prosedür, eğitim ve periyodik denetimle programın sahada doğru uygulanması.')]
     focus_html = ''.join(f'<div><dt><span>{i + 1:02d}</span>{t}</dt><dd>{d}</dd></div>' for i, (t, d) in enumerate(focus))
     why = [('Ürün çeşitliliği', f'{n_cats} kategoride {TOTAL} ürün: emniyet asma kilitleri, devre kesici, vana, kablo ve pnömatik kilitleme ekipmanları, grup kilit kutuları, istasyonlar, etiketler ve setler.'),
-           ('Teknik ürün desteği', 'Doğru ürünü seçmeniz için telefon ve WhatsApp üzerinden ürün koduyla bilgilendirme; ihtiyaç halinde ayrıntılı teknik açıklama.'),
+           ('Teknik ürün desteği', 'Doğru ürünü seçmeniz için telefon ve WhatsApp üzerinden ürün bilgilendirmesi; ihtiyaç halinde ayrıntılı teknik açıklama.'),
            ('Tedarik çözümleri', 'Tek bir üründen tesis genelindeki ihtiyaca kadar; farklı kategorilerdeki ürünleri teklif listesinde toplayıp tek talep oluşturun. Stok ve teslim bilgisi teklifte netleştirilir.'),
            ('Eğitim ve danışmanlık', 'EKED programının kurulması ve sürdürülmesi için saha keşfi, prosedür, eğitim ve denetim desteği.'),
            ('OEM üretim desteği', 'Elektrik devre kesici kilitleme ekipmanlarında OEM üretim desteği sunulur. Kapsam ve koşullar için bizimle görüşün.')]
     why_html = ''.join(f'<li><span class="why-n">{i + 1:02d}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for i, (t, d) in enumerate(why))
-    nums = [(TOTAL, 'ürün', 'Tek katalogda, ürün koduyla', 'urunler.html', 'Kataloğu inceleyin'),
+    nums = [(TOTAL, 'ürün', 'Tek katalogda, detay sayfalarıyla', 'urunler.html', 'Kataloğu inceleyin'),
             (n_cats, 'ürün kategorisi', 'Asma kilitten set ürünlere', 'urunler.html#kategoriler', 'Kategorileri görün'),
             (n_fam, 'renk seçenekli ürün ailesi', 'Ekip ve bölge renklendirmesi için', 'emniyet-asma-kilitler.html?renk=mavi', 'Renkli kilitleri görün')]
     nums_html = ''.join(f'<li><a href="{h}"><b class="num">{n}</b><span class="num-l">{l}</span><span class="num-s">{s}</span><span class="num-go">{g} {S.I["arrow"]}</span></a></li>' for n, l, s, h, g in nums)
     cats_html = ''.join(f'<a href="{c["page"]}">{e(c["name"])}</a>' for c in C['categories'])
-    refs_html = ''.join(f'<li><img src="{r["f"]}" alt="{e(r["n"])}" width="{r["w"]}" height="{r["h"]}" loading="lazy" decoding="async"></li>' for r in REFS)
+    # Referans logoları yalnız müşteri kullanım iznini onayladığında yayımlanır: tools/refs.json › "onay": true
+    approved = [r for r in REFS if r.get('onay')]
+    refs_html = ''.join(f'<li><img src="{r["f"]}" alt="{e(r["n"])}" width="{r["w"]}" height="{r["h"]}" loading="lazy" decoding="async"></li>' for r in approved)
+    refs_sec = ('''<section class="refs" aria-labelledby="refs-t"><div class="wrap">
+  <div class="refs-head"><div><p class="kicker">Referanslar</p><h2 id="refs-t">Ürün tedarik ettiğimiz kuruluşlardan bazıları</h2></div><p class="refs-note">Logolar ilgili kuruluşlara aittir.</p></div>
+  <ul class="refs-grid">''' + refs_html + '''</ul>
+</div></section>
+
+''') if approved else ''
     cta_imgs = ''.join(f'<img src="{prod_img(p)}" alt="" width="480" height="480" loading="lazy">' for p in equip[:4])
     corp = f'''
 <section class="kh" aria-labelledby="kh-t">
@@ -316,12 +324,7 @@ def build(ctx):
   </div></div>
 </section>
 
-<section class="refs" aria-labelledby="refs-t"><div class="wrap">
-  <div class="refs-head"><div><p class="kicker">Referanslar</p><h2 id="refs-t">Ürün tedarik ettiğimiz kuruluşlardan bazıları</h2></div><p class="refs-note">Logolar ilgili kuruluşlara aittir.</p></div>
-  <ul class="refs-grid">{refs_html}</ul>
-</div></section>
-
-<section class="kcta" aria-label="Kapanış"><div class="wrap kcta-grid">
+{refs_sec}<section class="kcta" aria-label="Kapanış"><div class="wrap kcta-grid">
   <a class="kcta-a" href="urunler.html"><span class="kcta-imgs" aria-hidden="true">{cta_imgs}</span><span class="kcta-t"><small>{TOTAL} ürün · {n_cats} kategori</small><b>Ürünleri keşfedin</b><span class="link-arrow">Kataloğa git {S.I["arrow"]}</span></span></a>
   <a class="kcta-b" href="iletisim.html?tur=proje#talep"><span class="kcta-t"><small>Proje ve teknik destek</small><b>Tesisiniz için teklif alın</b><span class="kcta-go">Talep oluştur {S.I["arrow"]}</span></span></a>
 </div></section>

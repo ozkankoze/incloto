@@ -697,7 +697,8 @@
       copyText(lastText).then(() => toast('<p class="toast-title">Talep metni kopyalandı</p>', { tone: 'ok', ms: 3500 }))
         .catch(() => toast('<p class="toast-title">Kopyalanamadı</p><p class="toast-meta">Metni seçip elle kopyalayın.</p>', { tone: 'warn' }));
     });
-    const csvCell = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+    // CSV: hücreler tırnaklanır; =, +, -, @, sekme veya satır başıyla başlayan metinler formül olarak çalışmasın diye ' ile başlatılır
+    const csvCell = (v) => { let s = String(v); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
     document.querySelector('[data-q-csv]').addEventListener('click', () => {
       const r = rows();
       const lines = [['Sıra', 'Ürün adı', 'Ürün kodu', 'Renk', 'Kategori', 'Adet', 'Ürün bağlantısı']].concat(r.map((x, i) => [i + 1, x.it.n, x.it.code || '', x.it.col || '', catName(x.it), x.q, absUrl(x.it.u)]));
@@ -952,6 +953,31 @@
   window.addEventListener('resize', () => document.querySelectorAll('.c-scroll').forEach(syncScrollHint));
   window.INC = window.INC || {}; window.INC.syncScrollHint = syncScrollHint;
 
+  /* Sabit WhatsApp düğmesi: dokunmatik ekranda altında küçük bir kontrol kalırsa geçici olarak çekilir */
+  const waF = document.querySelector('.wa-float');
+  if (waF && document.elementsFromPoint) {
+    const AVOID = '.mg-nav, .mt, .mg-card, .pc-actions, .pc-cmp, .sw, .qty, .q-rm, .sinfo-a, .lx-acts, .dx-tabs, .fp-actions, .c-rm, .c-acts, .pd-qty, .pd-cta, .form-actions, .req-out-acts, .qout-actions, .toast';
+    let waT = 0;
+    const waCheck = () => {
+      waT = 0;
+      if (innerWidth >= 900) { waF.classList.remove('is-tucked'); return; }
+      const r = waF.getBoundingClientRect(); let hit = false;
+      for (const [x, y] of [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 4, r.top + 4], [r.right - 4, r.top + 4], [r.left + 4, r.bottom - 4], [r.right - 4, r.bottom - 4]]) {
+        if (document.elementsFromPoint(x, y).some((el) => el !== waF && !waF.contains(el) && el.closest(AVOID))) { hit = true; break; }
+      }
+      waF.classList.toggle('is-tucked', hit);
+    };
+    const waQ = () => { if (!waT) waT = requestAnimationFrame(waCheck); };
+    addEventListener('scroll', waQ, { passive: true }); addEventListener('resize', waQ); waQ();
+  }
+
+  /* Hero arama: geniş ekranda örnekli uzun yer tutucu, mobilde kısa */
+  document.querySelectorAll('input[data-ph-wide]').forEach((inp) => {
+    const shortPh = inp.placeholder, mq = matchMedia('(min-width: 600px)');
+    const apply = () => { inp.placeholder = mq.matches ? inp.dataset.phWide : shortPh; };
+    apply(); if (mq.addEventListener) mq.addEventListener('change', apply);
+  });
+
   /* ================= Ana sayfa: lockout istasyonu ================= */
   const stx = document.querySelector('[data-station]');
   if (stx) {
@@ -960,7 +986,7 @@
     const def = info.querySelector('.sinfo-def'), cardEl = info.querySelector('[data-sinfo-card]');
     const fine = matchMedia('(hover: hover) and (pointer: fine)');
     let cur = null;
-    const render = (d) => '<img src="' + escH('assets/img/cut/' + d.id + '.webp') + '" alt="" width="160" height="200">' +
+    const render = (d) => '<img src="' + escH('assets/img/cut/' + d.id + '-s.webp') + '" alt="" width="160" height="200">' +
       '<div><p class="sinfo-k"><a href="' + escH(d.cp) + '">' + escH(d.c) + '</a></p><h3>' + escH(d.n) + '</h3>' +
       '<p class="sinfo-m">' + (d.k ? 'Ürün kodu <b>' + escH(d.k) + '</b>' : 'Ürün kodu için ekibimize danışın') + (d.col ? ' · ' + escH(d.col) : '') + '</p>' +
       '<p class="sinfo-a"><a class="btn btn-dark btn-sm" href="' + escH(d.u) + '">Ürünü İncele</a><button class="btn btn-white btn-sm" type="button" data-quote-add="' + escH(d.id) + '">Teklife ekle</button></p></div>';
@@ -978,6 +1004,13 @@
     document.querySelectorAll('.mg').forEach((g) => {
       const track = g.querySelector('[data-mg-track]'), pos = g.querySelector('[data-mg-pos]'), box = g.querySelector('[data-mg-info]');
       const tiles = Array.from(track.querySelectorAll('.mt'));
+      // Grup ekrana yaklaşınca yatayda gizli kalan görselleri de önceden yükle (kaydırınca boş kart görünmesin)
+      const warm = () => track.querySelectorAll('img[loading="lazy"]').forEach((im) => { im.loading = 'eager'; });
+      if ('IntersectionObserver' in window) {
+        const wio = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { warm(); wio.disconnect(); } }, { rootMargin: '400px 0px' });
+        wio.observe(g);
+      } else warm();
+      track.addEventListener('pointerdown', warm, { once: true, passive: true });
       const upd = () => {
         const w = track.clientWidth, sl = track.scrollLeft, kids = Array.from(track.children); let first = -1, last = -1;
         kids.forEach((li, i) => { if (first < 0 && li.offsetLeft + li.offsetWidth > sl + 8) first = i; if (li.offsetLeft + li.offsetWidth * 0.6 <= sl + w) last = i; });

@@ -13,8 +13,11 @@ from urllib.parse import quote
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('shell', ROOT / 'tools/shell.py')
 S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
+spec2 = importlib.util.spec_from_file_location("build_css", ROOT / "tools/build_css.py")
+CSSB = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(CSSB)
 C = S.CATALOG
-SITE = 'https://www.incloto.com'
+import os
+SITE = os.environ.get('SITE_URL', 'https://www.incloto.com').rstrip('/')  # gerçek alan adı; README › Gerçek alan adına geçiş
 WA, TEL, TEL_H, MAIL = S.WA, S.TEL, S.TEL_H, S.MAIL
 I = S.I
 e = html.escape
@@ -82,7 +85,7 @@ def head(title, desc, path, P='', extra='', og=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {S.FONTS}
-<link rel="stylesheet" href="{P}assets/css/style.min.css">
+<link rel="stylesheet" href="{P}assets/css/{CSSB.group_for(path)}.min.css">
 {extra}</head>
 <body{' class="pd-page"' if path.startswith('urun/') else ''}>
 '''
@@ -382,7 +385,7 @@ def product_page(p):
     <div class="doc-card">
       {ICO["doc"]}
       <h2>Teknik doküman ve ölçü föyü</h2>
-      <p>{'Bu ürün için yayımlanmış ayrıntılı teknik bilgi bulunmuyor. ' if no_info else ''}Teknik çizim, ölçü föyü veya kullanım uygunluğu bilgisi için talebinizi iletin; ürün koduyla birlikte yanıtlayalım.</p>
+      <p>{'Bu ürün için yayımlanmış ayrıntılı teknik bilgi bulunmuyor. ' if no_info else ''}Teknik çizim, ölçü föyü veya kullanım uygunluğu bilgisi için talebinizi iletin; ekibimiz yanıtlasın.</p>
       <a class="btn btn-dark" href="{wa(tech_text)}">Teknik bilgi talep et</a>
       <a class="link-arrow" href="tel:{TEL}">{TEL_H}</a>
     </div>
@@ -445,7 +448,7 @@ def products_hub():
   <div class="hub-grid">{cards}</div>
 </div></section>
 <section class="hub-help"><div class="wrap hub-help-grid">
-  <div><p class="kicker">Ürün seçiminde destek</p><h2>Aradığınız ürünü bulamadınız mı?</h2><p class="lead">Makine tipini, kilitlenecek noktayı veya elinizdeki ürünün fotoğrafını paylaşın. Uygun kilitleme ekipmanını ürün koduyla birlikte önerelim.</p></div>
+  <div><p class="kicker">Ürün seçiminde destek</p><h2>Aradığınız ürünü bulamadınız mı?</h2><p class="lead">Makine tipini, kilitlenecek noktayı veya elinizdeki ürünün fotoğrafını paylaşın. Uygun kilitleme ekipmanını ürün bağlantısıyla birlikte önerelim.</p></div>
   <div class="hub-help-actions">
     <a class="help-card" href="iletisim.html?tur=proje#talep">{ICO["doc"]}<span><b>Teklif formu</b><small>İhtiyacınızı ayrıntılı yazın</small></span>{S.I["arrow"]}</a>
     <a class="help-card" href="{wa("Merhaba, ürün seçiminde yardım almak istiyorum.")}">{I["wa"]}<span><b>WhatsApp</b><small>Fotoğraf gönderin, hızlı yanıt alın</small></span>{S.I["arrow"]}</a>
@@ -547,6 +550,20 @@ def compare_page():
     return page('Ürün Karşılaştırma | İNC Loto', 'İNC Loto ürünlerini teknik özellikleriyle karşılaştırın.', 'karsilastir.html', 'karsilastir.html', main, '', NOINDEX)
 
 
+def notfound_page():
+    # Vercel bu dosyayı bulunamayan her adres için sunar; bağlantılar kök adresle (/) yazılır.
+    cats = ''.join(f'<li><a href="/{c["page"]}">{e(c["name"])}</a></li>' for c in C['categories'])
+    main = f'''<section class="nf"><div class="wrap nf-in">
+  <p class="kicker">Hata 404</p>
+  <h1>Aradığınız sayfa bulunamadı.</h1>
+  <p class="lead">Adres değişmiş veya kaldırılmış olabilir. Ürün adı ya da koduyla arayın veya bir kategoriden devam edin.</p>
+  <form class="hub-search nf-search" role="search" data-hub-search><label class="sr" for="nf-q">Ürün ara</label>{I["search"]}<input id="nf-q" type="search" placeholder="Ürün adı veya kodu ara" autocomplete="off"><button class="btn btn-red" type="submit">Ara</button></form>
+  <div class="nf-acts"><a class="btn btn-dark" href="/">Ana sayfa</a><a class="btn btn-ghost" href="/urunler.html">Tüm ürünler</a><a class="btn btn-ghost" href="/iletisim.html">İletişim</a></div>
+  <ul class="nf-cats">{cats}</ul>
+</div></section>'''
+    return page('Sayfa bulunamadı | İNC Loto', 'Aradığınız sayfa bulunamadı.', '404.html', '', main, '/', NOINDEX, cta=False)
+
+
 # ------------------------------------------------------------------ YAZ
 written = []
 COVER = re.compile(r'<img ([^>]*?)src="([^"]*?assets/img/kapak-[\w-]+)\.jpg"([^>]*?)>')
@@ -571,6 +588,7 @@ def write(rel, txt):
 write('urunler.html', products_hub())
 write('teklif-listesi.html', quote_page())
 write('karsilastir.html', compare_page())
+write('404.html', notfound_page())
 for c in C['categories']:
     write(c['page'], category_page(c))
 for old in (ROOT / 'urun').glob('*.html'):
@@ -603,6 +621,21 @@ urls = static + [p['url'] for p in C['products']]
 
 # vercel: eski incloto.com adresleri -> yeni sayfalar
 vc = json.loads((ROOT / 'vercel.json').read_text(encoding='utf-8'))
+vc['headers'] = [
+    {'source': '/assets/img/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=2592000'}]},
+    {'source': '/assets/(css|js)/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]},
+    {'source': '/assets/data/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=0, must-revalidate'}]},
+    {'source': '/(.*)', 'headers': [{'key': 'X-Content-Type-Options', 'value': 'nosniff'},
+                                    {'key': 'Referrer-Policy', 'value': 'strict-origin-when-cross-origin'},
+                                    {'key': 'X-Frame-Options', 'value': 'SAMEORIGIN'},
+                                    {'key': 'Permissions-Policy', 'value': 'camera=(), microphone=(), geolocation=()'}]},
+    # Demo ortamı (*.vercel.app) arama motorlarında indekslenmez; gerçek alan adında bu kural devreye girmez.
+    {'source': '/(.*)', 'has': [{'type': 'host', 'value': '(?<sub>.*)\\.vercel\\.app'}],
+     'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'}]},
+]
+# robots.txt dosyası bilinçli olarak yok: ortama göre iki dosyadan biri sunulur.
+vc['rewrites'] = [{'source': '/robots.txt', 'has': [{'type': 'host', 'value': '(?<sub>.*)\\.vercel\\.app'}], 'destination': '/robots-demo.txt'},
+                  {'source': '/robots.txt', 'destination': '/robots-site.txt'}]
 vc['redirects'] = [{'source': '/tr/urun/:slug', 'destination': '/urun/:slug.html', 'permanent': True},
                    {'source': '/tr/urunler/eku/:cat', 'destination': '/:cat.html', 'permanent': True},
                    {'source': '/tr/urunler', 'destination': '/urunler.html', 'permanent': True},
@@ -612,6 +645,18 @@ vc['redirects'] = [{'source': '/tr/urun/:slug', 'destination': '/urun/:slug.html
 print(f'{len(written)} sayfa yazıldı ({len(C["products"])} ürün detay) · sitemap {len(urls)} adres')
 
 # küçültülmüş CSS / JS (kaynak: assets/css/style.css, assets/js/main.js)
-import rcssmin, rjsmin
-(ROOT / 'assets/css/style.min.css').write_text(rcssmin.cssmin((ROOT / 'assets/css/style.css').read_text(encoding='utf-8')), encoding='utf-8')
+# CSS: sayfa grubuna göre paketler (tools/build_css.py). Dosya adlarına içerik özeti (?v=) eklenir;
+# böylece CSS/JS uzun süreli önbelleğe alınabilir ve her değişiklikte tarayıcı yeni sürümü indirir.
+import rjsmin, hashlib
 (ROOT / 'assets/js/main.min.js').write_text(rjsmin.jsmin((ROOT / 'assets/js/main.js').read_text(encoding='utf-8')), encoding='utf-8')
+css_sizes = CSSB.build()
+ver = {}
+for f in list((ROOT / 'assets/css').glob('*.min.css')) + [ROOT / 'assets/js/main.min.js']:
+    ver[f.name] = hashlib.sha1(f.read_bytes()).hexdigest()[:10]
+asset_re = re.compile(r'(assets/(?:css|js)/)([\w-]+\.min\.(?:css|js))(\?v=[0-9a-f]+)?')
+for f in list(ROOT.glob('*.html')) + list((ROOT / 'urun').glob('*.html')):
+    t = f.read_text(encoding='utf-8')
+    t2 = asset_re.sub(lambda m: m.group(1) + m.group(2) + ('?v=' + ver[m.group(2)] if m.group(2) in ver else ''), t)
+    if t2 != t:
+        f.write_text(t2, encoding='utf-8')
+print('CSS paketleri:', {k: f'{v / 1024:.0f} KB' for k, v in css_sizes.items()})

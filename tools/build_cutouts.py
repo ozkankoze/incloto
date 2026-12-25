@@ -6,7 +6,6 @@ Gereksinim: pip install rembg onnxruntime
 """
 import json, pathlib, sys
 from PIL import Image
-from rembg import remove, new_session
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 C = json.loads((ROOT / 'tools/catalog.json').read_text(encoding='utf-8'))
 P = {p['id']: p for p in C['products']}
@@ -19,9 +18,23 @@ IDS = ['76mm-uzun-celik-cene-emniyet-asma-kilit--kirmizi', '38mm-plastik-cene-em
        'ayarlanabilir-kuresel-vana-kilitleme-ekipmani-buyuk-boy', 'tekerlek-tip-2mtr-vinil-kapli-kablo-kilitleme-ekipmani',
        'guvenlik-uyari-etiketi', 'kilitleme-etiketi4', '6-delikli-celik-25mm-coklandirici']
 OUT = ROOT / 'assets/img/cut'; OUT.mkdir(parents=True, exist_ok=True)
-sess = new_session('isnet-general-use')
 FILL = {'kilitleme-etiketi', 'guvenlik-uyari-etiketi', 'kilitleme-etiketi4'}
+SMALL_H = 360  # istasyon ve mobil kartlar için küçük sürüm (<id>-s.webp)
+
+
+def make_small(pid):
+    im = Image.open(OUT / f'{pid}.webp')
+    if im.height > SMALL_H:
+        im = im.resize((round(im.width * SMALL_H / im.height), SMALL_H), Image.LANCZOS)
+    im.save(OUT / f'{pid}-s.webp', 'WEBP', quality=82, method=6)
+
+
+if sys.argv[1:] == ['--small-only']:
+    for pid in IDS: make_small(pid)
+    sys.exit()
 if len(sys.argv) > 1: IDS = sys.argv[1:]
+from rembg import remove, new_session
+sess = new_session('isnet-general-use')
 meta = {}
 for pid in IDS:
     p = P[pid]
@@ -42,6 +55,7 @@ for pid in IDS:
     if cut.height > 900:
         cut = cut.resize((round(cut.width * 900 / cut.height), 900), Image.LANCZOS)
     cut.save(OUT / f'{pid}.webp', 'WEBP', quality=86, method=5)
+    make_small(pid)
     meta[pid] = {'w': cut.width, 'h': cut.height, 'src_w': p['images'][0]['w']}
     print(pid, cut.size)
 mf = ROOT / 'tools/cutouts.json'

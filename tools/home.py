@@ -103,7 +103,7 @@ def build(ctx):
               ('Uyarı etiketleri', TAGS, 'tehlike-uyari-etiketleri.html'), ('Kilitleme ekipmanları', EQUIP, 'urunler.html')]
     mob = ''
     for gi, (gname, ids, gpage) in enumerate(groups):
-        tiles = ''.join(f'<li><button type="button" class="mt" data-sid="{pid}" aria-pressed="false" aria-label="{e(data[pid]["n"])}{" – " + e(data[pid]["k"]) if data[pid]["k"] else ""}">{cut(pid, 150)}<span>{e(data[pid]["col"] or data[pid]["c"])}</span></button></li>' for pid in ids)
+        tiles = ''.join(f'<li><button type="button" class="mt" data-sid="{pid}" aria-pressed="false" aria-label="{e(data[pid]["n"])}{" – " + e(data[pid]["k"]) if data[pid]["k"] else ""}">{cut(pid, 150)}<span>{e(data[pid]["col"] or data[pid]["k"] or data[pid]["n"].split(" ")[0])}</span></button></li>' for pid in ids)
         mob += f'''<section class="mg" aria-labelledby="mg-{gi}"><div class="mg-head"><h3 id="mg-{gi}">{gname}</h3><span class="mg-pos" data-mg-pos aria-hidden="true">1–2 / {len(ids)}</span>
           <span class="mg-nav"><button type="button" class="mg-btn" data-mg-step="-1" aria-label="{gname}: önceki ürünler">‹</button><button type="button" class="mg-btn" data-mg-step="1" aria-label="{gname}: sonraki ürünler">›</button></span></div>
           <ul class="mg-track" data-mg-track>{tiles}</ul>

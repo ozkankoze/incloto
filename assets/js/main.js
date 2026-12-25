@@ -980,7 +980,7 @@
       const tiles = Array.from(track.querySelectorAll('.mt'));
       const upd = () => {
         const w = track.clientWidth, sl = track.scrollLeft, kids = Array.from(track.children); let first = -1, last = -1;
-        kids.forEach((li, i) => { if (first < 0 && li.offsetLeft + li.offsetWidth > sl + 8) first = i; if (li.offsetLeft < sl + w - 8) last = i; });
+        kids.forEach((li, i) => { if (first < 0 && li.offsetLeft + li.offsetWidth > sl + 8) first = i; if (li.offsetLeft + li.offsetWidth * 0.6 <= sl + w) last = i; });
         pos.textContent = (first + 1) + (last > first ? '–' + (last + 1) : '') + ' / ' + kids.length;
         g.classList.toggle('at-start', sl < 4); g.classList.toggle('at-end', sl + w >= track.scrollWidth - 4);
       };

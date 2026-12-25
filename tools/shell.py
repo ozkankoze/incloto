@@ -18,7 +18,8 @@ TEL_H, TEL = '0 (551) 942 62 12', '+905519426212'
 WA = 'https://wa.me/905519426212'
 MAIL = 'info@incloto.com'
 ADDR = 'Örnek Mah. Şehit Cahar Dudayev Cad. No:28 K:4 D:5 Ataşehir / İstanbul'
-MAPS = 'https://www.google.com/maps/search/?api=1&query=' + quote('Şehit Cahar Dudayev Cad. No:28 Ataşehir İstanbul')
+MAPQ = 'Örnek Mahallesi, Şehit Cahar Dudayev Caddesi No:28, Ataşehir, İstanbul'
+MAPS = 'https://www.google.com/maps/search/?api=1&query=' + quote(MAPQ)
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">'
 e = html.escape
 
@@ -150,7 +151,7 @@ def header(page, P=''):
 def footer(P=''):
     cats = ''.join(f'<li><a href="{c["page"]}">{e(c["n"])}</a></li>' for c in CATS)
     return rel(f'''<section class="footer-cta" aria-labelledby="fcta-title"><div class="wrap">
-  <div><h2 id="fcta-title">Tesisiniz için doğru kilitleme çözümünü birlikte belirleyelim.</h2><p>Makinelerinizi ve kilitleme noktalarınızı paylaşın; uygun ekipmanı ve fiyatı aynı gün iletelim.</p></div>
+  <div><h2 id="fcta-title">Tesisiniz için doğru kilitleme çözümünü birlikte belirleyelim.</h2><p>Makinelerinizi ve kilitleme noktalarınızı paylaşın; uygun ekipmanı ve fiyat teklifini size iletelim.</p></div>
   <div class="ctas"><a class="btn btn-dark btn-lg" href="iletisim.html#teklif">Teklif Al {I["arrow"]}</a><a class="btn btn-outline-light btn-lg" href="{WA}">{I["wa"]} Uzman Ekibimize Ulaşın</a></div>
 </div></section>
 <footer class="site-footer">

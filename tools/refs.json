@@ -1,0 +1,177 @@
+[
+ {
+  "n": "Tüpraş",
+  "f": "assets/img/ref/tupraslogo.webp",
+  "bg": "#ffffff",
+  "w": 327,
+  "h": 143
+ },
+ {
+  "n": "Enerjisa",
+  "f": "assets/img/ref/enerjisalogo.webp",
+  "bg": "#ffffff",
+  "w": 220,
+  "h": 180
+ },
+ {
+  "n": "Turkcell",
+  "f": "assets/img/ref/ref1.webp",
+  "bg": "#ffffff",
+  "w": 254,
+  "h": 180
+ },
+ {
+  "n": "Henkel",
+  "f": "assets/img/ref/ref11.webp",
+  "bg": "#ffffff",
+  "w": 320,
+  "h": 180
+ },
+ {
+  "n": "Erdemir",
+  "f": "assets/img/ref/ref16.webp",
+  "bg": "#ffffff",
+  "w": 201,
+  "h": 180
+ },
+ {
+  "n": "SASA Polyester",
+  "f": "assets/img/ref/ref12.webp",
+  "bg": "#fefefe",
+  "w": 306,
+  "h": 180
+ },
+ {
+  "n": "Rönesans Holding",
+  "f": "assets/img/ref/ref5.webp",
+  "bg": "#ffffff",
+  "w": 309,
+  "h": 180
+ },
+ {
+  "n": "Evyap",
+  "f": "assets/img/ref/ref9.webp",
+  "bg": "#ffffff",
+  "w": 180,
+  "h": 180
+ },
+ {
+  "n": "Banvit",
+  "f": "assets/img/ref/ref2.webp",
+  "bg": "#ffffff",
+  "w": 180,
+  "h": 180
+ },
+ {
+  "n": "Kastamonu",
+  "f": "assets/img/ref/ref20.webp",
+  "bg": "#ffffff",
+  "w": 360,
+  "h": 107
+ },
+ {
+  "n": "MMK Metalurji",
+  "f": "assets/img/ref/ref3.webp",
+  "bg": "#ffffff",
+  "w": 360,
+  "h": 163
+ },
+ {
+  "n": "Çimentaş",
+  "f": "assets/img/ref/ref4.webp",
+  "bg": "#ffffff",
+  "w": 300,
+  "h": 150
+ },
+ {
+  "n": "Ficosa",
+  "f": "assets/img/ref/ref8.webp",
+  "bg": "#ffffff",
+  "w": 360,
+  "h": 172
+ },
+ {
+  "n": "Tarkett Aspen",
+  "f": "assets/img/ref/ref10.webp",
+  "bg": "#ffffff",
+  "w": 240,
+  "h": 180
+ },
+ {
+  "n": "Aşkale Çimento",
+  "f": "assets/img/ref/ref6.webp",
+  "bg": "#ffffff",
+  "w": 360,
+  "h": 157
+ },
+ {
+  "n": "İSPARK",
+  "f": "assets/img/ref/ref7.webp",
+  "bg": "#ffffff",
+  "w": 300,
+  "h": 87
+ },
+ {
+  "n": "Demak Group",
+  "f": "assets/img/ref/ref18.webp",
+  "bg": "#ffffff",
+  "w": 360,
+  "h": 147
+ },
+ {
+  "n": "Somçim",
+  "f": "assets/img/ref/somcim-logo.webp",
+  "bg": "#ffffff",
+  "w": 151,
+  "h": 180
+ },
+ {
+  "n": "Yarış",
+  "f": "assets/img/ref/ref17.webp",
+  "bg": "#ffffff",
+  "w": 180,
+  "h": 180
+ },
+ {
+  "n": "Opsan",
+  "f": "assets/img/ref/ref19.webp",
+  "bg": "#ffffff",
+  "w": 180,
+  "h": 180
+ },
+ {
+  "n": "Poelsan",
+  "f": "assets/img/ref/poelsan.webp",
+  "bg": "#ffffff",
+  "w": 360,
+  "h": 90
+ },
+ {
+  "n": "Solufert",
+  "f": "assets/img/ref/solufert.webp",
+  "bg": "#ffffff",
+  "w": 360,
+  "h": 97
+ },
+ {
+  "n": "Egis",
+  "f": "assets/img/ref/egis.webp",
+  "bg": "#f1f1f1",
+  "w": 315,
+  "h": 180
+ },
+ {
+  "n": "Modern Ambalaj",
+  "f": "assets/img/ref/modern.webp",
+  "bg": "#ffffff",
+  "w": 180,
+  "h": 180
+ },
+ {
+  "n": "Fater",
+  "f": "assets/img/ref/ref15.webp",
+  "bg": "#f6f6f6",
+  "w": 360,
+  "h": 131
+ }
+]

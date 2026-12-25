@@ -468,8 +468,9 @@
   });
 
   let cbar = null;
+  const noCbar = onCmpPage || onQuotePage || !!document.querySelector('[data-req-form]');
   function renderCbar() {
-    if (onCmpPage) return;
+    if (noCbar) return;
     const l = cmp.all();
     if (!l.length) { if (cbar) { cbar.classList.remove('is-on'); document.body.classList.remove('has-cbar'); layoutBottom(); } return; }
     if (!cbar) {
@@ -862,13 +863,22 @@
         ((f.not || '').trim() ? '<p><b>Proje notu:</b> ' + escH(f.not) + '</p>' : '') + '<p class="ps-foot">İNC Loto Ekipmanları · 0 (551) 942 62 12 · info@incloto.com</p>';
       window.print();
     });
-    getData().then((d) => {
+    const skeleton = (n) => '<ol class="q-items q-skel" aria-hidden="true">' + Array.from({ length: Math.min(n, 4) }, () => '<li class="q-item"><span class="sk sk-img"></span><span class="sk-lines"><span class="sk"></span><span class="sk sk-s"></span></span></li>').join('') + '</ol><p class="sr" role="status">Teklif listeniz yükleniyor</p>';
+    const pending = quote.all().length;
+    if (!pending) { qList.innerHTML = ''; qEmpty.hidden = false; } else qList.innerHTML = skeleton(pending);
+    const loadQ = () => getData().then((d) => {
       data = d;
       const raw = store.get(QK); const valid = quote.all().filter((x) => d.byId[x.id]);
       const dropped = raw.length - valid.length;
       if (dropped > 0) { quote.save(valid); toast('<p class="toast-title">' + dropped + ' kayıt listeden çıkarıldı</p><p class="toast-meta">Artık bulunmayan veya geçersiz ürün kayıtları temizlendi.</p>', { tone: 'warn' }); }
       renderQuote();
-    }).catch(() => { qList.innerHTML = '<p class="q-error">Ürün bilgileri yüklenemedi. Sayfayı yenileyip tekrar deneyin.</p>'; });
+    }).catch(() => {
+      pdata = null;
+      if (!quote.all().length) return;
+      qList.innerHTML = '<div class="q-error" role="alert"><b>Ürün bilgileri yüklenemedi.</b><span>Listeniz tarayıcınızda korunuyor; bağlantınızı kontrol edip tekrar deneyin.</span><button class="btn btn-dark btn-sm" type="button" data-retry>Tekrar dene</button></div>';
+      qList.querySelector('[data-retry]').addEventListener('click', () => { qList.innerHTML = skeleton(quote.all().length); loadQ(); });
+    });
+    loadQ();
   }
 
   /* ================= Karşılaştırma sayfası ================= */
@@ -911,26 +921,180 @@
           vals.map((v) => '<td>' + (v ? (rawHtml ? v : escH(v)) : NA) + '</td>').join('') + '</tr>';
       }).join('');
       const acts = '<tr class="c-acts"><th scope="row" class="c-lab">İşlem</th>' + items.map((it) => '<td><a class="btn btn-white btn-sm" href="' + escH(it.u) + '">Ürünü incele</a><button class="btn btn-red btn-sm" type="button" data-quote-add="' + escH(it.id) + '">Teklife ekle</button></td>').join('') + '</tr>';
-      cRoot.innerHTML = '<div class="c-scroll" tabindex="0" role="region" aria-label="Karşılaştırma tablosu"><table class="ctable cols-' + items.length + (diff.checked ? ' only-diff' : '') + '"><thead>' + head + '</thead><tbody>' + body + acts + '</tbody></table></div>' +
+      cRoot.innerHTML = '<div class="c-wrap"><p class="c-hint" aria-hidden="true">Diğer ürünler için tabloyu yana kaydırın <span>→</span></p><div class="c-scroll" tabindex="0" role="region" aria-label="Karşılaştırma tablosu, yatay kaydırılabilir"><table class="ctable cols-' + items.length + (diff.checked ? ' only-diff' : '') + '"><thead>' + head + '</thead><tbody>' + body + acts + '</tbody></table></div></div>' +
         (items.length < CMAX ? '<p class="c-more"><a class="link-arrow" href="' + data.cats[items[0].c].p + '">' + escH(data.cats[items[0].c].n) + ' kategorisinden ürün ekle →</a></p>' : '');
+      const sc = cRoot.querySelector('.c-scroll'); if (sc && window.INC.syncScrollHint) requestAnimationFrame(() => window.INC.syncScrollHint(sc));
     };
     cRoot.addEventListener('click', (e) => { const r = e.target.closest('[data-c-rm]'); if (r) { cmp.save(cmp.all().filter((x) => x !== r.dataset.cRm)); renderCompare(); } });
     diff.addEventListener('change', () => { const t = cRoot.querySelector('.ctable'); if (t) t.classList.toggle('only-diff', diff.checked); });
     document.querySelector('[data-c-clear]').addEventListener('click', () => { const before = cmp.all(); cmp.save([]); renderCompare(); toast('<p class="toast-title">Karşılaştırma temizlendi</p><div class="toast-acts"><button class="btn btn-white btn-sm" type="button" data-toast-act>Geri al</button></div>', { onAction: () => { cmp.save(before); renderCompare(); } }); });
-    getData().then((d) => {
+    if (!cmp.all().length) { data = { byId: {}, cats: [] }; renderCompare(); data = null; }
+    else cRoot.innerHTML = '<div class="c-skel" aria-hidden="true"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div><p class="sr" role="status">Karşılaştırma yükleniyor</p>';
+    const loadC = () => getData().then((d) => {
       data = d;
       const raw = cmp.all(); const ok = raw.filter((id) => d.byId[id]);
       if (ok.length !== raw.length) cmp.save(ok);
       renderCompare();
-    }).catch(() => { cRoot.innerHTML = '<p class="q-error">Ürün bilgileri yüklenemedi. Sayfayı yenileyip tekrar deneyin.</p>'; });
+    }).catch(() => {
+      pdata = null;
+      if (!cmp.all().length) return;
+      cRoot.innerHTML = '<div class="q-error" role="alert"><b>Ürün bilgileri yüklenemedi.</b><span>Seçimleriniz korunuyor; bağlantınızı kontrol edip tekrar deneyin.</span><button class="btn btn-dark btn-sm" type="button" data-retry>Tekrar dene</button></div>';
+      cRoot.querySelector('[data-retry]').addEventListener('click', loadC);
+    });
+    loadC();
   }
 
-  /* İletişim sayfası: teklif listesi hatırlatması */
-  const teklifForm = document.getElementById('teklif');
-  if (teklifForm && !qList && quote.all().length) {
-    const n = quote.all().length;
-    const note = document.createElement('div'); note.className = 'q-banner';
-    note.innerHTML = '<span>' + n + ' ürünlük bir teklif listeniz var. Ürün ve adetleri içeren toplu talebi teklif listesi sayfasından hazırlayabilirsiniz.</span><a class="btn btn-dark btn-sm" href="teklif-listesi.html">Teklif listeme git</a>';
-    teklifForm.parentNode.insertBefore(note, teklifForm);
-  }
+
+  /* ================= Talep formları (İletişim + Eğitim) ================= */
+  const REQ_TITLES = { urun: 'Ürün Teklifi Talebi', proje: 'Proje ve Teknik Destek Talebi', egitim: 'Eğitim ve Danışmanlık Talebi' };
+  const REQ_SHORT = { urun: 'Ürün teklifi', proje: 'Proje ve teknik destek', egitim: 'Eğitim ve danışmanlık' };
+  document.querySelectorAll('[data-req-form]').forEach((form) => {
+    const scope = form.closest('[data-req]') ? document : form;
+    const radios = Array.from(document.querySelectorAll('input[name="tur"]'));
+    const out = form.querySelector('[data-req-out]');
+    const errBox = form.querySelector('[data-req-err]');
+    const prodBox = form.querySelector('[data-req-prod]');
+    const quoteBox = form.querySelector('[data-req-quote]');
+    const titleEl = document.querySelector('[data-req-title]');
+    let lastText = '', prodLink = '';
+    const type = () => (radios.find((r) => r.checked) || {}).value || form.dataset.reqType || 'urun';
+    const setType = (t, user) => {
+      const r = radios.find((x) => x.value === t); if (r) r.checked = true;
+      form.querySelectorAll('[data-show]').forEach((g) => {
+        const on = g.dataset.show.split(' ').includes(t);
+        g.hidden = !on; g.querySelectorAll('input,select,textarea').forEach((i) => { i.disabled = !on; });
+      });
+      if (titleEl) titleEl.textContent = REQ_SHORT[t] || '';
+      if (prodBox) prodBox.hidden = t !== 'urun' || !prodBox.innerHTML;
+      if (quoteBox) quoteBox.hidden = t !== 'urun' || !quoteBox.innerHTML;
+      out.hidden = true;
+      if (user && radios.length) {
+        const p = new URLSearchParams(location.search); p.set('tur', t); p.delete('konu');
+        history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash);
+      }
+    };
+    radios.forEach((r) => r.addEventListener('change', () => setType(r.value, true)));
+
+    // Ön doldurma: ?tur=, ?urun=, ?kategori=, ?adet=, eski ?konu=
+    const params = new URLSearchParams(location.search);
+    let t0 = params.get('tur');
+    const konu = params.get('konu');
+    const catSel = form.querySelector('select[name="kategori"]');
+    if (!t0 && konu) {
+      const k = foldT(konu);
+      if (k.includes('egitim')) t0 = 'egitim';
+      else if (catSel && Array.from(catSel.options).some((o) => foldT(o.textContent) === k)) { t0 = 'urun'; catSel.value = Array.from(catSel.options).find((o) => foldT(o.textContent) === k).value; }
+      else t0 = 'proje';
+    }
+    setType(REQ_TITLES[t0] ? t0 : type());
+    if (catSel && params.get('kategori')) { const o = Array.from(catSel.options).find((x) => x.value === params.get('kategori')); if (o) catSel.value = o.value; }
+    const adetIn = form.querySelector('[name="adet"]');
+    if (adetIn && validQty(params.get('adet') || '')) adetIn.value = validQty(params.get('adet'));
+    if (params.get('urun') && prodBox) {
+      getData().then((d) => {
+        const it = d.byId[params.get('urun')]; if (!it) return;
+        const c = d.cats[it.c];
+        form.querySelector('[name="urun"]').value = it.n;
+        if (it.code) form.querySelector('[name="kod"]').value = it.code;
+        if (catSel) { const o = Array.from(catSel.options).find((x) => foldT(x.textContent) === foldT(c.n)); if (o) catSel.value = o.value; }
+        prodLink = new URL(ROOTP + it.u, location.href).href;
+        prodBox.innerHTML = '<img src="' + escH(ROOTP + it.img) + '" alt="" width="64" height="64"><div><p class="rp-k">Seçili ürün</p><p class="rp-n"><a href="' + escH(ROOTP + it.u) + '">' + escH(it.n) + '</a></p><p class="rp-m">' + [it.code, it.col, c.n].filter(Boolean).map(escH).join(' · ') + '</p></div><button type="button" class="rp-x" data-rp-x aria-label="Seçili ürünü kaldır">×</button>';
+        prodBox.hidden = type() !== 'urun';
+        prodBox.querySelector('[data-rp-x]').addEventListener('click', () => {
+          prodBox.innerHTML = ''; prodBox.hidden = true; prodLink = '';
+          ['urun', 'kod'].forEach((n) => { form.querySelector('[name="' + n + '"]').value = ''; });
+          const p = new URLSearchParams(location.search); p.delete('urun'); history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash);
+          form.querySelector('[name="urun"]').focus();
+        });
+      }).catch(() => {});
+    }
+    if (quoteBox) {
+      const n = quote.all().length;
+      if (n) { quoteBox.innerHTML = '<p><b>Teklif listenizde ' + n + ' ürün var.</b> Birden çok ürün için ürün kodları ve adetleri içeren toplu talebi teklif listesinden hazırlayabilirsiniz.</p><a class="btn btn-dark btn-sm" href="' + ROOTP + 'teklif-listesi.html">Teklif listeme git</a>'; quoteBox.hidden = type() !== 'urun'; }
+    }
+    form.querySelectorAll('[data-int]').forEach((i) => i.addEventListener('input', () => { i.value = i.value.replace(/[^\d]/g, ''); }));
+
+    const fieldErr = (el, msg) => {
+      const w = el.closest('.field'); if (!w) return;
+      w.classList.toggle('is-invalid', !!msg); el.toggleAttribute('aria-invalid', !!msg);
+      let m = w.querySelector('.f-err');
+      if (!m) { m = document.createElement('small'); m.className = 'f-err'; m.id = 'err-' + Math.random().toString(36).slice(2, 8); w.appendChild(m); }
+      m.textContent = msg || ''; m.hidden = !msg;
+      if (msg) el.setAttribute('aria-describedby', m.id); else el.removeAttribute('aria-describedby');
+    };
+    const buildText = () => {
+      const t = type();
+      const lines = ['İNC Loto – ' + REQ_TITLES[t], ''];
+      const seen = new Set();
+      form.querySelectorAll('input[name], select[name], textarea[name]').forEach((el) => {
+        if (el.disabled || el.name === 'tur' || seen.has(el.name)) return;
+        if (el.type === 'checkbox') {
+          seen.add(el.name);
+          const fs = el.closest('fieldset'); const vals = Array.from(form.querySelectorAll('input[name="' + el.name + '"]:checked')).map((x) => x.value);
+          if (vals.length) lines.push(fs.dataset.label + ': ' + vals.join(', '));
+          return;
+        }
+        let v = el.value.trim();
+        if (el.tagName === 'SELECT') v = el.value ? el.options[el.selectedIndex].textContent : '';
+        if (!v) return;
+        if (el.tagName === 'TEXTAREA') { lines.push('', el.dataset.label + ':', v); return; }
+        lines.push(el.dataset.label + ': ' + v);
+        if (el.name === 'eposta') lines.push('');
+      });
+      if (prodLink && t === 'urun') lines.push('Ürün bağlantısı: ' + prodLink);
+      return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+    };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const errs = [];
+      const g = (n) => form.querySelector('[name="' + n + '"]');
+      const chk = (el, ok, msg) => { if (!el || el.disabled) return; fieldErr(el, ok ? '' : msg); if (!ok) errs.push(el); };
+      const tel = g('telefon').value.trim(), mail = g('eposta').value.trim();
+      chk(g('yetkili'), g('yetkili').value.trim().length >= 3, 'Yetkili adını yazın (en az 3 karakter).');
+      const telOk = !tel || tel.replace(/\D/g, '').length >= 10, mailOk = !mail || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);
+      chk(g('telefon'), telOk && (tel || mail), !telOk ? 'Telefon numarasını alan koduyla yazın.' : 'Telefon veya e-postadan en az birini yazın.');
+      chk(g('eposta'), mailOk, 'Geçerli bir e-posta adresi yazın (ör. ad@firma.com).');
+      form.querySelectorAll('[data-int]').forEach((i) => { if (!i.disabled) chk(i, !i.value || (/^\d+$/.test(i.value) && +i.value >= 1), 'Pozitif bir tam sayı yazın.'); });
+      if (errs.length) { errBox.hidden = false; errBox.textContent = errs.length === 1 ? 'Lütfen işaretli alanı kontrol edin.' : 'Lütfen işaretli ' + errs.length + ' alanı kontrol edin.'; errs[0].focus(); out.hidden = true; return; }
+      errBox.hidden = true;
+      lastText = buildText();
+      out.querySelector('[data-req-text]').value = lastText;
+      const firma = g('firma').value.trim();
+      const subj = 'İNC Loto – ' + REQ_TITLES[type()] + (firma ? ' – ' + firma : '');
+      const waFull = waLink(lastText), mailFull = 'mailto:info@incloto.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lastText);
+      const shortT = 'Merhaba, İNC Loto için ' + REQ_TITLES[type()].toLocaleLowerCase('tr') + ' oluşturdum' + (firma ? ' (' + firma + ')' : '') + '. Ayrıntıları bu mesajın altına yapıştırıyorum.';
+      const waA = out.querySelector('[data-req-wa]'), mailA = out.querySelector('[data-req-mail]'), lim = out.querySelector('[data-req-limit]');
+      const waLong = waFull.length > 3800, mailLong = mailFull.length > 1900;
+      waA.href = waLong ? waLink(shortT) : waFull; waA.dataset.long = waLong ? '1' : '';
+      mailA.href = mailLong ? 'mailto:info@incloto.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(shortT + '\n\n') : mailFull; mailA.dataset.long = mailLong ? '1' : '';
+      lim.hidden = !(waLong || mailLong);
+      lim.textContent = 'Metin uzun olduğu için bağlantıya tamamı sığmıyor. Düğmeye bastığınızda talep metni panoya kopyalanır; açılan mesaja yapıştırın.';
+      out.hidden = false; out.focus({ preventScroll: true }); out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    form.addEventListener('input', (e) => { if (e.target.closest('.field.is-invalid')) fieldErr(e.target, ''); if (!out.hidden) out.hidden = true; });
+    const copyT = (t) => (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => { const ta = out.querySelector('[data-req-text]'); ta.focus(); ta.select(); return document.execCommand('copy') ? Promise.resolve() : Promise.reject(); });
+    out.querySelectorAll('[data-req-wa],[data-req-mail]').forEach((a) => a.addEventListener('click', () => { if (a.dataset.long) copyT(lastText).then(() => toast('<p class="toast-title">Talep metni kopyalandı</p><p class="toast-meta">Açılan mesaja yapıştırıp gönderin.</p>', { tone: 'ok' })).catch(() => {}); }));
+    out.querySelector('[data-req-copy]').addEventListener('click', () => copyT(lastText).then(() => toast('<p class="toast-title">Talep metni kopyalandı</p>', { tone: 'ok', ms: 3500 })).catch(() => toast('<p class="toast-title">Kopyalanamadı</p><p class="toast-meta">Metni seçip elle kopyalayın.</p>', { tone: 'warn' })));
+    void scope;
+  });
+
+  /* Harita: yalnızca istenince yüklenir */
+  document.querySelectorAll('[data-map-load]').forEach((b) => b.addEventListener('click', () => {
+    const box = b.closest('[data-map]');
+    const f = document.createElement('iframe');
+    f.src = box.dataset.map; f.title = 'İNC Loto konumu – Google Haritalar'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.setAttribute('allowfullscreen', '');
+    box.innerHTML = ''; box.appendChild(f); box.classList.add('is-loaded');
+  }));
+
+  /* Karşılaştırma tablosu: kaydırma ipucu */
+  const syncScrollHint = (sc) => {
+    const max = sc.scrollWidth - sc.clientWidth;
+    sc.parentElement.classList.toggle('can-scroll', max > 4);
+    sc.parentElement.classList.toggle('at-end', sc.scrollLeft >= max - 4);
+    sc.parentElement.classList.toggle('at-start', sc.scrollLeft <= 4);
+  };
+  document.addEventListener('scroll', (e) => { if (e.target.classList && e.target.classList.contains('c-scroll')) syncScrollHint(e.target); }, true);
+  window.addEventListener('resize', () => document.querySelectorAll('.c-scroll').forEach(syncScrollHint));
+  window.INC = window.INC || {}; window.INC.syncScrollHint = syncScrollHint;
 }

@@ -28,3 +28,10 @@ Eksik veri listesi: `tools/eksik-veri-raporu.json`. Ürün detay sayfaları `uru
 
 - Filtreler `catalog.json → filters` alanından üretilir; değerler ürün düzeyinde (`attrs`) tutulur, kart içinde eşleşen renk varyantı gösterilir. Filtreler URL'de (`?renk=mavi&cene-uzunlugu=38-mm`).
 - Karşılaştırma (`karsilastir.html`) ve teklif listesi (`teklif-listesi.html`) `assets/data/products.json` verisini kullanır; seçimler tarayıcıda (localStorage: `inc-karsilastir-v1`, `inc-teklif-v1`) saklanır. Form bilgileri saklanmaz, sunucuya gönderim yoktur; talep WhatsApp / e-posta ile kullanıcı tarafından gönderilir.
+
+## Aşama 4: kurumsal iç sayfalar
+
+- `tools/corporate.py` Eğitim ve Danışmanlık, Kurumsal ve İletişim sayfalarını üretir (build_pages.py içinden çağrılır). Sayılar `catalog.json`'dan hesaplanır.
+- Temsili fotoğraflar: `tools/build_photos.py` (Pexels lisansı, kaynak listesi `tools/photo-credits.json`). Sayfada "Temsili görsel" etiketiyle gösterilir; İNC Loto'nun tesisi/çalışanı/eğitimi değildir.
+- Referans logoları: incloto.com/tr/referanslar sayfasındakiler, `tools/build_refs.py`.
+- Talep formları (İletişim + Eğitim) sunucuya göndermez; WhatsApp / e-posta / kopyala ile kullanıcı gönderir. Kişisel bilgiler saklanmaz.

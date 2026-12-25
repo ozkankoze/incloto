@@ -160,12 +160,13 @@ def filter_panel(cat):
             opts += (f'<label class="fo"><input type="checkbox" name="{g["key"]}" value="{v["s"]}" data-label="{e(v["v"])}">'
                      f'<span class="fo-box" aria-hidden="true"></span>{dot}<span class="fo-l">{e(v["v"])}</span><span class="fo-n" data-n>{v["n"]}</span></label>')
         html_g += (f'<details class="fg" data-fg="{g["key"]}"{" open" if gi < 4 else ""}><summary><span>{e(g["label"])}</span><b class="fg-sel" data-fg-sel hidden></b>{I["chev"]}</summary>'
-                   f'<fieldset><legend class="sr">{e(g["label"])}</legend>{opts}</fieldset></details>')
+                   f'<fieldset><legend class="sr">{e(g["label"])}</legend>{opts}</fieldset>'
+                   + (f'<p class="fg-cov">Bu özellik {cat["count"]} ürünün {g["covered"]} tanesinde belirtilmiş.</p>' if g['covered'] < cat['count'] else '') + '</details>')
     panel = f'''<div class="fpanel" id="filtreler" data-fpanel aria-labelledby="fp-title">
       <div class="fp-head"><h2 id="fp-title">Filtreler</h2><button class="fp-clear" type="button" data-fclear hidden>Temizle</button><button class="icon-btn fp-x" type="button" data-fp-close aria-label="Filtreleri kapat">{I["close"]}</button></div>
       <form class="fp-body" data-filters onsubmit="return false">{html_g}</form>
       <div class="fp-foot"><button class="btn btn-ghost" type="button" data-fclear>Temizle</button><button class="btn btn-red" type="button" data-fp-close><span><span data-fp-count>0</span> sonucu göster</span></button></div>
-      <p class="fp-note">Filtreler, üretici ürün adlarında ve teknik bilgilerinde açıkça belirtilen özelliklerden oluşturulur.</p>
+      <p class="fp-note">Filtreler, üretici bilgisinde açıkça belirtilen özelliklerden oluşturulur. Bir ürünün bir filtrede görünmemesi, o özelliğe uygun olmadığı anlamına gelmez; yalnızca bu bilgi kaynakta yer almıyor olabilir. Emin olmak için <a href="iletisim.html?tur=proje#talep">bize danışın</a>.</p>
     </div>'''
     btn = f'<button class="btn tb-filter" type="button" data-fp-open aria-controls="filtreler" aria-expanded="false">{ICO["filter"]}Filtrele<span class="tb-filter-n" data-fp-badge hidden></span></button>'
     return panel, btn
@@ -199,7 +200,7 @@ def category_page(cat):
       <p class="crumbs crumbs-dark"><a href="index.html">Ana sayfa</a><span>/</span><a href="urunler.html">Ürünler</a><span>/</span>{e(cat["name"])}</p>
       <h1>{e(cat["name"])}</h1>
       <p class="ch-lead">{e(cat["desc"])}</p>
-      <ul class="ch-meta"><li><b>{cat["count"]}</b> ürün</li>{fam_note}<li><a href="{support}">{I["headset"]}Teknik destek</a></li></ul>
+      <ul class="ch-meta"><li><b>{cat["count"]}</b> ürün</li>{fam_note}<li><a href="{support}">{I["headset"]}Teknik destek</a></li><li><a href="iletisim.html?tur=urun&amp;kategori={cat["id"]}#talep">{ICO["doc"]}Bu kategori için teklif iste</a></li></ul>
     </div>
     <figure class="ch-pic"><img src="{cat["cover"]}" alt="{e(cat["name"])}" width="900" height="900"></figure>
   </div>
@@ -224,7 +225,7 @@ def category_page(cat):
     <div class="prods-v2" data-prods data-page-size="12">
 {cards}
     </div>
-    <div class="cat-empty" data-empty hidden><h2>Bu seçimle eşleşen ürün yok</h2><p data-empty-hint>Bazı filtreleri kaldırmayı veya aramanızı değiştirmeyi deneyin.</p><div class="chips" data-empty-chips></div><p class="cat-empty-act"><button class="btn btn-dark btn-sm" type="button" data-fclear-all>Tüm filtreleri temizle</button><a class="link-arrow" href="{wa("Merhaba, " + cat["name"] + " grubunda aradığım ürünü bulamadım.")}">Aradığınızı bize sorun</a></p></div>
+    <div class="cat-empty" data-empty hidden><h2>Bu seçimle eşleşen ürün yok</h2><p data-empty-hint>Bazı filtreleri kaldırmayı veya aramanızı değiştirmeyi deneyin. Filtreler yalnızca üretici bilgisinde belirtilen özellikleri kapsar; aradığınız ürün yine de uygun olabilir.</p><div class="chips" data-empty-chips></div><p class="cat-empty-act"><button class="btn btn-dark btn-sm" type="button" data-fclear-all>Tüm filtreleri temizle</button><a class="link-arrow" href="{wa("Merhaba, " + cat["name"] + " grubunda aradığım ürünü bulamadım.")}">Aradığınızı bize sorun</a></p></div>
     <div class="more-wrap"><button class="btn btn-ghost" type="button" data-more hidden>Daha fazla ürün göster</button></div>
   </div>
 </div></section>
@@ -370,7 +371,7 @@ def product_page(p):
         <a class="btn btn-white" href="{wa(tech_text)}">{ICO["doc"]} Teknik bilgi talep et</a>
         <button class="btn btn-white pd-cmp" type="button" data-cmp="{p["id"]}" aria-pressed="false">{ICO["cmp"]} <span>Karşılaştır</span></button>
       </div>
-      <p class="pd-help">Birden fazla ürün için teklif listenizi oluşturup tek seferde talep edebilirsiniz. Telefon: <a href="tel:{TEL}">{TEL_H}</a></p>
+      <p class="pd-help">Birden fazla ürün için teklif listenizi oluşturup tek seferde talep edebilirsiniz. Tek ürün için <a href="{P}iletisim.html?tur=urun&amp;urun={p["id"]}#talep">teklif formunu</a> da kullanabilirsiniz. Telefon: <a href="tel:{TEL}">{TEL_H}</a></p>
     </div>
   </div>
 </div></div>
@@ -439,14 +440,14 @@ def products_hub():
   </div>
   <div class="hub-mosaic" aria-hidden="true">{mos}</div>
 </div></section>
-<section class="band hub-cats"><div class="wrap">
+<section class="band hub-cats" id="kategoriler"><div class="wrap">
   <div class="sec-head"><div><p class="kicker">Ürün kategorileri</p><h2>Kilitleme noktanıza göre seçin</h2></div><p class="hub-note">{len(C["categories"])} kategori · {TOTAL} ürün</p></div>
   <div class="hub-grid">{cards}</div>
 </div></section>
 <section class="hub-help"><div class="wrap hub-help-grid">
   <div><p class="kicker">Ürün seçiminde destek</p><h2>Aradığınız ürünü bulamadınız mı?</h2><p class="lead">Makine tipini, kilitlenecek noktayı veya elinizdeki ürünün fotoğrafını paylaşın. Uygun kilitleme ekipmanını ürün koduyla birlikte önerelim.</p></div>
   <div class="hub-help-actions">
-    <a class="help-card" href="iletisim.html?konu={quote("Ürün seçiminde yardım")}#teklif">{ICO["doc"]}<span><b>Teklif formu</b><small>İhtiyacınızı ayrıntılı yazın</small></span>{S.I["arrow"]}</a>
+    <a class="help-card" href="iletisim.html?tur=proje#talep">{ICO["doc"]}<span><b>Teklif formu</b><small>İhtiyacınızı ayrıntılı yazın</small></span>{S.I["arrow"]}</a>
     <a class="help-card" href="{wa("Merhaba, ürün seçiminde yardım almak istiyorum.")}">{I["wa"]}<span><b>WhatsApp</b><small>Fotoğraf gönderin, hızlı yanıt alın</small></span>{S.I["arrow"]}</a>
     <a class="help-card" href="tel:{TEL}">{I["phone"]}<span><b>{TEL_H}</b><small>Teknik ekiple görüşün</small></span>{S.I["arrow"]}</a>
   </div>
@@ -560,7 +561,11 @@ for old in (ROOT / 'urun').glob('*.html'):
     old.unlink()
 for p in C['products']:
     write(p['url'], product_page(p))
-for name in ('index.html', 'egitim-ve-danismanlik.html', 'kurumsal.html', 'iletisim.html'):
+spec2 = importlib.util.spec_from_file_location('corporate', ROOT / 'tools/corporate.py')
+CORP = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(CORP)
+for fn, txt in CORP.build({'S': S, 'C': C, 'page': page, 'I': I, 'ICO': ICO, 'wa': wa, 'TOTAL': TOTAL, 'CAT_BY': CAT_BY, 'P_BY': P_BY, 'ld': ld, 'SITE': SITE}).items():
+    write(fn, txt)
+for name in ('index.html',):
     f = ROOT / name
     f.write_text(S.apply_shell(f.read_text(encoding='utf-8'), name), encoding='utf-8')
 

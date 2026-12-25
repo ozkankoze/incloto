@@ -225,6 +225,7 @@ def category_page(cat):
       <div class="tb-view" role="group" aria-label="Görünüm"><button type="button" data-view="grid" aria-pressed="true" aria-label="Kart görünümü">{ICO["grid"]}</button><button type="button" data-view="list" aria-pressed="false" aria-label="Liste görünümü">{ICO["list"]}</button></div>
     </div>
     <div class="chips" data-chips hidden></div>
+    <h2 class="sr">Ürünler</h2>
     <div class="prods-v2" data-prods data-page-size="12">
 {cards}
     </div>

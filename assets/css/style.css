@@ -1250,6 +1250,7 @@ body.has-cbar .site-footer{padding-bottom:72px}
 .kcta-imgs img{width:clamp(64px,7vw,96px);height:clamp(64px,7vw,96px);object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm)}
 .kcta-t{position:relative;display:flex;flex-direction:column;gap:6px}
 .kcta-t small{font:600 13px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.kcta-b .kcta-t small{opacity:1}
 .kcta-t b{font:800 clamp(28px,3vw,40px)/1.08 var(--font-display);letter-spacing:-.03em}
 .kcta-go{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-weight:700}
 .kcta-go svg,.kcta-t .link-arrow svg{width:18px;height:18px}
@@ -1820,6 +1821,9 @@ body.has-cbar .site-footer{padding-bottom:72px}
 }
 @media (max-width:360px){.hx h1{font-size:34px}.hstats>li{padding-right:8px;margin-right:8px}}
 @media (prefers-reduced-motion:reduce){.hx-bg img,.hp img,.lx-status i,.lx-target,.lx-test{animation:none!important}.reveal-on{opacity:1!important;transform:none!important}}
+
+/* 15b. Ana sayfa performansı: sürekli dönen küçük animasyonlar mobilde kapalı (işlemci ve pil) */
+@media (max-width:899px){.hp img,.hook img,.hx-bg img{animation:none}}
 
 /* 16. 404 ---------------------------------------------------------------- */
 .nf{padding:clamp(56px,9vw,120px) 0;background:var(--gray-50);border-bottom:1px solid var(--line)}

@@ -438,7 +438,7 @@ def products_hub():
     <dl class="hub-stats"><div><dt>Ürün</dt><dd>{TOTAL}</dd></div><div><dt>Kategori</dt><dd>{len(C["categories"])}</dd></div><div><dt>Renk seçenekli ürün ailesi</dt><dd>{len(C["families"])}</dd></div></dl>
     <form class="hub-search" role="search" data-hub-search>
       <label class="sr" for="hub-q">Ürün adı, kodu veya kategori ara</label>
-      {I["search"]}<input id="hub-q" type="search" name="q" autocomplete="off" placeholder="Ürün adı, ürün kodu veya kategori ara (ör. LS-G11, kelebek vana)">
+      {I["search"]}<input id="hub-q" type="search" name="q" autocomplete="off" placeholder="Ürün adı veya kodu ara" data-ph-wide="Ürün adı, ürün kodu veya kategori ara (ör. LS-G11, kelebek vana)">
       <button class="btn btn-red" type="submit">Ara</button>
     </form>
   </div>

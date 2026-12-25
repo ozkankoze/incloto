@@ -121,7 +121,7 @@ def header(page, P=''):
 </header>
 <div class="search-panel" id="search-panel" role="dialog" aria-modal="true" aria-label="Ürün arama" hidden>
   <div class="search-box">
-    <div class="search-field">{I["search"]}<label class="sr" for="site-search">Ürün, kategori veya ürün kodu ara</label><input id="site-search" type="search" autocomplete="off" spellcheck="false" placeholder="Ürün, kategori veya kod ara (ör. vana, LS-X07UN)" aria-controls="search-results"><kbd>Esc</kbd><button class="icon-btn" type="button" data-search-close aria-label="Aramayı kapat">{I["close"]}</button></div>
+    <div class="search-field">{I["search"]}<label class="sr" for="site-search">Ürün, kategori veya ürün kodu ara</label><input id="site-search" type="search" autocomplete="off" spellcheck="false" placeholder="Ürün, kategori veya kod ara" data-ph-wide="Ürün, kategori veya kod ara (ör. vana, LS-X07UN)" aria-controls="search-results"><kbd>Esc</kbd><button class="icon-btn" type="button" data-search-close aria-label="Aramayı kapat">{I["close"]}</button></div>
     <div class="search-meta" aria-live="polite"><span data-search-count>{TOTAL} ürün içinde arayın</span><span>↑ ↓ seç · Enter aç</span></div>
     <div class="search-cats" data-search-cats></div>
     <ul class="search-results" id="search-results" role="listbox" aria-label="Arama sonuçları"></ul>

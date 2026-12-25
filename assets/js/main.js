@@ -956,7 +956,7 @@
   /* Sabit WhatsApp düğmesi: dokunmatik ekranda altında küçük bir kontrol kalırsa geçici olarak çekilir */
   const waF = document.querySelector('.wa-float');
   if (waF && document.elementsFromPoint) {
-    const AVOID = '.mg-nav, .mt, .mg-card, .pc-actions, .pc-cmp, .sw, .qty, .q-rm, .sinfo-a, .lx-acts, .dx-tabs, .fp-actions, .c-rm, .c-acts, .pd-qty, .pd-cta, .form-actions, .req-out-acts, .qout-actions, .toast';
+    const AVOID = '.mg-nav, .mt, .mg-card, .pc-actions, .pc-cmp, .sw, .qty, .q-rm, .sinfo-a, .lx-acts, .dx-tabs, .fp-actions, .c-rm, .c-acts, .pd-qty, .pd-cta, .form-actions, .req-out-acts, .qout-actions, .toast, .field, .q-sum, .pd-add, .pd-alt';
     let waT = 0;
     const waCheck = () => {
       waT = 0;
